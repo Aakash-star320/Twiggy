@@ -1,0 +1,1 @@
+import {chromium} from '@playwright/test';const b=await chromium.launch({channel:'msedge',headless:true});const p=await b.newPage({viewport:{width:1586,height:992}});p.on('pageerror',e=>console.log(e.message));await p.goto('http://localhost:5173/orders');await p.waitForTimeout(1800);await p.screenshot({path:'.qa/city-new.png'});await b.close();
