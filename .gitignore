@@ -1,0 +1,7 @@
+node_modules
+dist
+.qa
+
+.data/
+.env
+dataset.zip
