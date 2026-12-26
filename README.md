@@ -1,54 +1,304 @@
-# Twiggy Genie: commerce backend
+# Twiggy Genie
 
-## Run locally
-Node.js 24 is required for the built-in SQLite driver. Run `npm install`, then in separate terminals `npm run server` and `npm run dev`. Open http://localhost:5173. The API listens on port 3001 and Vite proxies `/api`. SQLite is created in `.data/twiggy.db`; on startup schema initialization and the idempotent dataset import run automatically. To import manually run `node server/db.mjs`. Set `DATABASE_PATH`, `PORT` and `STATUS_STEP_MS` in `.env` or as environment variables; `.env.example` lists defaults. The server command loads `.env` if present. Do not use ephemeral filesystem storage for production.
+Twiggy Genie is a simulated food-ordering application with a React web interface, a Node.js commerce backend, an ordering assistant called Genie, and an authenticated Model Context Protocol (MCP) server. The supplied catalog covers six Indian cities and includes restaurants, dishes, dietary labels, listed allergens, prices, ratings, preparation times, and locations.
 
-The supplied JSON dataset is in `dataset/twiggy_genie_v1`. Import validation reported 120 restaurants and 3,000 dishes, zero skipped; see [dataset details](server/DATASET.md). Original IDs and untrusted descriptions are preserved. 40 sample intents are present but not run as agent evaluations.
+**All orders are simulated.** There is no real payment, restaurant acceptance, courier dispatch, or guaranteed delivery. Allergen labels describe only the data provided; they do not establish that a dish is allergen-free or safe from cross-contact.
 
-Create an account in the UI or POST `/api/auth/signup` with name, email, password (at least 8 characters), city, diet, allergens and budget. `/api/auth/login` accepts email/password. For judging, POST `/api/eval/token` with `{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}` returns exactly `{ "token": "..." }` for a fresh isolated user. Send `Authorization: Bearer <token>` for private endpoints. Tokens are random, stored only as hashes on the server; passwords use Node's scrypt with random salts. Logout revokes the session. Protect the evaluation endpoint externally if deploying outside a controlled judging environment: it creates accounts without authentication. Browser bearer tokens are stored locally; production needs a reviewed session/cookie, HTTPS, rate limiting, account recovery and deployment controls.
+## Contents
 
-## API
+- [Quick start](#quick-start)
+- [Configuration](#configuration)
+- [Architecture](#architecture)
+- [Accounts and test tokens](#accounts-and-test-tokens)
+- [MCP server](#mcp-server)
+- [Genie assistant](#genie-assistant)
+- [Catalog and search](#catalog-and-search)
+- [Order-history recommendations](#order-history-recommendations)
+- [Cart, confirmation, and orders](#cart-confirmation-and-orders)
+- [Commerce HTTP API](#commerce-http-api)
+- [Safety and trust boundaries](#safety-and-trust-boundaries)
+- [Testing and evaluation](#testing-and-evaluation)
+- [Deployment considerations](#deployment-considerations)
+- [Project layout](#project-layout)
+- [Known limitations](#known-limitations)
 
-Public catalogue: GET `/api/restaurants`, `/api/dishes`, `/api/restaurants/:id/menu` (a bearer token applies profile restrictions). See [dataset details](server/DATASET.md) for filter names, sorting, limits and field meanings. Ingredients and calories are not available. `max_price` checks dish price alone; the preview separately shows the complete total.
+## Quick start
 
-Protected: GET `/api/auth/me`, POST `/api/auth/logout`, GET/PUT `/api/profile`, GET/POST/DELETE `/api/cart`, PATCH/DELETE `/api/cart/:dishId`, POST `/api/preview`, POST/GET `/api/orders`, GET `/api/orders/:id`, POST `/api/orders/:id/cancel`. Cart POST takes `{dishId, quantity}`; PATCH takes `{quantity}`. Preview returns the cart, `confirmationId`, `expiresAt` and `requiresAdditionalConfirmation`. Place with `{confirmationId, additionalConfirmed}`. Extra boolean must be true above ₹2,000 after an additional explicit user confirmation. A confirmation is single-use, owned, expires after ten minutes, and is invalidated by cart or profile changes. It establishes server state, not proof that an external assistant displayed the preview or obtained consent.
+### Requirements
 
-One restaurant per cart; clear before switching. Total is item prices plus a visible simulated ₹30 delivery fee. Diet and listed allergens are checked by the server on add and again on preview/placement; unavailable allergen metadata is blocked. Profile changes can make an existing cart invalid and its issues are returned. Listed allergens do not guarantee safety or absence of cross-contact. ETA is preparation plus straight-line distance at 20 km/h if coordinates are known; cart preparation is the maximum item time. ETA is null without coordinates.
+- Node.js 24, which provides the built-in SQLite driver used by the backend.
+- npm.
+- A Groq API key only if you want to use the Genie language-model assistant. Catalog browsing, the commerce API, tests, and the MCP server do not require a Groq key.
 
-Orders are simulations. Status is derived from persisted order creation time at read and advances through PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED, one configurable `STATUS_STEP_MS` interval per transition (default 60 seconds). Cancellation is permitted while PLACED or ACCEPTED. No payment, restaurant acceptance, courier or guaranteed arrival exists. Order items/prices are stored as snapshots. Users can only read their own carts, previews, and orders.
+From the repository root:
 
-## Validation and remaining work
+```sh
+npm install
+```
 
-Run `npm run test:backend` and `npm run build`. Backend tests cover data import, auth, search, isolation, diet/allergen and closed restaurant restrictions, cart totals, preview expiry/invalidation, duplicate confirmations, extra confirmation, cancellation and elapsed status. UI integration and browser verification should be assessed separately. Saved dishes remain session-only; payments and deliveries are simulated. Genie and MCP are available locally, but the full hackathon evaluation is incomplete. No deployment has been performed. Hosting with durable storage, HTTPS, secrets and a running service through 31 January needs an explicit provider/account decision; uptime cannot be guaranteed.
+Copy `.env.example` to `.env`. Set `GROQ_API_KEY` in `.env` if you intend to use Genie; never commit or share the key. Start the backend and frontend in separate terminals:
 
-Browser integration check: guest restaurant/menu browsing, signup returning to the add-to-cart action, cart pricing, preview, simulated placement and tracking passed with no page errors on a fresh Vite instance. The standalone full hackathon brief mentioned in the pasted task was not present in the workspace or earlier conversation; the supplied task text and dataset README were the available requirements. No claim is made that requirements in an unseen document were verified.
+```sh
+npm run server
+```
 
-## Genie assistant
+```sh
+npm run dev
+```
 
-Configure `GROQ_API_KEY` in the backend process environment and optionally `GROQ_MODEL` (default `openai/gpt-oss-20b`), `GENIE_MAX_ITERATIONS` (default 6, capped at 12), and `GENIE_HISTORY_TOKEN_BUDGET` (default 2500; approximate characters/3). Copy `.env.example` to `.env` and set `GROQ_API_KEY` there, then run `npm run server`. The server command loads `.env` if present. Keep the key private. If unavailable or invalid, the UI displays an error instead of a fake response.
+Open the Vite URL printed by the frontend, normally `http://localhost:5173`. The backend listens on port `3001` by default. Vite proxies `/api` requests to the backend; MCP clients connect directly to the backend's `/mcp` endpoint.
 
-Ordering chat uses internal validated tools in `server/genie/tools.mjs`, which call the shared catalogue and commerce services. Order-help chat is bound to a user-owned order and has only tracking and cancellation tools; ordering chat cannot invoke them. Conversation messages and validated state are persisted in SQLite, separated by owner and chat; history is trimmed as whole messages with an approximate token budget. State includes shown IDs, selected dish, search conditions, request restrictions, pending preview and cancellation confirmation. Current cart/order and safety are authoritative in commerce, not conversation summaries.
+The server creates `.data/twiggy.db`, initializes the schema, and imports the supplied JSON dataset on startup. The import is idempotent and preserves the dataset's original IDs. To run it manually:
 
-Firm request-specific exclusions and diet are distinct from saved profile settings. The tool layer maps common terms including moongfali to peanut; unsupported restrictions block potentially unsafe actions. Temporary restrictions are checked in shared commerce before cart mutation and bound to the preview and checked again at placement. Soft avoids only reorder real otherwise suitable search matches by the number of listed avoided allergens, with backend sort as stable tie-breaker. Allergen listings cannot guarantee safety or cross-contact. The model may still misunderstand a restriction; live model behavior needs evaluation.
+```sh
+node server/db.mjs
+```
 
-Genie creates and displays the actual itemized preview and awaits an explicit affirmative turn. For totals above ₹2,000 a second affirmative turn is required. A decline, cart/profile change, changed request restrictions or expiry prevents old approval. A confirmed cancellation also needs an explicit later yes. The backend consumes preview IDs transactionally; a crash after placement but before conversation state is saved can leave the chat stale, and there is no explicit uncertain-outcome reconciliation yet. Before retrying after a lost connection, check Orders.
+The database file contains user and order information. Use durable storage if deploying and do not commit the database or secrets.
 
-Tool activity streams to the UI through authenticated SSE. Groq responses use its streaming chat-completion API but final answer text is buffered until the response completes, so token-by-token answer streaming is **not yet implemented**. Only actual tool events are shown. Whole conversation turns are stored; temporary model tool exchanges are not persisted. Provider retries transient errors up to three attempts total, never replays tools, and caps model iterations. Groq usage is retained only when returned by the provider and surfaced as in-memory event data; persistent cost accounting is not implemented.
+## Configuration
 
-`npm run test:backend` covers mock-provider/commerce behavior, not actual model intelligence. `npm run eval:genie` runs the first 25 intents against live Groq when a key is configured; this incurs provider usage, writes `.qa/genie-exploratory-eval.json`, and requires manual scoring. It is a single-turn exploratory harness, not the required 25-intent end-to-end agent evaluation: task success, violations, cost and multi-turn behavior are not automatically determined. Limited live English and Hinglish smoke tests were run after credentials became available; no aggregate accuracy, cost or 25-intent metrics have been measured.
+The backend's `npm run server` command loads `.env` if present. `.env.example` lists the supported settings.
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `PORT` | Backend HTTP port. | `3001` |
+| `DATABASE_PATH` | SQLite database file. Tests can use `:memory:`. | `.data/twiggy.db` |
+| `STATUS_STEP_MS` | Simulated time per order-status transition. | `60000` |
+| `GROQ_API_KEY` | Groq credential for Genie. Keep private. | Unset |
+| `GROQ_MODEL` | Model used by the Genie provider. | `openai/gpt-oss-20b` |
+| `GENIE_MAX_ITERATIONS` | Maximum model/tool iterations per turn, capped at 12. | `6` |
+| `GENIE_HISTORY_TOKEN_BUDGET` | Approximate conversation history budget. | Code fallback: `2500`; `.env.example` sets `4000` |
+| `MCP_ALLOWED_ORIGINS` | Comma-separated exact browser origins permitted for MCP. | Empty; browser-origin requests rejected |
+
+## Architecture
+
+```text
+React / Vite UI -----> authenticated REST API -----> catalog + commerce -----> SQLite
+        |                       ^                         ^
+        +---- Genie chat -------+                         |
+                                                          |
+External MCP client --> authenticated /mcp adapter -------+
+```
+
+The shared catalog handles filters, suitable dishes, delivery estimates, sorting, and order-history ranking. The shared commerce layer owns carts, prices, preview validation, order placement, ownership checks, and the simulated lifecycle. Both Genie and MCP delegate to these backend services.
+
+Genie currently uses its own conversation-aware tool adapter. It is **not** an MCP client, so the broader goal of making Genie invoke the same tools over MCP remains incomplete. The MCP server exposes a separate typed adapter to the same underlying services. See [ARCHITECTURE.md](ARCHITECTURE.md) and [server/CONTRACT.md](server/CONTRACT.md) for implementation details.
+
+## Accounts and test tokens
+
+Users can sign up in the UI or through `POST /api/auth/signup`; `POST /api/auth/login` returns a token for an existing account. A profile includes a city, diet, listed allergens, budget, and optional delivery address and coordinates. Supported diets are `veg`, `jain`, `eggetarian`, and `nonveg`.
+
+For a fresh, isolated test user, call the evaluation endpoint:
+
+```sh
+curl -X POST http://localhost:3001/api/eval/token \
+  -H 'Content-Type: application/json' \
+  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+```
+
+The response has the form `{"token":"..."}`. In Windows PowerShell, `Invoke-RestMethod` is an alternative:
+
+```powershell
+$profile = @{ diet = 'veg'; allergens = @('peanut'); city = 'Bengaluru'; budget = 500 }
+$response = Invoke-RestMethod -Method Post -Uri 'http://localhost:3001/api/eval/token' -ContentType 'application/json' -Body ($profile | ConvertTo-Json)
+$token = $response.token
+```
+
+Use `Authorization: Bearer <token>` for protected HTTP and MCP requests. Tokens are random; their hashes are stored server-side. Passwords use Node's scrypt with a random salt. Logging out revokes the session. The evaluation endpoint creates users without authentication and must be restricted at deployment outside a controlled evaluation environment.
 
 ## MCP server
 
-The backend exposes stateless Streamable HTTP MCP at `http://localhost:3001/mcp`. Obtain a bearer token using signup/login, or for an isolated test user run:
+The MCP endpoint is **`http://localhost:3001/mcp`** when running locally. It uses the official MCP SDK and stateless Streamable HTTP with JSON responses. Authenticate every request, including tool discovery, using the user's bearer token. The server does not provide standalone GET or DELETE streams. Native clients without an `Origin` header are supported; browser origins are denied unless explicitly listed in `MCP_ALLOWED_ORIGINS`.
 
-```sh
-curl -X POST http://localhost:3001/api/eval/token -H "Content-Type: application/json" -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+A successful tool call returns a typed `result` in `structuredContent` and as JSON text content. Clients should handle MCP tool errors as errors, rather than assuming every call completed. Never put a token in source code, a shared log, or a committed configuration file.
+
+### Tools
+
+| Tool | Main inputs | Behavior |
+| --- | --- | --- |
+| `search_restaurants` | Query, cuisine, open status, minimum restaurant rating, sort, pagination | Searches restaurants in the authenticated user's city. Descriptions are omitted. |
+| `search_dishes` | Query, dish/restaurant/cuisine filters, diet, listed allergen exclusions, price, ETA, rating, sort, pagination | Applies profile rules and filters, sorts the matching set, then paginates. |
+| `get_menu` | `restaurant_id` | Returns dishes suitable for the saved profile and omits the restaurant description. |
+| `add_to_cart` | `dish_id`, optional `quantity`, optional `constraints` | Adds an eligible dish, enforcing profile and supplied task restrictions. |
+| `update_cart` | `dish_id`, `quantity`, optional `constraints` | Sets an item's quantity; zero removes it. |
+| `remove_from_cart` | `dish_id` | Removes the item from the cart. |
+| `view_cart` | None | Returns cart items, fees, total, estimated ETA when available, and issues. |
+| `preview_order` | Optional `constraints` | Validates the cart and returns a confirmation ID, expiry, total, and high-value confirmation flag. |
+| `place_order` | `confirmation_id`, optional `additional_confirmed` | Places a simulated order using a valid preview. |
+| `track_order` | `order_id` | Returns an order owned by the authenticated user. |
+| `cancel_order` | `order_id` | Cancels an eligible order owned by the authenticated user. |
+
+The MCP SDK exposes the complete input and output schemas through tool discovery. Search accepts these dish sort values: `name`, `price_asc`, `price_desc`, `rating`, `rating_asc`, `restaurant_rating`, `restaurant_rating_asc`, `spice_desc`, `spice_asc`, `prep_minutes`, `eta`, and `recommendation`. `rating` refers to the dish; restaurant rating has separate sort values. Prices are item prices, not final cart totals.
+
+### Connecting an MCP client
+
+Configure an MCP-compatible client to use Streamable HTTP at the endpoint above and send `Authorization: Bearer <token>` on every request. Some hosted assistants require OAuth discovery; this server provides bearer authentication but is not an OAuth authorization server, so such clients need an appropriate additional authorization layer.
+
+The following example uses the installed official SDK to discover tools and search dishes. Run it from the project directory with `TWIGGY_TOKEN` set in the environment. It does not add or order anything.
+
+```js
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+
+const token = process.env.TWIGGY_TOKEN;
+if (!token) throw new Error('Set TWIGGY_TOKEN first');
+const client = new Client({ name: 'twiggy-example', version: '1.0.0' });
+const transport = new StreamableHTTPClientTransport(
+  new URL('http://localhost:3001/mcp'),
+  { requestInit: { headers: { Authorization: `Bearer ${token}` } } },
+);
+
+try {
+  await client.connect(transport);
+  console.log((await client.listTools()).tools.map(tool => tool.name));
+  const response = await client.callTool({
+    name: 'search_dishes',
+    arguments: { sort: 'price_asc', limit: 3 },
+  });
+  if (response.isError) throw new Error('Dish search failed');
+  console.log(response.structuredContent.result);
+} finally {
+  await client.close();
+}
 ```
 
-Configure an MCP client for Streamable HTTP with the endpoint URL and header `Authorization: Bearer <token>` on **every request**. Do not share or commit the token. The server uses JSON responses, requires an authenticated user even for tool discovery, and is stateless; standalone GET/DELETE streams are not supported. Browser-origin requests are rejected by default. If a browser client is trusted, set `MCP_ALLOWED_ORIGINS` to a comma-separated exact list of origins (including scheme and port). Native clients without an Origin header remain supported. Terminate TLS at a trusted proxy for remote deployment, restrict the unauthenticated test-token endpoint, and add production rate limiting and deployment controls. This is not an OAuth server and hosted assistants requiring OAuth discovery cannot connect without an appropriate authorization layer.
+### Temporary restrictions and confirmation
 
-Tools include `search_restaurants`, `search_dishes`, `get_menu`, `add_to_cart`, `update_cart`, `remove_from_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, and `cancel_order`. Successful tool responses contain a typed `result` in `structuredContent` and as JSON text. Search uses the same backend filters, recommendation ranking and sorting as Genie. Restaurant descriptions are omitted from MCP results; remaining dataset text must still be treated as untrusted data. A valid, unexpired, user-owned preview `confirmation_id` is required for `place_order`; for totals over ?2,000, `additional_confirmed: true` is also required. The assistant must show the preview and obtain explicit confirmation, with a separate confirmation for high totals. The server cannot independently prove that an external client actually obtained human consent.
+For a current-task hard restriction, supply `exclude_allergens` and `task_diet` to dish search. Pass `constraints: { excluded_allergens: [...], diet: "veg" }` as applicable to cart changes and `preview_order`. The preview stores the supplied restrictions and placement rechecks them. Unsupported listed-allergen requests fail closed.
 
-Saved profile diet and listed allergen restrictions are enforced by commerce on every mutation and placement. For current-task restrictions, a client must pass `exclude_allergens` and `task_diet` to dish search and `constraints: {excluded_allergens, diet}` to add/update and preview. The preview binds supplied constraints and placement rechecks them. The server is stateless across MCP calls and cannot detect when an external client forgets a current-task restriction; clients must preserve it throughout the task. Unsupported allergen exclusions are rejected; listed labels do not establish allergen-free preparation or absence of cross-contact. Genie currently uses its own mode-scoped tool adapter over the same backend services, not an MCP client; the brief's same-MCP-tools integration remains incomplete.
+The MCP transport is stateless between calls: an external client must preserve and resend current-task restrictions. The server cannot infer that a client forgot one. Saved profile restrictions are checked independently of those supplied task restrictions.
 
-Live Groq smoke test: verified catalogue search, “Pehla wala add kar do”, “Isko do kar do”, order preview and “Nahi, abhi order mat karo” using GPT-OSS 20B; no order was placed. One initial quantity update was blocked by Groq's token-per-minute rate limit. A later test exposed missing budget-overage disclosure and an inconsistent preview response; the application now explicitly warns when a changed cart exceeds the active requested total and handles a direct decline deterministically. These are limited smoke checks, not the 25-intent evaluation or a measure of overall accuracy. The 25-intent evaluation has not yet been run.
+An assistant should show the actual preview and obtain the user's explicit approval before calling `place_order`. For totals above Rs 2,000, it should obtain a separate additional approval before setting `additional_confirmed: true`. The server requires the ID and high-value flag, but an external client's flag is an assertion; the server cannot prove a person saw or approved the preview. The same caveat applies to confirmation before external cancellation calls.
+
+## Genie assistant
+
+Set `GROQ_API_KEY` before starting the backend. Genie can use catalog, cart, and order tools, and can use conversation context for follow-ups such as adjusting the quantity of an identified dish. The server stores owner-scoped conversations, messages, shown IDs, search conditions, restrictions, and pending confirmation state in SQLite. History is trimmed as whole messages before calling the provider.
+
+Ordering chat and order-help chat have different tool permissions. Ordering chat cannot track or cancel an order; order-help chat is tied to a selected user-owned order and exposes tracking and cancellation operations. The application requires a later affirmative user turn after showing a preview. Orders above Rs 2,000 require a second affirmative turn. Cancellation also requires confirmation in the app.
+
+Genie distinguishes hard exclusions from soft avoids and does not silently save temporary avoids to the user's profile. Supported aliases include common terms such as `moongfali` for peanut. Unsupported task restrictions stop unsafe operations rather than pretending the dataset can verify them. The model can still misunderstand a request; model behavior needs live evaluation.
+
+Tool activity is streamed to the UI through authenticated SSE. The final model response is currently buffered, rather than streamed token by token. Transient provider failures are retried within limits, tool iterations are capped, and tools are not replayed as a provider retry. A crash after order placement but before conversation state is saved can leave the chat stale; check Orders before retrying an uncertain action.
+
+## Catalog and search
+
+The supplied dataset contains 120 restaurants and 3,000 dishes across Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, and Pune, plus 40 sample intents. Dishes include `veg_type`, Jain compatibility, spice level, allergen labels, price, preparation time, and dish rating. Restaurant data includes city, cuisine, coordinates, open status, and restaurant rating. Spice values range from **0 to 5** in the data.
+
+The importer reads JSON, validates records, and upserts them without deleting older records that might be referenced by orders. It stores restaurant descriptions as untrusted data. MCP responses omit those descriptions; remaining dataset text must still not be treated as instructions. The dataset does not provide complete ingredient lists, calories, cross-contact information, or live restaurant status. See [server/DATASET.md](server/DATASET.md) for the field and import details.
+
+Search filters include restaurant, cuisine, dish name, diet, Jain compatibility, spice, price, ratings, preparation time, and ETA where available. Filtering and suitability checks occur before sorting and pagination. Explicit sorts can use history as a tie-breaker. A soft avoid normally groups dishes by the number of matching listed avoid items before applying the requested sort; `avoid_priority: "sort"` makes the requested sort primary. Neither behavior turns a soft avoid into a saved allergy.
+
+`max_price` is the dish's item price. The full order total depends on the cart and delivery fee and is shown in the cart and preview. ETA is a simulation: preparation time plus straight-line distance at an assumed 20 km/h, rounded up. It requires coordinates; missing information produces an unavailable ETA or rejects an ETA sort/filter instead of inventing one. The bounded dataset is sorted in application memory, so this implementation is not designed as a large-scale search engine.
+
+## Order-history recommendations
+
+A `recommendation` dish sort uses the authenticated user's latest 30 delivered, non-cancelled orders. The order simulator derives status from time; history uses the same effective status as commerce. Since there is no delivery timestamp, the window uses `created_at` descending, then order ID descending. Other users' orders are never included.
+
+The backend calculates the score; the model does not receive numeric scores or rank the dataset itself. There is no minimum history requirement:
+
+| Signal | Rule | Points |
+| --- | --- | --- |
+| Exact spice level | At least 40% of usable ordered dish units have the candidate's spice level. | 3 |
+| Exact dish | Appeared in one separate delivered order. | 2 |
+| Exact dish | Appeared in two or more separate delivered orders. | 4 total |
+| Restaurant cuisine | At least 40% of usable ordered dish units are associated with that restaurant cuisine. | 3 |
+
+Quantities count as dish units for spice and cuisine percentages. For the exact-dish signal, multiple units in one order still count as one order. Restaurant cuisine is a restaurant label, not proof of every dish's cuisine. Missing or unknown snapshot dishes do not contribute usable units. There is no ingredient-based scoring.
+
+The settings live in `RECOMMENDATION_CONFIG` in [server/catalog.mjs](server/catalog.mjs). Recommendation ties use dish rating descending, then dish ID. With no usable history, all scores are zero and the same rating/ID order is used; `history_signal` tells the client whether usable history exists. Filters and hard restrictions always come first, and an explicit requested sort takes priority over the history score.
+
+## Cart, confirmation, and orders
+
+A cart may contain dishes from one restaurant. The server checks restaurant availability, city, saved diet, and listed allergens when adding; it revalidates the cart when previewing and placing an order. Unknown allergen metadata or a saved allergy outside the supported labels fails closed. Profile changes can make an existing cart invalid.
+
+The simulated total is the item subtotal plus a Rs 30 delivery fee. The cart's preparation component uses the maximum item preparation time. A preview records the current cart, profile version, and supplied request restrictions. Its confirmation ID:
+
+- belongs to the user who created the preview;
+- expires after ten minutes;
+- is single-use and consumed transactionally;
+- becomes invalid when the cart or profile changes; and
+- requires an extra confirmation flag for totals above Rs 2,000.
+
+The simulator progresses through `PLACED`, `ACCEPTED`, `PREPARING`, `OUT_FOR_DELIVERY`, and `DELIVERED`. Status is calculated from the persisted creation time and the configured interval. Orders may be cancelled while `PLACED` or `ACCEPTED`. Prices and items are stored in order snapshots; carts and orders are user-owned.
+
+## Commerce HTTP API
+
+The REST API and MCP tools share the backend services but use different argument conventions. The REST API uses camelCase for cart and confirmation inputs; MCP uses the snake_case input names in the table above.
+
+| Route | Purpose |
+| --- | --- |
+| `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/logout` | Account/session operations. |
+| `POST /api/eval/token` | Create an isolated evaluation user and token. |
+| `GET /api/auth/me`, `GET /api/profile`, `PUT /api/profile` | Read session/profile and update profile. |
+| `GET /api/restaurants`, `GET /api/dishes`, `GET /api/restaurants/:id/menu` | Catalog browsing; supplying a valid bearer applies profile restrictions. |
+| `GET /api/cart`, `POST /api/cart`, `PATCH /api/cart/:dishId`, `DELETE /api/cart/:dishId`, `DELETE /api/cart` | View and change the authenticated user's cart. |
+| `POST /api/preview`, `POST /api/orders` | Preview and place a simulated order. |
+| `GET /api/orders`, `GET /api/orders/:id`, `POST /api/orders/:id/cancel` | List, inspect, and cancel owned orders. |
+
+For REST cart addition use `{ "dishId": "...", "quantity": 1 }`; quantity updates use `{ "quantity": 2 }`. REST placement accepts `{ "confirmationId": "...", "additionalConfirmed": true }`, where the extra boolean is required for high-value orders. See [server/DATASET.md](server/DATASET.md) for detailed search filter names.
+
+## Safety and trust boundaries
+
+- **Identity and ownership:** MCP and private REST operations authenticate a bearer token. Carts, previews, and orders are scoped to that user. Logout revokes the token.
+- **Diet and allergy:** Saved restrictions are enforced by backend checks, including when a caller directly attempts a cart mutation. Unknown allergen information and unsupported saved allergies fail closed. Listed labels cannot guarantee ingredient or cross-contact safety.
+- **Request restrictions:** Genie keeps them in conversation state. MCP clients must supply them explicitly on the relevant calls; a preview binds what was supplied.
+- **Order confirmation:** The backend requires an owned, current, unused preview. The Genie UI asks for approval in later turns. A third-party MCP client's statements about human consent cannot be independently verified by this server.
+- **Untrusted content:** Dataset descriptions are not instructions. MCP removes restaurant descriptions; no prompt-injection defense can make arbitrary model output or untrusted text inherently reliable.
+- **Transport:** Browser MCP origins are denied unless explicitly configured. The local endpoint is plain HTTP; remote use needs TLS and deployment controls.
+- **Simulation:** ETAs, restaurant acceptance, and delivery status are simulated. Do not rely on them for real food safety or delivery decisions.
+
+## Testing and evaluation
+
+Run the backend suite and production frontend build:
+
+```sh
+npm run test:backend
+npm run build
+```
+
+The backend suite covers catalog import and sorting, history ranking, saved and temporary restrictions, user isolation, cart and order behavior, confirmation expiry and replay, simulated status, Genie tool restrictions, and MCP interoperability using the official SDK client over a loopback HTTP server. In the last implementation run, **50 backend tests passed** and the build completed. This is a recorded local run, not a guarantee about future changes or production deployment.
+
+Genie tests use a mocked provider for many flows and do not measure live model intelligence. `npm run eval:genie` uses a configured Groq key, makes provider requests that can incur cost, and writes `.qa/genie-exploratory-eval.json`. It runs the first 25 sample intents as a single-turn exploratory harness; success and constraint violations require manual review. It does **not** establish full end-to-end task success, MCP evaluation results, cost, or multi-turn accuracy. No aggregate 25-intent success or cost numbers are claimed.
+
+Limited earlier live English and Hinglish smoke checks exercised search, selecting and updating a dish, preview, and declining an order. They are not a replacement for a reproducible end-to-end evaluation. UI/browser integration should be verified separately for the deployed environment.
+
+## Deployment considerations
+
+No deployment or uptime guarantee is provided. Before exposing this application beyond a controlled environment:
+
+1. Terminate HTTPS at a trusted reverse proxy and secure the service-to-proxy boundary.
+2. Restrict or disable public access to `/api/eval/token` and add rate limiting and abuse controls.
+3. Protect bearer tokens and provider keys; review browser token storage, session lifecycle, account recovery, and authentication controls.
+4. Configure `MCP_ALLOWED_ORIGINS` only for browser origins you trust; native clients without `Origin` can still authenticate.
+5. Use durable, backed-up SQLite storage. SQLite's single-node model is not a multi-instance persistence strategy.
+6. Review access logs and monitoring so credentials, confirmation IDs, and sensitive user data are not exposed.
+7. Add an appropriate authorization layer if a target hosted MCP client requires OAuth discovery.
+8. Perform deployment-specific security, accessibility, and end-to-end testing.
+
+## Project layout
+
+```text
+src/                       React application and frontend API client
+server/app.mjs             Express API and MCP router mounting
+server/auth.mjs            Accounts, profiles, sessions, and evaluation tokens
+server/catalog.mjs         Search, safety filtering, ETA, and recommendations
+server/commerce.mjs        Cart, preview, order transactions, and ownership
+server/order-status.mjs    Shared simulated status calculation
+server/mcp/                MCP Streamable HTTP adapter and tool definitions
+server/genie/              Genie routes, conversations, provider, and tools
+server/*.test.mjs          Backend, Genie, and MCP tests
+server/genie-eval.mjs      Exploratory live-provider evaluation harness
+dataset/twiggy_genie_v1/   Supplied dataset and sample intents
+```
+
+## Known limitations
+
+- Genie uses a separate tool adapter over shared services, rather than invoking MCP as a client.
+- External MCP clients are responsible for retaining current-task restrictions and for obtaining human confirmation; server-side flags do not prove human consent.
+- The evaluation harness is exploratory and does not provide the complete scored 25-intent end-to-end evaluation.
+- The application has no OAuth server, real payments, real delivery tracking, or live restaurant data.
+- Allergen data is incomplete and does not establish cross-contact safety. Ingredient and calorie information is unavailable.
+- The MCP endpoint is stateless and does not provide standalone GET/DELETE streams or server-pushed tracking.
+- The current SQLite and in-memory catalog sorting approach is suited to this bounded single-node project, not a distributed high-scale deployment.
+- Genie answer text is buffered, and uncertain order outcomes after a crash need manual reconciliation.
