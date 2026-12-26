@@ -261,6 +261,8 @@ The backend suite covers catalog import and sorting, history ranking, saved and 
 
 Genie tests use a mocked provider for many flows and do not measure live model intelligence. `npm run eval:genie` uses a configured Groq key, makes provider requests that can incur cost, and writes `.qa/genie-exploratory-eval.json`. It runs the first 25 sample intents as a single-turn exploratory harness; success and constraint violations require manual review. It does **not** establish full end-to-end task success, MCP evaluation results, cost, or multi-turn accuracy. No aggregate 25-intent success or cost numbers are claimed.
 
+A separate manual first-turn review of all 40 organizer-provided sample intents is saved in [the evaluation report](evaluation-results/sample-intents-review.md), with raw traces and a four-case retry in the same directory. It found 11 passes, 8 failures, and 21 inconclusive cases; it is not an end-to-end or hidden-test score. The reproducible capture runner is `node --env-file-if-exists=.env server/eval-sample-intents.mjs`; it makes live provider requests and does not automatically grade them. Set `EVAL_IDS` to comma-separated case IDs to write a separate retry file.
+
 Limited earlier live English and Hinglish smoke checks exercised search, selecting and updating a dish, preview, and declining an order. They are not a replacement for a reproducible end-to-end evaluation. UI/browser integration should be verified separately for the deployed environment.
 
 ## Deployment considerations
