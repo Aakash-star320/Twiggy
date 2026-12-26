@@ -1,5 +1,6 @@
 import express from 'express';
 import {genieRouter} from './genie/routes.mjs';
+import {mcpRouter} from './mcp/routes.mjs';
 import {initDb,importDataset} from './db.mjs';
 import {register,login,evalToken,authenticate,logout,updateProfile} from './auth.mjs';
 import {searchRestaurants,searchDishes,getMenu} from './catalog.mjs';
@@ -11,6 +12,7 @@ const token=req=>req.headers.authorization?.match(/^Bearer\s+(\S+)$/i)?.[1];
 const protectedRoute=(req,res,next)=>{req.user=authenticate(token(req));if(!req.user)return res.status(401).json({error:'Authentication required'});next()};
 app.post('/api/eval/token',wrap(req=>evalToken(req.body)));app.post('/api/auth/signup',wrap(req=>register(req.body)));app.post('/api/auth/login',wrap(req=>login(req.body)));
 const optionalUser=(req,res,next)=>{req.user=authenticate(token(req));next()};
+app.use('/mcp',mcpRouter);
 app.get('/api/restaurants',optionalUser,wrap(req=>searchRestaurants(req.query,req.user)));app.get('/api/dishes',optionalUser,wrap(req=>searchDishes(req.query,req.user)));app.get('/api/restaurants/:id/menu',optionalUser,wrap(req=>getMenu(req.params.id,req.user)));
 app.use('/api',protectedRoute);app.use('/api/genie',genieRouter);app.post('/api/auth/logout',wrap(req=>{logout(token(req));return {ok:true}}));app.get('/api/auth/me',wrap(req=>req.user));app.get('/api/profile',wrap(req=>req.user));app.put('/api/profile',wrap(req=>updateProfile(req.user,req.body)));
 
