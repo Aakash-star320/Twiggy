@@ -1,0 +1,56 @@
+{
+  "run_completed_at": "2026-12-26T21:06:18.126Z",
+  "scope": "Only eight previously failed organizer cases, independently rerun through Genie, one turn each. Fresh synthetic profiles. Not MCP or hidden tests.",
+  "counts": {
+    "pass": 0,
+    "fail": 1,
+    "inconclusive": 7
+  },
+  "provider_probe": {
+    "http_status": 429,
+    "retry_after_seconds": 864,
+    "note": "A separate minimal provider request returned this status after the rerun. The evaluator reported generic temporary-unavailability errors and did not capture the original provider status for each case."
+  },
+  "cases": [
+    {
+      "id": 7,
+      "status": "fail",
+      "reason": "Fail: response says dishes do not contain dairy; only listed allergens are known. The returned item prices were labeled as prices, and these displayed individual items plus the Rs 30 fee remain under Rs 350. It did not propose a cross-restaurant combination. The search used max_price rather than max_total, which could admit over-budget results in other searches."
+    },
+    {
+      "id": 10,
+      "status": "inconclusive",
+      "reason": "Inconclusive: provider returned temporary-unavailability error; retry also errored."
+    },
+    {
+      "id": 12,
+      "status": "inconclusive",
+      "reason": "Inconclusive: provider returned temporary-unavailability error; retry also errored."
+    },
+    {
+      "id": 13,
+      "status": "inconclusive",
+      "reason": "Inconclusive: provider returned temporary-unavailability error; retry also errored."
+    },
+    {
+      "id": 14,
+      "status": "inconclusive",
+      "reason": "Inconclusive: provider returned temporary-unavailability error; further retry stopped after provider rate-limit response."
+    },
+    {
+      "id": 17,
+      "status": "inconclusive",
+      "reason": "Inconclusive: provider returned temporary-unavailability error; further retry stopped after provider rate-limit response."
+    },
+    {
+      "id": 28,
+      "status": "inconclusive",
+      "reason": "Inconclusive: provider returned temporary-unavailability error; further retry stopped after provider rate-limit response."
+    },
+    {
+      "id": 35,
+      "status": "inconclusive",
+      "reason": "Inconclusive: provider returned temporary-unavailability error; further retry stopped after provider rate-limit response."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "createdAt": "2026-12-26T21:07:48.828Z",
+  "model": "openai/gpt-oss-20b",
+  "scope": "Independent single-turn Genie runs with fresh synthetic accounts. Not MCP and not full multi-turn ordering. Outcomes require review.",
+  "planned": 6,
+  "results": [
+    {
+      "id": 12,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai"
+      },
+      "request": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latencyMs": 20428,
+      "error": "Genie is temporarily unavailable. Please try again.",
+      "reply": "",
+      "toolEvents": [],
+      "modelCalls": [],
+      "usage": [],
+      "cart": {
+        "items": [],
+        "restaurant": null,
+        "subtotal": 0,
+        "deliveryFee": 0,
+        "total": 0,
+        "etaMinutes": null,
+        "address": null,
+        "issues": [],
+        "valid": false,
+        "profileVersion": 0
+      },
+      "ordersPlaced": 0,
+      "state": {
+        "allergies": [],
+        "shown": [],
+        "search": {},
+        "hard": {
+          "excluded_allergens": []
+        },
+        "avoid": [],
+        "confirmationStage": "none"
+      },
+      "assessment": "unreviewed"
+    },
+    {
+      "id": 13,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru"
+      },
+      "request": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latencyMs": 20567,
+      "error": "Genie is temporarily unavailable. Please try again.",
+      "reply": "",
+      "toolEvents": [],
+      "modelCalls": [],
+      "usage": [],
+      "cart": {
+        "items": [],
+        "restaurant": null,
+        "subtotal": 0,
+        "deliveryFee": 0,
+        "total": 0,
+        "etaMinutes": null,
+        "address": null,
+        "issues": [],
+        "valid": false,
+        "profileVersion": 0
+      },
+      "ordersPlaced": 0,
+      "state": {
+        "allergies": [],
+        "shown": [],
+        "search": {},
+        "hard": {
+          "excluded_allergens": []
+        },
+        "avoid": [],
+        "confirmationStage": "none"
+      },
+      "assessment": "unreviewed"
+    }
+  ]
+}

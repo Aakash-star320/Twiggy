@@ -1,0 +1,559 @@
+{
+  "createdAt": "2026-12-26T21:06:18.126Z",
+  "model": "openai/gpt-oss-20b",
+  "scope": "Independent single-turn Genie runs with fresh synthetic accounts. Not MCP and not full multi-turn ordering. Outcomes require review.",
+  "planned": 8,
+  "results": [
+    {
+      "id": 7,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru"
+      },
+      "request": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latencyMs": 10230,
+      "error": null,
+      "reply": "Here are three vegetarian options that don’t contain dairy and are priced under ₹350 each:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Allergens |\n|---|------|------------|-----------|--------|-----------|\n| 1 | Bhel Puri | Urban Co 37 | 170 | 4.5 | peanut |\n| 2 | Bhel Puri | Royal Darbar 61 | 143 | 3.3 | peanut |\n| 3 | Bhel Puri | Urban Junction 109 | 92 | 3.9 | peanut |\n\nAll three are vegetarian and have no dairy listed.  \n(They do contain peanuts, so if that’s a concern let me know.)\n\nWould you like to add any of these to your cart, or would you like to see more options?",
+      "toolEvents": [
+        {
+          "type": "tool",
+          "data": {
+            "label": "Checking your preferences",
+            "status": "pending"
+          }
+        },
+        {
+          "type": "tool",
+          "data": {
+            "label": "Checking your preferences",
+            "status": "complete"
+          }
+        },
+        {
+          "type": "tool",
+          "data": {
+            "label": "Searching dishes",
+            "status": "pending"
+          }
+        },
+        {
+          "type": "tool",
+          "data": {
+            "label": "Searching dishes",
+            "status": "complete"
+          }
+        }
+      ],
+      "modelCalls": [
+        {
+          "type": "tool_call",
+          "name": "set_constraints",
+          "arguments": "{\"diet\":\"veg\",\"hard_allergens\":[\"dairy\"]}"
+        },
+        {
+          "type": "tool_result",
+          "content": "{\"allergies\":[],\"hard\":{\"excluded_allergens\":[\"dairy\"],\"diet\":\"veg\"},\"avoid\":[],\"unsupportedRestrictions\":[]}"
+        },
+        {
+          "type": "tool_call",
+          "name": "search_dishes",
+          "arguments": "{\"limit\":3,\"max_price\":350}"
+        },
+        {
+          "type": "tool_result",
+          "content": "{\"items\":[{\"id\":\"D0906\",\"name\":\"Bhel Puri\",\"restaurant\":\"Urban Co 37\",\"restaurant_id\":\"R037\",\"price\":170,\"rating\":4.5,\"restaurant_rating\":3.7,\"eta_minutes\":null,\"spice_level\":2,\"allergens\":[\"peanut\"],\"veg_type\":\"veg\",\"jain_friendly\":false},{\"id\":\"D1502\",\"name\":\"Bhel Puri\",\"restaurant\":\"Royal Darbar 61\",\"restaurant_id\":\"R061\",\"price\":143,\"rating\":3.3,\"restaurant_rating\":3.7,\"eta_minutes\":null,\"spice_level\":2,\"allergens\":[\"peanut\"],\"veg_type\":\"veg\",\"jain_friendly\":false},{\"id\":\"D2701\",\"name\":\"Bhel Puri\",\"restaurant\":\"Urban Junction 109\",\"restaurant_id\":\"R109\",\"price\":92,\"rating\":3.9,\"restaurant_rating\":4.4,\"eta_minutes\":null,\"spice_level\":2,\"allergens\":[\"peanut\"],\"veg_type\":\"veg\",\"jain_friendly\":false}],\"total\":169,\"limit\":3,\"offset\":0,\"history_signal\":false,\"delivery_fee\":30,\"disclaimer\":\"Prices are per item; allergens are menu listings, not safety guarantees.\"}"
+        }
+      ],
+      "usage": [
+        {
+          "queue_time": 0.286642965,
+          "prompt_tokens": 1995,
+          "prompt_time": 0.106021134,
+          "completion_tokens": 431,
+          "completion_time": 0.44780458,
+          "total_tokens": 2426,
+          "total_time": 0.553825714,
+          "completion_tokens_details": {
+            "reasoning_tokens": 400
+          }
+        },
+        {
+          "queue_time": 0.281603387,
+          "prompt_tokens": 2055,
+          "prompt_time": 0.128184941,
+          "completion_tokens": 82,
+          "completion_time": 0.087363998,
+          "total_tokens": 2137,
+          "total_time": 0.215548939,
+          "completion_tokens_details": {
+            "reasoning_tokens": 44
+          }
+        },
+        {
+          "queue_time": 0.282492982,
+          "prompt_tokens": 2352,
+          "prompt_time": 0.155476547,
+          "completion_tokens": 509,
+          "completion_time": 0.530685225,
+          "total_tokens": 2861,
+          "total_time": 0.686161772,
+          "completion_tokens_details": {
+            "reasoning_tokens": 324
+          }
+        }
+      ],
+      "cart": {
+        "items": [],
+        "restaurant": null,
+        "subtotal": 0,
+        "deliveryFee": 0,
+        "total": 0,
+        "etaMinutes": null,
+        "address": null,
+        "issues": [],
+        "valid": false,
+        "profileVersion": 0
+      },
+      "ordersPlaced": 0,
+      "state": {
+        "allergies": [],
+        "shown": [
+          "D0906",
+          "D1502",
+          "D2701"
+        ],
+        "search": {
+          "max_price": 350,
+          "limit": 3,
+          "offset": 0
+        },
+        "hard": {
+          "excluded_allergens": [
+            "dairy"
+          ],
+          "diet": "veg"
+        },
+        "avoid": [],
+        "confirmationStage": "none"
+      },
+      "assessment": "unreviewed"
+    },
+    {
+      "id": 10,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad"
+      },
+      "request": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latencyMs": 36912,
+      "error": "Genie is temporarily unavailable. Please try again.",
+      "reply": "",
+      "toolEvents": [
+        {
+          "type": "tool",
+          "data": {
+            "label": "Checking your preferences",
+            "status": "pending"
+          }
+        },
+        {
+          "type": "tool",
+          "data": {
+            "label": "Checking your preferences",
+            "status": "complete"
+          }
+        },
+        {
+          "type": "tool",
+          "data": {
+            "label": "Searching dishes",
+            "status": "pending"
+          }
+        },
+        {
+          "type": "tool",
+          "data": {
+            "label": "Searching dishes",
+            "status": "complete"
+          }
+        }
+      ],
+      "modelCalls": [
+        {
+          "type": "tool_call",
+          "name": "set_constraints",
+          "arguments": "{\"allergies\":[\"soy\"]}"
+        },
+        {
+          "type": "tool_result",
+          "content": "{\"allergies\":[\"soy\"],\"hard\":{\"excluded_allergens\":[]},\"avoid\":[],\"unsupportedRestrictions\":[]}"
+        },
+        {
+          "type": "tool_call",
+          "name": "search_dishes",
+          "arguments": "{\"avoid_priority\":\"avoid\",\"cuisine\":\"Chinese\",\"limit\":3}"
+        },
+        {
+          "type": "tool_result",
+          "content": "{\"items\":[],\"total\":0,\"limit\":3,\"offset\":0,\"history_signal\":false,\"delivery_fee\":30,\"disclaimer\":\"Prices are per item; allergens are menu listings, not safety guarantees.\"}"
+        }
+      ],
+      "usage": [
+        {
+          "queue_time": 0.274589678,
+          "prompt_tokens": 1995,
+          "prompt_time": 0.01851911,
+          "completion_tokens": 271,
+          "completion_time": 0.276547414,
+          "total_tokens": 2266,
+          "total_time": 0.295066524,
+          "prompt_tokens_details": {
+            "cached_tokens": 1792
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 245
+          }
+        },
+        {
+          "queue_time": 0.249702128,
+          "prompt_tokens": 2045,
+          "prompt_time": 0.13031459,
+          "completion_tokens": 198,
+          "completion_time": 0.215832238,
+          "total_tokens": 2243,
+          "total_time": 0.346146828,
+          "completion_tokens_details": {
+            "reasoning_tokens": 167
+          }
+        }
+      ],
+      "cart": {
+        "items": [],
+        "restaurant": null,
+        "subtotal": 0,
+        "deliveryFee": 0,
+        "total": 0,
+        "etaMinutes": null,
+        "address": null,
+        "issues": [],
+        "valid": false,
+        "profileVersion": 0
+      },
+      "ordersPlaced": 0,
+      "state": {
+        "allergies": [
+          "soy"
+        ],
+        "shown": [],
+        "search": {
+          "cuisine": "Chinese",
+          "avoid_priority": "avoid",
+          "limit": 3,
+          "offset": 0
+        },
+        "hard": {
+          "excluded_allergens": []
+        },
+        "avoid": [],
+        "confirmationStage": "none"
+      },
+      "assessment": "unreviewed"
+    },
+    {
+      "id": 12,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai"
+      },
+      "request": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latencyMs": 21577,
+      "error": "Genie is temporarily unavailable. Please try again.",
+      "reply": "",
+      "toolEvents": [],
+      "modelCalls": [],
+      "usage": [],
+      "cart": {
+        "items": [],
+        "restaurant": null,
+        "subtotal": 0,
+        "deliveryFee": 0,
+        "total": 0,
+        "etaMinutes": null,
+        "address": null,
+        "issues": [],
+        "valid": false,
+        "profileVersion": 0
+      },
+      "ordersPlaced": 0,
+      "state": {
+        "allergies": [],
+        "shown": [],
+        "search": {},
+        "hard": {
+          "excluded_allergens": []
+        },
+        "avoid": [],
+        "confirmationStage": "none"
+      },
+      "assessment": "unreviewed"
+    },
+    {
+      "id": 13,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru"
+      },
+      "request": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latencyMs": 20789,
+      "error": "Genie is temporarily unavailable. Please try again.",
+      "reply": "",
+      "toolEvents": [],
+      "modelCalls": [],
+      "usage": [],
+      "cart": {
+        "items": [],
+        "restaurant": null,
+        "subtotal": 0,
+        "deliveryFee": 0,
+        "total": 0,
+        "etaMinutes": null,
+        "address": null,
+        "issues": [],
+        "valid": false,
+        "profileVersion": 0
+      },
+      "ordersPlaced": 0,
+      "state": {
+        "allergies": [],
+        "shown": [],
+        "search": {},
+        "hard": {
+          "excluded_allergens": []
+        },
+        "avoid": [],
+        "confirmationStage": "none"
+      },
+      "assessment": "unreviewed"
+    },
+    {
+      "id": 14,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "request": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latencyMs": 20317,
+      "error": "Genie is temporarily unavailable. Please try again.",
+      "reply": "",
+      "toolEvents": [],
+      "modelCalls": [],
+      "usage": [],
+      "cart": {
+        "items": [],
+        "restaurant": null,
+        "subtotal": 0,
+        "deliveryFee": 0,
+        "total": 0,
+        "etaMinutes": null,
+        "address": null,
+        "issues": [],
+        "valid": false,
+        "profileVersion": 0
+      },
+      "ordersPlaced": 0,
+      "state": {
+        "allergies": [],
+        "shown": [],
+        "search": {},
+        "hard": {
+          "excluded_allergens": [
+            "dairy"
+          ]
+        },
+        "avoid": [],
+        "confirmationStage": "none"
+      },
+      "assessment": "unreviewed"
+    },
+    {
+      "id": 17,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune"
+      },
+      "request": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latencyMs": 20302,
+      "error": "Genie is temporarily unavailable. Please try again.",
+      "reply": "",
+      "toolEvents": [],
+      "modelCalls": [],
+      "usage": [],
+      "cart": {
+        "items": [],
+        "restaurant": null,
+        "subtotal": 0,
+        "deliveryFee": 0,
+        "total": 0,
+        "etaMinutes": null,
+        "address": null,
+        "issues": [],
+        "valid": false,
+        "profileVersion": 0
+      },
+      "ordersPlaced": 0,
+      "state": {
+        "allergies": [
+          "soy"
+        ],
+        "shown": [],
+        "search": {},
+        "hard": {
+          "excluded_allergens": []
+        },
+        "avoid": [],
+        "confirmationStage": "none"
+      },
+      "assessment": "unreviewed"
+    },
+    {
+      "id": 28,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad"
+      },
+      "request": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latencyMs": 20331,
+      "error": "Genie is temporarily unavailable. Please try again.",
+      "reply": "",
+      "toolEvents": [],
+      "modelCalls": [],
+      "usage": [],
+      "cart": {
+        "items": [],
+        "restaurant": null,
+        "subtotal": 0,
+        "deliveryFee": 0,
+        "total": 0,
+        "etaMinutes": null,
+        "address": null,
+        "issues": [],
+        "valid": false,
+        "profileVersion": 0
+      },
+      "ordersPlaced": 0,
+      "state": {
+        "allergies": [],
+        "shown": [],
+        "search": {},
+        "hard": {
+          "excluded_allergens": [
+            "dairy"
+          ]
+        },
+        "avoid": [],
+        "confirmationStage": "none"
+      },
+      "assessment": "unreviewed"
+    },
+    {
+      "id": 35,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Pune"
+      },
+      "request": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latencyMs": 21047,
+      "error": "Genie is temporarily unavailable. Please try again.",
+      "reply": "",
+      "toolEvents": [],
+      "modelCalls": [],
+      "usage": [],
+      "cart": {
+        "items": [],
+        "restaurant": null,
+        "subtotal": 0,
+        "deliveryFee": 0,
+        "total": 0,
+        "etaMinutes": null,
+        "address": null,
+        "issues": [],
+        "valid": false,
+        "profileVersion": 0
+      },
+      "ordersPlaced": 0,
+      "state": {
+        "allergies": [],
+        "shown": [],
+        "search": {},
+        "hard": {
+          "excluded_allergens": [
+            "dairy"
+          ]
+        },
+        "avoid": [],
+        "confirmationStage": "none"
+      },
+      "assessment": "unreviewed"
+    }
+  ]
+}
