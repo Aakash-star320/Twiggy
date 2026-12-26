@@ -1,0 +1,2 @@
+const statuses=['PLACED','ACCEPTED','PREPARING','OUT_FOR_DELIVERY','DELIVERED'];
+export function statusFor(row,now=Date.now()){if(row.status==='CANCELLED')return 'CANCELLED';if(row.status==='DELIVERED')return 'DELIVERED';const raw=Number(process.env.STATUS_STEP_MS||60000),step=Number.isFinite(raw)&&raw>0?raw:60000;const index=Math.max(0,Math.min(4,Math.floor((now-row.created_at)/step)));return statuses[Math.max(index,statuses.indexOf(row.status),0)]}

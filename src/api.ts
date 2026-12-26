@@ -8,3 +8,14 @@ export const post=(path:string,data?:unknown)=>request(path,{method:'POST',body:
 export const patch=(path:string,data:unknown)=>request(path,{method:'PATCH',body:JSON.stringify(data)});
 export const put=(path:string,data:unknown)=>request(path,{method:'PUT',body:JSON.stringify(data)});
 export const remove=(path:string)=>request(path,{method:'DELETE'});
+
+export type GenieEvent = {type:string;data:any};
+/** Process incremental SSE frames without assuming network chunk boundaries. */
+export async function streamGenie(path:string,body:unknown,onEvent:(event:GenieEvent)=>void,signal?:AbortSignal){
+ const response=await fetch('/api'+path,{method:'POST',headers:{'Content-Type':'application/json',Accept:'text/event-stream',...(token?{Authorization:`Bearer ${token}`}:{})},body:JSON.stringify(body),signal});
+ if(!response.ok){let message=`Request failed (${response.status}).`;try{const data=await response.json();message=data.error||message}catch{}throw new Error(message)}
+ if(!response.body)throw new Error('The chat stream is unavailable.');
+ const reader=response.body.getReader(),decoder=new TextDecoder();let pending='';
+ const consume=(frame:string)=>{let type='message';const data:string[]=[];for(const line of frame.split(/\r?\n/)){if(line.startsWith('event:'))type=line.slice(6).trim();else if(line.startsWith('data:'))data.push(line.slice(5).trimStart())}if(!data.length)return;const raw=data.join('\n');try{onEvent({type,data:JSON.parse(raw)})}catch{onEvent({type,data:{message:raw}})}};
+ try{while(true){const {value,done}=await reader.read();pending+=decoder.decode(value,{stream:!done});let match:RegExpExecArray|null;while((match=/\r?\n\r?\n/.exec(pending))){consume(pending.slice(0,match.index));pending=pending.slice(match.index+match[0].length)}if(done)break}if(pending.trim())consume(pending)}finally{reader.releaseLock()}
+}

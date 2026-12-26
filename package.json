@@ -8,8 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview --host 0.0.0.0",
-    "server": "node server/index.mjs",
-    "test:backend": "node --test server/*.test.mjs"
+    "server": "node --env-file-if-exists=.env server/index.mjs",
+    "test:backend": "node --test server/*.test.mjs",
+    "eval:genie": "node --env-file-if-exists=.env server/genie-eval.mjs"
   },
   "keywords": [],
   "author": "",
