@@ -264,8 +264,20 @@ npm run eval
 This runs the organizers' sample intents end to end through Genie and writes the results below. It calls Groq, so it costs a small amount. `EVAL_LIMIT=25` runs fewer intents.
 
 <!-- eval:start -->
-Results will be added here.
+Run on 2026-12-27 with `openai/gpt-oss-20b` over 40 of the organizers' sample intents.
+
+| Measure | Result |
+| --- | --- |
+| Task success | 33 of 40 (83%) |
+| Intents with a constraint violation | 0 |
+| Average tool calls per intent | 1.05 |
+| Latency per intent | 1379 ms average, 3223 ms p95 |
+| Cost | $0.0231 total, $0.00058 per intent |
+
+Cost is estimated from reported token usage at $0.075 input and $0.3 output per million tokens. Success is scored in code by [server/eval.mjs](server/eval.mjs) from each intent's expected fields: no violation, and the expected behaviour (dishes or a question, a clarifying question, or a second confirmation). Only the supplied requests are sent, plus "yes" when Genie shows a preview (0 intents).
 <!-- eval:end -->
+
+**Reading these numbers:** each intent is a single request, and none led straight to an order preview. Confirmation before ordering and the second ask above ₹2,000 are therefore checked by the automated tests, not by this run. Traces are in [eval-latest.json](evaluation-results/eval-latest.json).
 
 Earlier review runs and their traces are in [evaluation-results/](evaluation-results/).
 
