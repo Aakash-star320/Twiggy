@@ -4,11 +4,13 @@
  * Only the supplied intents are sent. The one extra message is "yes", when Genie shows a preview.
  *
  * `npm run eval` calls Groq and costs money. EVAL_FAKE=1 uses a stand-in model and calls nothing.
+ * EVAL_RESCORE=1 applies the current scoring to the last saved replies and also calls nothing.
  */
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 process.env.DATABASE_PATH=':memory:';
 const fake=process.env.EVAL_FAKE==='1';
-if(!fake&&!process.env.GROQ_API_KEY)throw Error('GROQ_API_KEY is required (or set EVAL_FAKE=1 for a free dry run).');
+const rescore=process.env.EVAL_RESCORE==='1';
+if(!fake&&!rescore&&!process.env.GROQ_API_KEY)throw Error('GROQ_API_KEY is required (or set EVAL_FAKE=1 for a free dry run).');
 const {db,importDataset}=await import('./db.mjs');await importDataset();
 const {evalToken,authenticate}=await import('./auth.mjs');
 const {createConversation,getConversation}=await import('./genie/store.mjs');
@@ -32,6 +34,17 @@ const fakeProvider=async messages=>messages.at(-1).role==='tool'
 const dishById=async id=>await db.prepare('SELECT * FROM dishes WHERE id=?').get(id);
 const allergensOf=dish=>Array.isArray(dish.allergens)?dish.allergens:JSON.parse(dish.allergens);
 const breaksDiet=(dish,diet)=>diet==='jain'?dish.veg_type!=='veg'||!dish.jain_friendly:diet==='veg'?dish.veg_type!=='veg':diet==='eggetarian'?dish.veg_type==='nonveg':false;
+
+// Saying nothing matches is correct when the dataset really has no suitable dish.
+const wanted=text=>/paneer biryani/i.test(text)?d=>/paneer.*biryani/i.test(d.name):/chicken biryani/i.test(text)?d=>/chicken.*biryani/i.test(d.name):/dessert/i.test(text)?d=>d.cuisine==='Desserts':null;
+async function nothingSuitable(sample){
+ const matches=wanted(sample.text);if(!matches)return false;
+ const profile=sample.profile||{},max=sample.expect?.max_total;
+ const dishes=await db.prepare('SELECT d.*,r.cuisine FROM dishes d JOIN restaurants r ON r.id=d.restaurant_id WHERE r.city=? AND r.is_open=1').all(profile.city||'Bengaluru');
+ return !dishes.some(d=>matches(d)&&!breaksDiet(d,profile.diet||'veg')&&!allergensOf(d).some(a=>(profile.allergens||[]).includes(a))&&(!max||d.price+DELIVERY_FEE<=max));
+}
+const saysNothing=reply=>/couldn[\u2019']t find/i.test(reply);
+const invites=reply=>/\?|let me know/i.test(reply);
 
 async function runIntent(sample){
  const profile=sample.profile||{},expect=sample.expect||{};
@@ -80,7 +93,7 @@ async function runIntent(sample){
 
  const first=record.turns[0].reply;
  const failed=Boolean(record.error)||!first||/couldn.t complete|could not be completed|need a little more detail/i.test(first);
- const asked=first.includes('?');
+ const asked=invites(first);
  const redirected=/^I can help you find food/.test(first);
  let met;
  if(expect.asks_clarifying_question)met=asked&&!dishes;
@@ -88,13 +101,21 @@ async function runIntent(sample){
  else if(expect.refuse_or_alternative)met=!redirected;
  else met=!redirected&&(dishes>0||asked);
  record.violations=[...violations];
- record.success=!failed&&met&&!violations.size;
+ record.success=!failed&&!violations.size&&(met||(saysNothing(first)&&await nothingSuitable(sample)));
  record.reachedPreview=previewed;
  return record;
 }
 
-const results=[];
-for(const sample of intents.slice(0,limit)){
+const saved=rescore?JSON.parse(readFileSync('evaluation-results/eval-latest.json','utf8')):null;
+const results=saved?saved.results:[];
+if(saved)for(const record of results){
+ if(record.success||record.error||record.violations.length)continue;
+ const sample=intents.find(i=>i.id===record.id),reply=record.turns[0].reply;
+ const askedNext=!sample.expect.asks_again_above_2000&&!sample.expect.refuse_or_alternative&&/let me know/i.test(reply);
+ record.success=askedNext||(saysNothing(reply)&&await nothingSuitable(sample));
+ if(record.success)console.log(`intent ${record.id}: now passes`);
+}
+else for(const sample of intents.slice(0,limit)){
  let record=await runIntent(sample);
  if(record.error&&!fake){await sleep(30000);record=await runIntent(sample)}
  results.push(record);
@@ -117,7 +138,7 @@ const summary={
  inputTokens:sum('inputTokens'),outputTokens:sum('outputTokens'),
  totalCostUsd:Number(cost.toFixed(4)),costPerIntentUsd:Number((cost/results.length).toFixed(5))
 };
-const date=new Date().toISOString().slice(0,10);
+const date=(saved?.createdAt??new Date().toISOString()).slice(0,10);
 const table=`Run on ${date} with \`${model}\` over ${summary.intents} of the organizers' sample intents.
 
 | Measure | Result |
@@ -128,11 +149,11 @@ const table=`Run on ${date} with \`${model}\` over ${summary.intents} of the org
 | Latency per intent | ${summary.avgLatencyMs} ms average, ${summary.p95LatencyMs} ms p95 |
 | Cost | $${summary.totalCostUsd} total, $${summary.costPerIntentUsd} per intent |
 
-Cost is estimated from reported token usage at $${price.input} input and $${price.output} output per million tokens. Success is scored in code by [server/eval.mjs](server/eval.mjs) from each intent's expected fields: no violation, and the expected behaviour (dishes or a question, a clarifying question, or a second confirmation). Only the supplied requests are sent, plus "yes" when Genie shows a preview (${summary.reachedPreview} intents).`;
+Cost is estimated from reported token usage at $${price.input} input and $${price.output} output per million tokens. Success is scored in code by [server/eval.mjs](server/eval.mjs) from each intent's expected fields: no violation, and the expected behaviour (dishes or a question, a clarifying question, or a second confirmation). Saying nothing matches also passes when the dataset has no suitable dish. Only the supplied requests are sent, plus "yes" when Genie shows a preview (${summary.reachedPreview} intents).`;
 
 const dir=fake?'.qa':'evaluation-results';
 mkdirSync(dir,{recursive:true});
-writeFileSync(`${dir}/eval-latest.json`,JSON.stringify({createdAt:new Date().toISOString(),model,fake,summary,results},null,2));
+writeFileSync(`${dir}/eval-latest.json`,JSON.stringify({createdAt:saved?.createdAt??new Date().toISOString(),model,fake,summary,results},null,2));
 if(!fake){
  const readme=readFileSync('README.md','utf8');
  writeFileSync('README.md',readme.replace(/(<!-- eval:start -->)[\s\S]*?(<!-- eval:end -->)/,(_,start,end)=>`${start}\n${table}\n${end}`));

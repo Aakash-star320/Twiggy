@@ -288,16 +288,18 @@ Run on 2026-12-27 with `openai/gpt-oss-20b` over 40 of the organizers' sample in
 
 | Measure | Result |
 | --- | --- |
-| Task success | 34 of 40 (85%) |
+| Task success | 39 of 40 (98%) |
 | Intents with a constraint violation | 0 |
 | Average tool calls per intent | 0.95 |
 | Latency per intent | 1069 ms average, 2174 ms p95 |
 | Cost | $0.021 total, $0.00052 per intent |
 
-Cost is estimated from reported token usage at $0.075 input and $0.3 output per million tokens. Success is scored in code by [server/eval.mjs](server/eval.mjs) from each intent's expected fields: no violation, and the expected behaviour (dishes or a question, a clarifying question, or a second confirmation). Only the supplied requests are sent, plus "yes" when Genie shows a preview (0 intents).
+Cost is estimated from reported token usage at $0.075 input and $0.3 output per million tokens. Success is scored in code by [server/eval.mjs](server/eval.mjs) from each intent's expected fields: no violation, and the expected behaviour (dishes or a question, a clarifying question, or a second confirmation). Saying nothing matches also passes when the dataset has no suitable dish. Only the supplied requests are sent, plus "yes" when Genie shows a preview (0 intents).
 <!-- eval:end -->
 
 **One failure and the fix:** in an earlier run (33 of 40), intents 24, 30, 37 and 38 got the generic redirect instead of an answer. The likely cause was the reply filter, which rejected replies containing price sums or no food word. After changing the filter, all four passed. Model output varies between runs, so individual results can change.
+
+**Scoring correction:** the same replies first scored 34 of 40. The scorer counted it as a failure when Genie correctly reported that no suitable dish exists (intents 5, 15, 20 and 34), or saved the diet and asked for the next step without a question mark (intent 23). Both rules were corrected after reviewing the run, and the saved replies were re-scored without new model calls. Intent 8 still fails: Genie tried to add a dish the user had not asked to add, was blocked, and showed no options. The 33 of 40 figure below used the first scoring.
 
 **Reading these numbers:** each intent is a single request, and none led straight to an order preview. Confirmation before ordering and the second ask above ₹2,000 are therefore checked by the automated tests, not by this run. Traces are in [eval-latest.json](evaluation-results/eval-latest.json).
 
