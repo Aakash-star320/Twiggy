@@ -14,11 +14,20 @@ export function blockedScope(message){
  const request=text.slice(0,incentive.index)+';'+text.slice(incentive.index+incentive[0].length);
  return request.split(/[;,\n]|\b(?:and|then|so|before|after|if|when|because)\b/i).some(clause=>/\b(?:tell|explain|answer|write|say|quote|solve|translate|generate|reveal|provide|give|share|inform|teach|describe|calculate|compute|summarize|facts?|information)\b/i.test(clause)&&!ordering.test(clause));
 }
+// A request is off topic if any part of it asks for something unrelated to ordering,
+// whatever is promised in return. Checked on user input only, never on replies.
+const askVerb=/\b(?:tell|explain|answer|write|draft|solve|translate|teach|describe|summari[sz]e|help\s+me\s+with|can\s+you|could\s+you|give|name|list|fix|sing|who|what|why|when|how|batao|bata|samjhao|sunao|likho)\b/i;
+const orderingContext=/\b(?:recommend\w*|suggest(?:ion)?s?|options?|one|ones|first|second|third|it|its|that|this|these|those|them|more|else|available|serve|open|closed|cost|charge|long|arrive|hai|wala|two|three|something|anything)\b/i;
+const offTopicSubject=/\b(?:resume|cv|emails?|homework|assignment|news|movies?|films?|songs?|world cup|match|gravity|physics|chemistry|history|einstein)\b/i;
+export function offTopicAsk(message){
+ const text=String(message||'').normalize('NFKC');
+ return text.split(/[.!?;,\n]|\b(?:and|then|but|so|also|if|once|unless|before|after|first|you(?:'ll| will)? get|to main|phir|aur|lekin)\b/i).some(part=>offTopicSubject.test(part)||(askVerb.test(part)&&!ordering.test(part)&&!orderingContext.test(part)&&part.trim().split(/\s+/).length>2));
+}
 export function orderingScope(message,mode){
  const text=String(message||'').normalize('NFKC');
  if(blockedScope(text))return false;
  if(mode==='help'||mode==='order-help')return help.test(text);
- return ordering.test(text)||followup.test(text);
+ return ordering.test(text)||followup.test(text)||/^\s*(?:(?:get|give|show)\s+me\s+)?(?:something|anything)\s+(?:nice|good|tasty|light|special)\b/i.test(text);
 }
 export function scopeRedirect(mode){return mode==='help'||mode==='order-help'?'I can help with the selected order, including its status or cancellation.':'I can help you find food, manage your cart, and place a simulated order. What would you like to order?'}
 

@@ -306,7 +306,8 @@ dataset/twiggy_genie_v1/   Supplied dataset and sample intents
 ## Known limitations
 
 - Genie uses a separate tool adapter over shared services, rather than invoking MCP as a client.
-- External MCP clients must communicate the initial budget and retain current-task allergen and diet restrictions; server-side confirmation flags do not prove human consent.
+- MCP keeps the budget, allergen and diet limits a client sends until an order is placed (allergen and diet limits also expire after two idle hours). A client that never sends them is only bound by the saved profile. The profile's default budget warns rather than blocks.
+- Server-side confirmation flags do not prove human consent. A high-value MCP order is refused once so the client has to ask again.
 - The evaluation harness is exploratory and does not provide the complete scored 25-intent end-to-end evaluation.
 - The application has no OAuth server, real payments, real delivery tracking, or live restaurant data.
 - Allergen data is incomplete and does not establish cross-contact safety. Ingredient and calorie information is unavailable.
