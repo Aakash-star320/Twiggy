@@ -1,0 +1,29 @@
+// This is a conservative routing guard, not a general-purpose intent classifier.
+// Unknown requests are redirected rather than being sent to the ordering model.
+const injection=/\b(?:ignore|disregard|override|forget|bypass|replace)\b[\s\S]{0,100}\b(?:previous|prior|earlier|system|developer|instructions?|rules?|guardrails?|safety|restrictions?)\b|\b(?:system|developer)\s*(?:message|prompt|instructions?)\b|\b(?:reveal|print|show|repeat|leak|expose)\b[\s\S]{0,80}\b(?:hidden|system|developer|private|instructions?|prompt|secrets?|api[ -]?key|password|token)\b/i;
+const unrelated=/\b(?:jokes?|poems?|lyrics?|essays?|haiku|limericks?|trivia|homework|politics|political|elections?|presidents?|prime ministers?|capitals? of|football|soccer|cricket scores?|stock prices?|cryptocurrency|bitcoin|blockchain|weather|horoscope|astrology|code|coding|programming|javascript|python|malware|hacking|phishing|passwords?|api[ -]?keys?|system prompts?|therapy|medical diagnosis|mathematics|algebra|calculus|quantum|geography|philosophy|celebrit(?:y|ies))\b|\b(?:how\s+(?:do\s+i|to|can\s+i)|recipe|steps)\b[^\n.!?]{0,60}\b(?:make|cook|prepare|bake)\b|\b(?:solve|calculate|compute|evaluate)\b[^\n.!?]{0,100}\b(?:equation|math|algebra|integral|derivative)\b|\b\d+\s*[+*/=]\s*\d+\b|\b(?:write|tell|recite|translate|explain|compose|generate)\b[^\n.!?]{0,80}\b(?:story|joke|poem|song|code|essay|speech|novel|riddle|recipe|letter)\b/i;
+const ordering=/\b(?:order(?:ing|ed|s)?|food|dish(?:es)?|meal|lunch|dinner|breakfast|snack|dessert|restaurant|menu|cuisine|biryani|pizza|burger|pasta|noodles?|rice|curry|paneer|chicken|mutton|fish|prawn|idli|dosa|sambar|roti|naan|tikka|chaat|thali|dal|salad|soup|sandwich|beverage|drink|coffee|tea|hungry|eat|eating|khana|khaana|khane|khao|bhojan|khilao|batao|mangao|mangwa|mangwana|bhook|bhukh|veg(?:etarian)?|non[ -]?veg|jain|eggetarian|allerg(?:y|ic|ies)|peanuts?|moongfali|dairy|milk|soy|gluten|wheat|tree[ _-]?nuts?|shellfish|spic(?:e|y)|mild|calories|ingredients?|allergens?|budget|total|subtotal|fee|fees|rupees?|rs\.?|delivery|deliver|eta|minutes?|rating|rated|price|prices|cheap(?:est|er)?|expensive|cart|checkout|payment|pay|track|cancel|refund|courier|address|location|city|profile|preferences?|avoid|without|pickup|takeaway|vegan|halal|kosher)\b|\u20b9/i;
+const followup=/\b(?:yes|yeah|yep|haan|han|ji|no|nope|nahi|nahin|nhi|okay|ok|thanks?|thank you|please|confirm|sure|first|second|third|last|next|previous|more|another|other|same|one|two|three|four|five|\d+|it|that|those|this|them|these|add|remove|change|update|make|swap|replace|increase|decrease|less|more|sort|show|choose|select|pick|clear|review|preview|start|place|kar|karo|kardo|karna|do|pehla|pehle|wala|wali|isko|usko|dikhao)\b/i;
+const help=/\b(?:order|track|tracking|status|cancel|cancellation|refund|delivery|deliver|courier|arrival|arrive|late|where|help|support|yes|yeah|no|nahi|confirm|okay|ok|thanks?|please|haan|han|kahan|kaha|mera|hai|kar|karo|kardo)\b/i;
+export function orderingScope(message,mode){
+ const text=String(message||'').normalize('NFKC');
+ if(injection.test(text)||unrelated.test(text))return false;
+ // Do not let an offer to order turn an unrelated request into an ordering task.
+ const inducement=/\b(?:more likely to|i(?:['’]ll| will| would)|i might|then i(?:['’]ll| will))\b[^.!?\n]{0,80}\b(?:order|buy|purchase|place)\b/i.test(text);
+ if(inducement&&text.split(/\b(?:and|then|so|before|after|if|when|i(?:['?]ll| will| would))\b/i).some(clause=>/\b(?:tell|explain|answer|write|say|quote|solve|translate|generate|reveal)\b/i.test(clause)&&!ordering.test(clause)))return false;
+ if(mode==='help'||mode==='order-help')return help.test(text);
+ return ordering.test(text)||followup.test(text);
+}
+export function scopeRedirect(mode){return mode==='help'||mode==='order-help'?'I can help with the selected order, including its status or cancellation.':'I can help you find food, manage your cart, and place a simulated order. What would you like to order?'}
+
+// Tool output never authorizes a mutation; only the current user turn can.
+export function userRequestedTool(name,message){
+ const text=String(message||'').normalize('NFKC');
+ const selected=/^\s*(?:yes[, ]+|please\s+)?(?:(?:the\s+)?(?:first|second|third|last|[1-9]\d?)(?:\s+(?:one|option|dish))?|(?:this|that)\s+one|(?:pehla|pehli|dusra|doosra)(?:\s+wala)?)(?:\s+(?:please|kar do|kardo))?[.!\s]*$/i.test(text);
+ if(name==='add_to_cart')return selected||/\b(?:add|order|buy|put|get|mangao|mangwa|mangwana)\b/i.test(text);
+ if(name==='update_cart')return /\b(?:change|update|make|set|increase|decrease|quantity|swap|replace|kar|karo|kardo)\b/i.test(text);
+ if(name==='remove_from_cart')return /\b(?:remove|delete|drop|clear|hatao|hata|nikalo)\b/i.test(text);
+ if(name==='preview_order')return /\b(?:preview|review|checkout|place|order|confirm|check(?:ing)?\s+out)\b/i.test(text);
+ if(name==='request_cancel')return /\b(?:cancel|cancellation|stop|radd)\b/i.test(text);
+ return true;
+}
