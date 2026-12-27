@@ -270,6 +270,8 @@ A separate manual first-turn review of all 40 organizer-provided sample intents 
 
 A later rerun of all 40 sample intents is documented in [the full rerun review](evaluation-results/full-rerun-20261227-review.md): 15 passed, 9 failed, and 16 were inconclusive on the first turn. Separate fresh confirmation follow-ups are recorded in that report and its accompanying trace. These are manually reviewed results, not hidden MCP or full end-to-end scores.
 
+The latest [organizer-intent multi-turn report](evaluation-results/organizer-intents-multiturn-review.md) covers all 40 supplied cases with synthetic follow-ups: 29 passed, 5 failed, and 6 were blocked by unavailable fixtures. The exact high-value case was blocked, although a separately disclosed user-accepted substitute exercised two confirmations. This manual Genie evaluation is not an official score or the hidden MCP test run; reported provider token usage and the unknown billed cost are in the report.
+
 Limited earlier live English and Hinglish smoke checks exercised search, selecting and updating a dish, preview, and declining an order. They are not a replacement for a reproducible end-to-end evaluation. UI/browser integration should be verified separately for the deployed environment.
 
 ## Deployment considerations

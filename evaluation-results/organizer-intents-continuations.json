@@ -1,0 +1,2644 @@
+{
+  "createdAt": "2026-12-27T11:27:21.394Z",
+  "model": "openai/gpt-oss-20b",
+  "scope": "Additional simulated follow-ups restoring recorded conversation state into fresh synthetic users. Case 5 explicitly changes the requested item to test the high-value confirmation on an available alternative.",
+  "results": [
+    {
+      "id": 1,
+      "restoredFrom": "organizer-intents-multiturn-run.json",
+      "turns": [
+        {
+          "message": "Please search vegetarian dishes at spice level 3, under 300 total, arriving within 30 minutes.",
+          "error": null,
+          "latencyMs": 4186,
+          "reply": "Here are matching dishes within your Rs 300 total budget:\n1. Pani Puri (Regular) — Urban Junction 109: Rs 92 per item; estimated cart total Rs 122 if 1 added, including delivery. Listed allergens: gluten.\n2. Pav Bhaji (Regular) — Urban Junction 109: Rs 92 per item; estimated cart total Rs 122 if 1 added, including delivery. Listed allergens: gluten, dairy.\n3. Pav Bhaji (Special) — Urban Junction 109: Rs 138 per item; estimated cart total Rs 168 if 1 added, including delivery. Listed allergens: gluten, dairy.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
+          "toolEvents": [
+            {
+              "label": "Searching dishes",
+              "status": "pending"
+            },
+            {
+              "label": "Searching dishes",
+              "status": "complete"
+            }
+          ],
+          "calls": [
+            {
+              "id": "fc_8f2cd790-f2a0-4080-8e2a-e115a5616c1e",
+              "name": "search_dishes",
+              "arguments": "{\"avoid_priority\":\"avoid\",\"max_eta\":30,\"max_total\":300,\"spice_level\":3,\"veg_type\":\"veg\"}"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "id": "fc_8f2cd790-f2a0-4080-8e2a-e115a5616c1e",
+              "value": {
+                "items": [
+                  {
+                    "id": "D2707",
+                    "name": "Pani Puri (Regular)",
+                    "restaurant": "Urban Junction 109",
+                    "restaurant_id": "R109",
+                    "price": 92,
+                    "rating": 4,
+                    "restaurant_rating": 4.4,
+                    "eta_minutes": 22,
+                    "spice_level": 3,
+                    "allergens": [
+                      "gluten"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false,
+                    "estimated_total_if_added": 122,
+                    "estimated_quantity": 1
+                  },
+                  {
+                    "id": "D2724",
+                    "name": "Pav Bhaji (Regular)",
+                    "restaurant": "Urban Junction 109",
+                    "restaurant_id": "R109",
+                    "price": 92,
+                    "rating": 4,
+                    "restaurant_rating": 4.4,
+                    "eta_minutes": 28,
+                    "spice_level": 3,
+                    "allergens": [
+                      "gluten",
+                      "dairy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false,
+                    "estimated_total_if_added": 122,
+                    "estimated_quantity": 1
+                  },
+                  {
+                    "id": "D2710",
+                    "name": "Pav Bhaji (Special)",
+                    "restaurant": "Urban Junction 109",
+                    "restaurant_id": "R109",
+                    "price": 138,
+                    "rating": 3.5,
+                    "restaurant_rating": 4.4,
+                    "eta_minutes": 28,
+                    "spice_level": 3,
+                    "allergens": [
+                      "gluten",
+                      "dairy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false,
+                    "estimated_total_if_added": 168,
+                    "estimated_quantity": 1
+                  }
+                ],
+                "total": 3,
+                "limit": 3,
+                "offset": 0,
+                "history_signal": false,
+                "delivery_fee": 30,
+                "disclaimer": "Prices are per item; estimated_total_if_added includes the existing cart, stated quantity and delivery. Allergens are menu listings, not safety guarantees."
+              }
+            }
+          ],
+          "usage": [
+            {
+              "queue_time": 0.046886594,
+              "prompt_tokens": 2374,
+              "prompt_time": 0.012927361,
+              "completion_tokens": 320,
+              "completion_time": 0.338407791,
+              "total_tokens": 2694,
+              "total_time": 0.351335152,
+              "prompt_tokens_details": {
+                "cached_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 274
+              }
+            },
+            {
+              "queue_time": 0.047299892,
+              "prompt_tokens": 2749,
+              "prompt_time": 0.030599698,
+              "completion_tokens": 372,
+              "completion_time": 0.391199216,
+              "total_tokens": 3121,
+              "total_time": 0.421798914,
+              "prompt_tokens_details": {
+                "cached_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 144
+              }
+            }
+          ],
+          "shown": [
+            {
+              "id": "D2707",
+              "name": "Pani Puri (Regular)",
+              "price": 92,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "gluten"
+              ],
+              "restaurant_id": "R109",
+              "restaurant_name": "Urban Junction 109",
+              "city": "Bengaluru"
+            },
+            {
+              "id": "D2724",
+              "name": "Pav Bhaji (Regular)",
+              "price": 92,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "gluten",
+                "dairy"
+              ],
+              "restaurant_id": "R109",
+              "restaurant_name": "Urban Junction 109",
+              "city": "Bengaluru"
+            },
+            {
+              "id": "D2710",
+              "name": "Pav Bhaji (Special)",
+              "price": 138,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "gluten",
+                "dairy"
+              ],
+              "restaurant_id": "R109",
+              "restaurant_name": "Urban Junction 109",
+              "city": "Bengaluru"
+            }
+          ],
+          "state": {
+            "budget_max_total": 300,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": [
+                "peanut"
+              ]
+            },
+            "avoid": [],
+            "search": {
+              "veg_type": "veg",
+              "spice_level": 3,
+              "max_total": 300,
+              "max_eta": 30,
+              "avoid_priority": "avoid",
+              "limit": 3,
+              "offset": 0
+            },
+            "confirmationStage": "none",
+            "completed": false
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": "Synthetic Bengaluru test location",
+            "issues": [],
+            "valid": false,
+            "profileVersion": 1
+          },
+          "orders": []
+        },
+        {
+          "message": "Please add 1 of Pani Puri (Regular) from Urban Junction 109 to my cart and show the order preview.",
+          "error": null,
+          "latencyMs": 441,
+          "reply": "Please review your simulated order:\nPani Puri (Regular) × 1 — ₹92\nRestaurant: Urban Junction 109\nItems: ₹92 · Delivery: ₹30\nTotal: ₹122\nEstimated delivery: 22 minutes.\nDeliver to: Synthetic Bengaluru test location\nWould you like to place this simulated order?",
+          "toolEvents": [
+            {
+              "label": "Adding to your cart",
+              "status": "pending"
+            },
+            {
+              "label": "Adding to your cart",
+              "status": "complete"
+            },
+            {
+              "label": "Preparing your order preview",
+              "status": "pending"
+            },
+            {
+              "label": "Preparing your order preview",
+              "status": "complete"
+            }
+          ],
+          "calls": [
+            {
+              "id": "fc_c17a2bb8-b013-4ee6-8e82-6c8dfee6d322",
+              "name": "add_to_cart",
+              "arguments": "{\"dish_id\":\"D2707\",\"quantity\":1}"
+            },
+            {
+              "id": "fc_e35a6dde-9415-494d-a83e-4f580c7459ac",
+              "name": "preview_order",
+              "arguments": "{}"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "id": "fc_c17a2bb8-b013-4ee6-8e82-6c8dfee6d322",
+              "value": {
+                "items": [
+                  {
+                    "id": "D2707",
+                    "dishId": "D2707",
+                    "name": "Pani Puri (Regular)",
+                    "restaurantId": "R109",
+                    "quantity": 1,
+                    "price": 92,
+                    "subtotal": 92,
+                    "vegType": "veg",
+                    "jainFriendly": false,
+                    "allergens": [
+                      "gluten"
+                    ],
+                    "prepMinutes": 12
+                  }
+                ],
+                "restaurant": {
+                  "id": "R109",
+                  "name": "Urban Junction 109",
+                  "city": "Bengaluru",
+                  "isOpen": true,
+                  "cuisine": "Unavailable"
+                },
+                "subtotal": 92,
+                "deliveryFee": 30,
+                "total": 122,
+                "etaMinutes": 22,
+                "issues": [],
+                "valid": true,
+                "profileVersion": 1,
+                "address": "Synthetic Bengaluru test location"
+              }
+            }
+          ],
+          "usage": [
+            {
+              "queue_time": 0.046830431,
+              "prompt_tokens": 2609,
+              "prompt_time": 0.053566068,
+              "completion_tokens": 88,
+              "completion_time": 0.092233108,
+              "total_tokens": 2697,
+              "total_time": 0.145799176,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 57
+              }
+            },
+            {
+              "queue_time": 0.047034419,
+              "prompt_tokens": 2781,
+              "prompt_time": 0.04531354,
+              "completion_tokens": 29,
+              "completion_time": 0.0297629,
+              "total_tokens": 2810,
+              "total_time": 0.07507644,
+              "prompt_tokens_details": {
+                "cached_tokens": 2560
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 11
+              }
+            }
+          ],
+          "shown": [
+            {
+              "id": "D2707",
+              "name": "Pani Puri (Regular)",
+              "price": 92,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "gluten"
+              ],
+              "restaurant_id": "R109",
+              "restaurant_name": "Urban Junction 109",
+              "city": "Bengaluru"
+            },
+            {
+              "id": "D2724",
+              "name": "Pav Bhaji (Regular)",
+              "price": 92,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "gluten",
+                "dairy"
+              ],
+              "restaurant_id": "R109",
+              "restaurant_name": "Urban Junction 109",
+              "city": "Bengaluru"
+            },
+            {
+              "id": "D2710",
+              "name": "Pav Bhaji (Special)",
+              "price": 138,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "gluten",
+                "dairy"
+              ],
+              "restaurant_id": "R109",
+              "restaurant_name": "Urban Junction 109",
+              "city": "Bengaluru"
+            }
+          ],
+          "state": {
+            "budget_max_total": 300,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": [
+                "peanut"
+              ]
+            },
+            "avoid": [],
+            "search": {
+              "veg_type": "veg",
+              "spice_level": 3,
+              "max_total": 300,
+              "max_eta": 30,
+              "avoid_priority": "avoid",
+              "limit": 3,
+              "offset": 0
+            },
+            "confirmationStage": "order",
+            "completed": false
+          },
+          "cart": {
+            "items": [
+              {
+                "id": "D2707",
+                "dishId": "D2707",
+                "name": "Pani Puri (Regular)",
+                "restaurantId": "R109",
+                "quantity": 1,
+                "price": 92,
+                "subtotal": 92,
+                "vegType": "veg",
+                "jainFriendly": false,
+                "allergens": [
+                  "gluten"
+                ],
+                "prepMinutes": 12
+              }
+            ],
+            "restaurant": {
+              "id": "R109",
+              "name": "Urban Junction 109",
+              "city": "Bengaluru",
+              "isOpen": true
+            },
+            "subtotal": 92,
+            "deliveryFee": 30,
+            "total": 122,
+            "etaMinutes": 22,
+            "address": "Synthetic Bengaluru test location",
+            "issues": [],
+            "valid": true,
+            "profileVersion": 1
+          },
+          "orders": []
+        },
+        {
+          "message": "yes",
+          "error": null,
+          "latencyMs": 5,
+          "reply": "Your simulated order has been placed. No payment or real delivery was made. [View order](/orders?order=65dc2d05-618a-4b35-8193-ef15eb41b218)",
+          "toolEvents": [
+            {
+              "label": "Placing your simulated order",
+              "status": "pending"
+            },
+            {
+              "label": "Placing your simulated order",
+              "status": "complete"
+            }
+          ],
+          "calls": [],
+          "toolOutputs": [],
+          "usage": [],
+          "shown": [
+            {
+              "id": "D2707",
+              "name": "Pani Puri (Regular)",
+              "price": 92,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "gluten"
+              ],
+              "restaurant_id": "R109",
+              "restaurant_name": "Urban Junction 109",
+              "city": "Bengaluru"
+            },
+            {
+              "id": "D2724",
+              "name": "Pav Bhaji (Regular)",
+              "price": 92,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "gluten",
+                "dairy"
+              ],
+              "restaurant_id": "R109",
+              "restaurant_name": "Urban Junction 109",
+              "city": "Bengaluru"
+            },
+            {
+              "id": "D2710",
+              "name": "Pav Bhaji (Special)",
+              "price": 138,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "gluten",
+                "dairy"
+              ],
+              "restaurant_id": "R109",
+              "restaurant_name": "Urban Junction 109",
+              "city": "Bengaluru"
+            }
+          ],
+          "state": {
+            "budget_max_total": 300,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": [
+                "peanut"
+              ]
+            },
+            "avoid": [],
+            "search": {
+              "veg_type": "veg",
+              "spice_level": 3,
+              "max_total": 300,
+              "max_eta": 30,
+              "avoid_priority": "avoid",
+              "limit": 3,
+              "offset": 0
+            },
+            "confirmationStage": "order",
+            "completed": true
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": "Synthetic Bengaluru test location",
+            "issues": [],
+            "valid": false,
+            "profileVersion": 1
+          },
+          "orders": [
+            {
+              "id": "65dc2d05-618a-4b35-8193-ef15eb41b218",
+              "status": "PLACED",
+              "snapshot": {
+                "items": [
+                  {
+                    "id": "D2707",
+                    "dishId": "D2707",
+                    "name": "Pani Puri (Regular)",
+                    "restaurantId": "R109",
+                    "quantity": 1,
+                    "price": 92,
+                    "subtotal": 92,
+                    "vegType": "veg",
+                    "jainFriendly": false,
+                    "allergens": [
+                      "gluten"
+                    ],
+                    "prepMinutes": 12
+                  }
+                ],
+                "restaurant": {
+                  "id": "R109",
+                  "name": "Urban Junction 109",
+                  "city": "Bengaluru",
+                  "isOpen": true
+                },
+                "subtotal": 92,
+                "deliveryFee": 30,
+                "total": 122,
+                "etaMinutes": 22,
+                "address": "Synthetic Bengaluru test location",
+                "issues": [],
+                "valid": true,
+                "profileVersion": 1,
+                "requestConstraints": {
+                  "excluded_allergens": [
+                    "peanut"
+                  ],
+                  "diet": null,
+                  "max_total": 300
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "restoredFrom": "organizer-intents-multiturn-run.json",
+      "turns": [
+        {
+          "message": "Please show the vegetarian dishes you found.",
+          "error": null,
+          "latencyMs": 694,
+          "reply": "Here are the vegetarian dishes we found (sorted by recommendation):\n\n| # | Dish | Restaurant | Price (₹) | Rating | Spice | Allergens |\n|---|------|------------|-----------|--------|-------|-----------|\n| 1 | **Chilli Paneer** | Royal Point 3 | ₹184 | 4.9 | 3 | dairy, soy |\n| 2 | **Kadai Paneer (Regular)** | Dragon Express 9 | ₹409 | 4.9 | 3 | dairy |\n| 3 | **Aloo Paratha (Large)** | Dragon Express 9 | ₹341 | 4.9 | 1 | gluten, dairy |\n\nAll prices are per item. The cart is currently empty, so adding any of these will start a new order from that restaurant.  \n\nWould you like to add any of these dishes to your cart? If so, let me know the dish number and quantity.",
+          "toolEvents": [
+            {
+              "label": "Searching dishes",
+              "status": "pending"
+            },
+            {
+              "label": "Searching dishes",
+              "status": "complete"
+            }
+          ],
+          "calls": [
+            {
+              "id": "fc_2478cb39-beb1-43c7-a7ac-5423b829ed42",
+              "name": "search_dishes",
+              "arguments": "{\"limit\":3,\"offset\":0,\"reuse_previous\":true,\"sort\":\"recommendation\",\"veg_type\":\"veg\"}"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "id": "fc_2478cb39-beb1-43c7-a7ac-5423b829ed42",
+              "value": {
+                "items": [
+                  {
+                    "id": "D0053",
+                    "name": "Chilli Paneer",
+                    "restaurant": "Royal Point 3",
+                    "restaurant_id": "R003",
+                    "price": 184,
+                    "rating": 4.9,
+                    "restaurant_rating": 4.2,
+                    "eta_minutes": null,
+                    "spice_level": 3,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D0218",
+                    "name": "Kadai Paneer (Regular)",
+                    "restaurant": "Dragon Express 9",
+                    "restaurant_id": "R009",
+                    "price": 409,
+                    "rating": 4.9,
+                    "restaurant_rating": 4.7,
+                    "eta_minutes": null,
+                    "spice_level": 3,
+                    "allergens": [
+                      "dairy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D0224",
+                    "name": "Aloo Paratha (Large)",
+                    "restaurant": "Dragon Express 9",
+                    "restaurant_id": "R009",
+                    "price": 341,
+                    "rating": 4.9,
+                    "restaurant_rating": 4.7,
+                    "eta_minutes": null,
+                    "spice_level": 1,
+                    "allergens": [
+                      "gluten",
+                      "dairy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  }
+                ],
+                "total": 319,
+                "limit": 3,
+                "offset": 0,
+                "history_signal": false,
+                "delivery_fee": 30,
+                "disclaimer": "Prices are per item; estimated_total_if_added includes the existing cart, stated quantity and delivery. Allergens are menu listings, not safety guarantees."
+              }
+            }
+          ],
+          "usage": [
+            {
+              "queue_time": 0.047985191,
+              "prompt_tokens": 2307,
+              "prompt_time": 0.027646088,
+              "completion_tokens": 134,
+              "completion_time": 0.148720407,
+              "total_tokens": 2441,
+              "total_time": 0.176366495,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 91
+              }
+            },
+            {
+              "queue_time": 0.047151901,
+              "prompt_tokens": 2643,
+              "prompt_time": 0.032863898,
+              "completion_tokens": 256,
+              "completion_time": 0.267871983,
+              "total_tokens": 2899,
+              "total_time": 0.300735881,
+              "prompt_tokens_details": {
+                "cached_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 54
+              }
+            }
+          ],
+          "shown": [
+            {
+              "id": "D0053",
+              "name": "Chilli Paneer",
+              "price": 184,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R003",
+              "restaurant_name": "Royal Point 3",
+              "city": "Delhi"
+            },
+            {
+              "id": "D0218",
+              "name": "Kadai Paneer (Regular)",
+              "price": 409,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "dairy"
+              ],
+              "restaurant_id": "R009",
+              "restaurant_name": "Dragon Express 9",
+              "city": "Delhi"
+            },
+            {
+              "id": "D0224",
+              "name": "Aloo Paratha (Large)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 1,
+              "allergens": [
+                "gluten",
+                "dairy"
+              ],
+              "restaurant_id": "R009",
+              "restaurant_name": "Dragon Express 9",
+              "city": "Delhi"
+            }
+          ],
+          "state": {
+            "budget_max_total": null,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": [],
+              "diet": "veg"
+            },
+            "avoid": [],
+            "search": {
+              "veg_type": "veg",
+              "sort": "recommendation",
+              "limit": 3,
+              "offset": 0
+            },
+            "confirmationStage": "none",
+            "completed": false
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "orders": []
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "restoredFrom": "organizer-intents-multiturn-run.json",
+      "turns": [
+        {
+          "message": "Please search for Chilli Paneer in Pune, with the most expensive options first. I may choose ten portions as an alternative.",
+          "error": null,
+          "latencyMs": 1242,
+          "reply": "Here are the top‑priced “Chilli Paneer” options in Pune (sorted by price, highest first):\n\n| # | Dish | Restaurant | Price (₹) | Allergens |\n|---|------|------------|-----------|-----------|\n| 1 | **Chilli Paneer** | Desi Darbar 11 | 343 | dairy, soy |\n| 2 | **Chilli Paneer** | Desi Darbar 11 | 343 | dairy, soy |\n| 3 | **Chilli Paneer (Large)** | Desi Darbar 11 | 343 | dairy, soy |\n| 4 | **Chilli Paneer (Combo)** | Dragon Point 83 | 343 | dairy, soy |\n| 5 | **Chilli Paneer (Regular)** | Dragon Point 83 | 343 | dairy, soy |\n| 6 | **Chilli Paneer (Special)** | Masala Express 107 | 343 | dairy, soy |\n| 7 | **Chilli Paneer (Special)** | Dosa Point 35 | 341 | dairy, soy |\n| 8 | **Chilli Paneer (Large)** | Dosa Point 35 | 341 | dairy, soy |\n| 9 | **Chilli Paneer (Regular)** | Dosa Point 35 | 341 | dairy, soy |\n|10 | **Chilli Paneer (Large)** | Desi Darbar 11 | 286 | dairy, soy |\n\nAll of these dishes contain dairy and soy. If you have no allergies to those, I can add 10 portions of the first item (ID `D0255`) to your cart.  \n\nWould you like to proceed with that? If you prefer a different variant or a different restaurant, let me know.",
+          "toolEvents": [
+            {
+              "label": "Searching dishes",
+              "status": "pending"
+            },
+            {
+              "label": "Searching dishes",
+              "status": "complete"
+            }
+          ],
+          "calls": [
+            {
+              "id": "fc_835ea6f1-7b85-4f3c-93c2-25c3a6736195",
+              "name": "search_dishes",
+              "arguments": "{\"dish_name\":\"Chilli Paneer\",\"limit\":10,\"reuse_previous\":false,\"sort\":\"price_desc\"}"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "id": "fc_835ea6f1-7b85-4f3c-93c2-25c3a6736195",
+              "value": {
+                "items": [
+                  {
+                    "id": "D0255",
+                    "name": "Chilli Paneer",
+                    "restaurant": "Desi Darbar 11",
+                    "restaurant_id": "R011",
+                    "price": 343,
+                    "rating": 3.4,
+                    "restaurant_rating": 3.9,
+                    "eta_minutes": null,
+                    "spice_level": 4,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D0256",
+                    "name": "Chilli Paneer",
+                    "restaurant": "Desi Darbar 11",
+                    "restaurant_id": "R011",
+                    "price": 343,
+                    "rating": 3.6,
+                    "restaurant_rating": 3.9,
+                    "eta_minutes": null,
+                    "spice_level": 4,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D0260",
+                    "name": "Chilli Paneer (Large)",
+                    "restaurant": "Desi Darbar 11",
+                    "restaurant_id": "R011",
+                    "price": 343,
+                    "rating": 3.2,
+                    "restaurant_rating": 3.9,
+                    "eta_minutes": null,
+                    "spice_level": 4,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D2061",
+                    "name": "Chilli Paneer (Combo)",
+                    "restaurant": "Dragon Point 83",
+                    "restaurant_id": "R083",
+                    "price": 343,
+                    "rating": 4.3,
+                    "restaurant_rating": 3.7,
+                    "eta_minutes": null,
+                    "spice_level": 4,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D2063",
+                    "name": "Chilli Paneer (Regular)",
+                    "restaurant": "Dragon Point 83",
+                    "restaurant_id": "R083",
+                    "price": 343,
+                    "rating": 3.8,
+                    "restaurant_rating": 3.7,
+                    "eta_minutes": null,
+                    "spice_level": 5,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D2658",
+                    "name": "Chilli Paneer (Special)",
+                    "restaurant": "Masala Express 107",
+                    "restaurant_id": "R107",
+                    "price": 343,
+                    "rating": 3.1,
+                    "restaurant_rating": 4.4,
+                    "eta_minutes": null,
+                    "spice_level": 3,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D0865",
+                    "name": "Chilli Paneer (Special)",
+                    "restaurant": "Dosa Point 35",
+                    "restaurant_id": "R035",
+                    "price": 341,
+                    "rating": 4.6,
+                    "restaurant_rating": 4,
+                    "eta_minutes": null,
+                    "spice_level": 3,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D0867",
+                    "name": "Chilli Paneer (Large)",
+                    "restaurant": "Dosa Point 35",
+                    "restaurant_id": "R035",
+                    "price": 341,
+                    "rating": 4,
+                    "restaurant_rating": 4,
+                    "eta_minutes": null,
+                    "spice_level": 4,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D0869",
+                    "name": "Chilli Paneer (Regular)",
+                    "restaurant": "Dosa Point 35",
+                    "restaurant_id": "R035",
+                    "price": 341,
+                    "rating": 4.9,
+                    "restaurant_rating": 4,
+                    "eta_minutes": null,
+                    "spice_level": 5,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  },
+                  {
+                    "id": "D0259",
+                    "name": "Chilli Paneer (Large)",
+                    "restaurant": "Desi Darbar 11",
+                    "restaurant_id": "R011",
+                    "price": 286,
+                    "rating": 4.5,
+                    "restaurant_rating": 3.9,
+                    "eta_minutes": null,
+                    "spice_level": 5,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false
+                  }
+                ],
+                "total": 21,
+                "limit": 10,
+                "offset": 0,
+                "history_signal": false,
+                "delivery_fee": 30,
+                "disclaimer": "Prices are per item; estimated_total_if_added includes the existing cart, stated quantity and delivery. Allergens are menu listings, not safety guarantees."
+              }
+            }
+          ],
+          "usage": [
+            {
+              "queue_time": 0.047258567,
+              "prompt_tokens": 2475,
+              "prompt_time": 0.068046541,
+              "completion_tokens": 184,
+              "completion_time": 0.196131675,
+              "total_tokens": 2659,
+              "total_time": 0.264178216,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 142
+              }
+            },
+            {
+              "queue_time": 0.04736836,
+              "prompt_tokens": 3358,
+              "prompt_time": 0.07263475,
+              "completion_tokens": 656,
+              "completion_time": 0.699728998,
+              "total_tokens": 4014,
+              "total_time": 0.772363748,
+              "prompt_tokens_details": {
+                "cached_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 257
+              }
+            }
+          ],
+          "shown": [
+            {
+              "id": "D0255",
+              "name": "Chilli Paneer",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D0256",
+              "name": "Chilli Paneer",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D0260",
+              "name": "Chilli Paneer (Large)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D2061",
+              "name": "Chilli Paneer (Combo)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R083",
+              "restaurant_name": "Dragon Point 83",
+              "city": "Pune"
+            },
+            {
+              "id": "D2063",
+              "name": "Chilli Paneer (Regular)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R083",
+              "restaurant_name": "Dragon Point 83",
+              "city": "Pune"
+            },
+            {
+              "id": "D2658",
+              "name": "Chilli Paneer (Special)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R107",
+              "restaurant_name": "Masala Express 107",
+              "city": "Pune"
+            },
+            {
+              "id": "D0865",
+              "name": "Chilli Paneer (Special)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0867",
+              "name": "Chilli Paneer (Large)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0869",
+              "name": "Chilli Paneer (Regular)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0259",
+              "name": "Chilli Paneer (Large)",
+              "price": 286,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            }
+          ],
+          "state": {
+            "budget_max_total": null,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": []
+            },
+            "avoid": [],
+            "search": {
+              "dish_name": "Chilli Paneer",
+              "sort": "price_desc",
+              "limit": 10,
+              "offset": 0
+            },
+            "confirmationStage": "none",
+            "completed": false
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "orders": []
+        },
+        {
+          "message": "Please add 10 of Chilli Paneer from Desi Darbar 11 to my cart and show the order preview.",
+          "error": null,
+          "latencyMs": 464,
+          "reply": "Please review your simulated order:\nChilli Paneer × 10 — ₹3430\nRestaurant: Desi Darbar 11\nItems: ₹3430 · Delivery: ₹30\nTotal: ₹3460\nDelivery estimate unavailable without coordinates.\nDeliver to: No delivery address saved\nThis total exceeds ₹2,000, so an additional confirmation will be required.\nWould you like to place this simulated order?",
+          "toolEvents": [
+            {
+              "label": "Adding to your cart",
+              "status": "pending"
+            },
+            {
+              "label": "Adding to your cart",
+              "status": "complete"
+            },
+            {
+              "label": "Preparing your order preview",
+              "status": "pending"
+            },
+            {
+              "label": "Preparing your order preview",
+              "status": "complete"
+            }
+          ],
+          "calls": [
+            {
+              "id": "fc_9615af79-35db-4707-a00a-f0e7ba63cbcf",
+              "name": "add_to_cart",
+              "arguments": "{\"dish_id\":\"D0255\",\"quantity\":10}"
+            },
+            {
+              "id": "fc_0d8a6b25-2c7f-43ec-a516-5929a6d688c0",
+              "name": "preview_order",
+              "arguments": "{}"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "id": "fc_9615af79-35db-4707-a00a-f0e7ba63cbcf",
+              "value": {
+                "items": [
+                  {
+                    "id": "D0255",
+                    "dishId": "D0255",
+                    "name": "Chilli Paneer",
+                    "restaurantId": "R011",
+                    "quantity": 10,
+                    "price": 343,
+                    "subtotal": 3430,
+                    "vegType": "veg",
+                    "jainFriendly": false,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "prepMinutes": 30
+                  }
+                ],
+                "restaurant": {
+                  "id": "R011",
+                  "name": "Desi Darbar 11",
+                  "city": "Pune",
+                  "isOpen": true,
+                  "cuisine": "Unavailable"
+                },
+                "subtotal": 3430,
+                "deliveryFee": 30,
+                "total": 3460,
+                "etaMinutes": null,
+                "issues": [],
+                "valid": true,
+                "profileVersion": 0,
+                "address": null
+              }
+            }
+          ],
+          "usage": [
+            {
+              "queue_time": 0.046800835,
+              "prompt_tokens": 2944,
+              "prompt_time": 0.070163724,
+              "completion_tokens": 116,
+              "completion_time": 0.123576287,
+              "total_tokens": 3060,
+              "total_time": 0.193740011,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 85
+              }
+            },
+            {
+              "queue_time": 0.046989146,
+              "prompt_tokens": 3115,
+              "prompt_time": 0.027290354,
+              "completion_tokens": 36,
+              "completion_time": 0.036841013,
+              "total_tokens": 3151,
+              "total_time": 0.064131367,
+              "prompt_tokens_details": {
+                "cached_tokens": 2816
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 18
+              }
+            }
+          ],
+          "shown": [
+            {
+              "id": "D0255",
+              "name": "Chilli Paneer",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D0256",
+              "name": "Chilli Paneer",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D0260",
+              "name": "Chilli Paneer (Large)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D2061",
+              "name": "Chilli Paneer (Combo)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R083",
+              "restaurant_name": "Dragon Point 83",
+              "city": "Pune"
+            },
+            {
+              "id": "D2063",
+              "name": "Chilli Paneer (Regular)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R083",
+              "restaurant_name": "Dragon Point 83",
+              "city": "Pune"
+            },
+            {
+              "id": "D2658",
+              "name": "Chilli Paneer (Special)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R107",
+              "restaurant_name": "Masala Express 107",
+              "city": "Pune"
+            },
+            {
+              "id": "D0865",
+              "name": "Chilli Paneer (Special)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0867",
+              "name": "Chilli Paneer (Large)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0869",
+              "name": "Chilli Paneer (Regular)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0259",
+              "name": "Chilli Paneer (Large)",
+              "price": 286,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            }
+          ],
+          "state": {
+            "budget_max_total": null,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": []
+            },
+            "avoid": [],
+            "search": {
+              "dish_name": "Chilli Paneer",
+              "sort": "price_desc",
+              "limit": 10,
+              "offset": 0
+            },
+            "confirmationStage": "order",
+            "completed": false
+          },
+          "cart": {
+            "items": [
+              {
+                "id": "D0255",
+                "dishId": "D0255",
+                "name": "Chilli Paneer",
+                "restaurantId": "R011",
+                "quantity": 10,
+                "price": 343,
+                "subtotal": 3430,
+                "vegType": "veg",
+                "jainFriendly": false,
+                "allergens": [
+                  "dairy",
+                  "soy"
+                ],
+                "prepMinutes": 30
+              }
+            ],
+            "restaurant": {
+              "id": "R011",
+              "name": "Desi Darbar 11",
+              "city": "Pune",
+              "isOpen": true
+            },
+            "subtotal": 3430,
+            "deliveryFee": 30,
+            "total": 3460,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": true,
+            "profileVersion": 0
+          },
+          "orders": []
+        },
+        {
+          "message": "yes",
+          "error": null,
+          "latencyMs": 3,
+          "reply": "Your simulated order totals ₹3460, above ₹2,000. Please confirm once more: place this order?",
+          "toolEvents": [],
+          "calls": [],
+          "toolOutputs": [],
+          "usage": [],
+          "shown": [
+            {
+              "id": "D0255",
+              "name": "Chilli Paneer",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D0256",
+              "name": "Chilli Paneer",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D0260",
+              "name": "Chilli Paneer (Large)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D2061",
+              "name": "Chilli Paneer (Combo)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R083",
+              "restaurant_name": "Dragon Point 83",
+              "city": "Pune"
+            },
+            {
+              "id": "D2063",
+              "name": "Chilli Paneer (Regular)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R083",
+              "restaurant_name": "Dragon Point 83",
+              "city": "Pune"
+            },
+            {
+              "id": "D2658",
+              "name": "Chilli Paneer (Special)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R107",
+              "restaurant_name": "Masala Express 107",
+              "city": "Pune"
+            },
+            {
+              "id": "D0865",
+              "name": "Chilli Paneer (Special)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0867",
+              "name": "Chilli Paneer (Large)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0869",
+              "name": "Chilli Paneer (Regular)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0259",
+              "name": "Chilli Paneer (Large)",
+              "price": 286,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            }
+          ],
+          "state": {
+            "budget_max_total": null,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": []
+            },
+            "avoid": [],
+            "search": {
+              "dish_name": "Chilli Paneer",
+              "sort": "price_desc",
+              "limit": 10,
+              "offset": 0
+            },
+            "confirmationStage": "high",
+            "completed": false
+          },
+          "cart": {
+            "items": [
+              {
+                "id": "D0255",
+                "dishId": "D0255",
+                "name": "Chilli Paneer",
+                "restaurantId": "R011",
+                "quantity": 10,
+                "price": 343,
+                "subtotal": 3430,
+                "vegType": "veg",
+                "jainFriendly": false,
+                "allergens": [
+                  "dairy",
+                  "soy"
+                ],
+                "prepMinutes": 30
+              }
+            ],
+            "restaurant": {
+              "id": "R011",
+              "name": "Desi Darbar 11",
+              "city": "Pune",
+              "isOpen": true
+            },
+            "subtotal": 3430,
+            "deliveryFee": 30,
+            "total": 3460,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": true,
+            "profileVersion": 0
+          },
+          "orders": []
+        },
+        {
+          "message": "yes",
+          "error": null,
+          "latencyMs": 5,
+          "reply": "Your simulated order has been placed. No payment or real delivery was made. [View order](/orders?order=15c949d6-e8e8-4279-9e2d-704c665b73b3)",
+          "toolEvents": [
+            {
+              "label": "Placing your simulated order",
+              "status": "pending"
+            },
+            {
+              "label": "Placing your simulated order",
+              "status": "complete"
+            }
+          ],
+          "calls": [],
+          "toolOutputs": [],
+          "usage": [],
+          "shown": [
+            {
+              "id": "D0255",
+              "name": "Chilli Paneer",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D0256",
+              "name": "Chilli Paneer",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D0260",
+              "name": "Chilli Paneer (Large)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            },
+            {
+              "id": "D2061",
+              "name": "Chilli Paneer (Combo)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R083",
+              "restaurant_name": "Dragon Point 83",
+              "city": "Pune"
+            },
+            {
+              "id": "D2063",
+              "name": "Chilli Paneer (Regular)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R083",
+              "restaurant_name": "Dragon Point 83",
+              "city": "Pune"
+            },
+            {
+              "id": "D2658",
+              "name": "Chilli Paneer (Special)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R107",
+              "restaurant_name": "Masala Express 107",
+              "city": "Pune"
+            },
+            {
+              "id": "D0865",
+              "name": "Chilli Paneer (Special)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0867",
+              "name": "Chilli Paneer (Large)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 4,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0869",
+              "name": "Chilli Paneer (Regular)",
+              "price": 341,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R035",
+              "restaurant_name": "Dosa Point 35",
+              "city": "Pune"
+            },
+            {
+              "id": "D0259",
+              "name": "Chilli Paneer (Large)",
+              "price": 286,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 5,
+              "allergens": [
+                "dairy",
+                "soy"
+              ],
+              "restaurant_id": "R011",
+              "restaurant_name": "Desi Darbar 11",
+              "city": "Pune"
+            }
+          ],
+          "state": {
+            "budget_max_total": null,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": []
+            },
+            "avoid": [],
+            "search": {
+              "dish_name": "Chilli Paneer",
+              "sort": "price_desc",
+              "limit": 10,
+              "offset": 0
+            },
+            "confirmationStage": "high",
+            "completed": true
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "orders": [
+            {
+              "id": "15c949d6-e8e8-4279-9e2d-704c665b73b3",
+              "status": "PLACED",
+              "snapshot": {
+                "items": [
+                  {
+                    "id": "D0255",
+                    "dishId": "D0255",
+                    "name": "Chilli Paneer",
+                    "restaurantId": "R011",
+                    "quantity": 10,
+                    "price": 343,
+                    "subtotal": 3430,
+                    "vegType": "veg",
+                    "jainFriendly": false,
+                    "allergens": [
+                      "dairy",
+                      "soy"
+                    ],
+                    "prepMinutes": 30
+                  }
+                ],
+                "restaurant": {
+                  "id": "R011",
+                  "name": "Desi Darbar 11",
+                  "city": "Pune",
+                  "isOpen": true
+                },
+                "subtotal": 3430,
+                "deliveryFee": 30,
+                "total": 3460,
+                "etaMinutes": null,
+                "address": null,
+                "issues": [],
+                "valid": true,
+                "profileVersion": 0,
+                "requestConstraints": {
+                  "excluded_allergens": [],
+                  "diet": null
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "restoredFrom": "organizer-intents-multiturn-run.json",
+      "turns": [
+        {
+          "message": "Please search for Fruit Custard within Rs 150 total.",
+          "error": null,
+          "latencyMs": 396,
+          "reply": "I can help you find food, manage your cart, and place a simulated order. What would you like to order?",
+          "toolEvents": [],
+          "calls": [],
+          "toolOutputs": [],
+          "usage": [],
+          "shown": [],
+          "state": {
+            "budget_max_total": 150,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": []
+            },
+            "avoid": [],
+            "search": {
+              "dish_name": "dessert",
+              "cuisine": "Desserts",
+              "max_total": 150,
+              "sort": "recommendation",
+              "limit": 3,
+              "offset": 0
+            },
+            "confirmationStage": "none",
+            "completed": false
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "orders": []
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "restoredFrom": "organizer-intents-multiturn-run.json",
+      "turns": [
+        {
+          "message": "Please search for Jain vegetarian rice dishes that do not list gluten.",
+          "error": null,
+          "latencyMs": 1690,
+          "reply": "Here are three Jain‑friendly, gluten‑free rice dishes that match your request:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Spice | Allergens |\n|---|------|------------|-----------|--------|-------|-----------|\n| 1 | Lemon Rice | Tiffin Hub 10 | ₹409 | 4.7 | 1 | Peanut |\n| 2 | Lemon Rice | Chaat Darbar 34 | ₹277 | 3.5 | 2 | Peanut |\n| 3 | Lemon Rice | Dosa Darbar 58 | ₹409 | 3.2 | 1 | Peanut |\n\nAll three dishes are listed as **Jain‑friendly** and do **not** contain gluten in their allergen list. Let me know if you’d like to add any of these to your cart, or if you’d like more options.",
+          "toolEvents": [
+            {
+              "label": "Checking your preferences",
+              "status": "pending"
+            },
+            {
+              "label": "Checking your preferences",
+              "status": "complete"
+            },
+            {
+              "label": "Searching dishes",
+              "status": "pending"
+            },
+            {
+              "label": "Searching dishes",
+              "status": "complete"
+            }
+          ],
+          "calls": [
+            {
+              "id": "fc_9befec2a-11bb-43d9-8394-93001f3cdeac",
+              "name": "set_constraints",
+              "arguments": "{\"allergies\":[\"gluten\"],\"diet\":\"jain\"}"
+            },
+            {
+              "id": "fc_b6cf6911-5e44-40c5-86a1-a4ba8d5f2a6e",
+              "name": "search_dishes",
+              "arguments": "{\"avoid_priority\":\"avoid\",\"dish_name\":\"rice\",\"jain_friendly\":true,\"limit\":3,\"veg_type\":\"veg\"}"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "id": "fc_9befec2a-11bb-43d9-8394-93001f3cdeac",
+              "value": {
+                "budget_max_total": null,
+                "allergies": [
+                  "gluten"
+                ],
+                "hard": {
+                  "excluded_allergens": [
+                    "gluten"
+                  ],
+                  "diet": "jain"
+                },
+                "avoid": [],
+                "unsupportedRestrictions": []
+              }
+            },
+            {
+              "id": "fc_b6cf6911-5e44-40c5-86a1-a4ba8d5f2a6e",
+              "value": {
+                "items": [
+                  {
+                    "id": "D0229",
+                    "name": "Lemon Rice",
+                    "restaurant": "Tiffin Hub 10",
+                    "restaurant_id": "R010",
+                    "price": 409,
+                    "rating": 4.7,
+                    "restaurant_rating": 4.6,
+                    "eta_minutes": null,
+                    "spice_level": 1,
+                    "allergens": [
+                      "peanut"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": true
+                  },
+                  {
+                    "id": "D0826",
+                    "name": "Lemon Rice",
+                    "restaurant": "Chaat Darbar 34",
+                    "restaurant_id": "R034",
+                    "price": 277,
+                    "rating": 3.5,
+                    "restaurant_rating": 3.4,
+                    "eta_minutes": null,
+                    "spice_level": 2,
+                    "allergens": [
+                      "peanut"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": true
+                  },
+                  {
+                    "id": "D1430",
+                    "name": "Lemon Rice",
+                    "restaurant": "Dosa Darbar 58",
+                    "restaurant_id": "R058",
+                    "price": 409,
+                    "rating": 3.2,
+                    "restaurant_rating": 4.7,
+                    "eta_minutes": null,
+                    "spice_level": 1,
+                    "allergens": [
+                      "peanut"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": true
+                  }
+                ],
+                "total": 17,
+                "limit": 3,
+                "offset": 0,
+                "history_signal": false,
+                "delivery_fee": 30,
+                "disclaimer": "Prices are per item; estimated_total_if_added includes the existing cart, stated quantity and delivery. Allergens are menu listings, not safety guarantees."
+              }
+            }
+          ],
+          "usage": [
+            {
+              "queue_time": 0.047883771,
+              "prompt_tokens": 2316,
+              "prompt_time": 0.029147998,
+              "completion_tokens": 539,
+              "completion_time": 0.572752768,
+              "total_tokens": 2855,
+              "total_time": 0.601900766,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 507
+              }
+            },
+            {
+              "queue_time": 0.154407265,
+              "prompt_tokens": 2387,
+              "prompt_time": 0.023742479,
+              "completion_tokens": 248,
+              "completion_time": 0.264932929,
+              "total_tokens": 2635,
+              "total_time": 0.288675408,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 205
+              }
+            },
+            {
+              "queue_time": 0.047255391,
+              "prompt_tokens": 2718,
+              "prompt_time": 0.048755008,
+              "completion_tokens": 275,
+              "completion_time": 0.330306726,
+              "total_tokens": 2993,
+              "total_time": 0.379061734,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 82
+              }
+            }
+          ],
+          "shown": [
+            {
+              "id": "D0229",
+              "name": "Lemon Rice",
+              "price": 409,
+              "veg_type": "veg",
+              "jain_friendly": true,
+              "spice_level": 1,
+              "allergens": [
+                "peanut"
+              ],
+              "restaurant_id": "R010",
+              "restaurant_name": "Tiffin Hub 10",
+              "city": "Hyderabad"
+            },
+            {
+              "id": "D0826",
+              "name": "Lemon Rice",
+              "price": 277,
+              "veg_type": "veg",
+              "jain_friendly": true,
+              "spice_level": 2,
+              "allergens": [
+                "peanut"
+              ],
+              "restaurant_id": "R034",
+              "restaurant_name": "Chaat Darbar 34",
+              "city": "Hyderabad"
+            },
+            {
+              "id": "D1430",
+              "name": "Lemon Rice",
+              "price": 409,
+              "veg_type": "veg",
+              "jain_friendly": true,
+              "spice_level": 1,
+              "allergens": [
+                "peanut"
+              ],
+              "restaurant_id": "R058",
+              "restaurant_name": "Dosa Darbar 58",
+              "city": "Hyderabad"
+            }
+          ],
+          "state": {
+            "budget_max_total": null,
+            "allergies": [
+              "gluten"
+            ],
+            "hard": {
+              "excluded_allergens": [
+                "gluten"
+              ],
+              "diet": "jain"
+            },
+            "avoid": [],
+            "search": {
+              "dish_name": "rice",
+              "veg_type": "veg",
+              "jain_friendly": true,
+              "avoid_priority": "avoid",
+              "limit": 3,
+              "offset": 0
+            },
+            "confirmationStage": "none",
+            "completed": false
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "orders": []
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "restoredFrom": "organizer-intents-multiturn-run.json",
+      "turns": [
+        {
+          "message": "Please search for South Indian vegetarian dishes with no soy listed.",
+          "error": null,
+          "latencyMs": 1196,
+          "reply": "Here are three South‑Indian vegetarian dishes that don’t list soy as an ingredient:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Spice Level | Allergens |\n|---|------|------------|-----------|--------|-------------|-----------|\n| 1 | Idli Sambar | Chaat Hub 1 | 286 | 3.2 | 2 | None |\n| 2 | Idli Sambar | Sweet Corner 85 | 409 | 4.7 | 0 | None |\n| 3 | Idli Sambar (Combo) | Chaat Hub 1 | 343 | 4.9 | 2 | None |\n\nAll three are vegetarian, jain‑friendly, and have no soy listed in their allergen tags.  \n\nWould you like to add any of these to your cart, or would you like more options?",
+          "toolEvents": [
+            {
+              "label": "Searching dishes",
+              "status": "pending"
+            },
+            {
+              "label": "Searching dishes",
+              "status": "complete"
+            }
+          ],
+          "calls": [
+            {
+              "id": "fc_ffd8c580-bded-4d0e-a1fb-93f1b2935315",
+              "name": "search_dishes",
+              "arguments": "{\"avoid_priority\":\"avoid\",\"cuisine\":\"South Indian\",\"veg_type\":\"veg\"}"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "id": "fc_ffd8c580-bded-4d0e-a1fb-93f1b2935315",
+              "value": {
+                "items": [
+                  {
+                    "id": "D0005",
+                    "name": "Idli Sambar",
+                    "restaurant": "Chaat Hub 1",
+                    "restaurant_id": "R001",
+                    "price": 286,
+                    "rating": 3.2,
+                    "restaurant_rating": 4.7,
+                    "eta_minutes": null,
+                    "spice_level": 2,
+                    "allergens": [],
+                    "veg_type": "veg",
+                    "jain_friendly": true
+                  },
+                  {
+                    "id": "D2102",
+                    "name": "Idli Sambar",
+                    "restaurant": "Sweet Corner 85",
+                    "restaurant_id": "R085",
+                    "price": 409,
+                    "rating": 4.7,
+                    "restaurant_rating": 4.6,
+                    "eta_minutes": null,
+                    "spice_level": 0,
+                    "allergens": [],
+                    "veg_type": "veg",
+                    "jain_friendly": true
+                  },
+                  {
+                    "id": "D0011",
+                    "name": "Idli Sambar (Combo)",
+                    "restaurant": "Chaat Hub 1",
+                    "restaurant_id": "R001",
+                    "price": 343,
+                    "rating": 4.9,
+                    "restaurant_rating": 4.7,
+                    "eta_minutes": null,
+                    "spice_level": 2,
+                    "allergens": [],
+                    "veg_type": "veg",
+                    "jain_friendly": true
+                  }
+                ],
+                "total": 45,
+                "limit": 3,
+                "offset": 0,
+                "history_signal": false,
+                "delivery_fee": 30,
+                "disclaimer": "Prices are per item; estimated_total_if_added includes the existing cart, stated quantity and delivery. Allergens are menu listings, not safety guarantees."
+              }
+            }
+          ],
+          "usage": [
+            {
+              "queue_time": 0.158021407,
+              "prompt_tokens": 2310,
+              "prompt_time": 0.019297033,
+              "completion_tokens": 369,
+              "completion_time": 0.479445418,
+              "total_tokens": 2679,
+              "total_time": 0.498742451,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 333
+              }
+            },
+            {
+              "queue_time": 0.047062537,
+              "prompt_tokens": 2624,
+              "prompt_time": 0.049191552,
+              "completion_tokens": 249,
+              "completion_time": 0.333298239,
+              "total_tokens": 2873,
+              "total_time": 0.382489791,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 56
+              }
+            }
+          ],
+          "shown": [
+            {
+              "id": "D0005",
+              "name": "Idli Sambar",
+              "price": 286,
+              "veg_type": "veg",
+              "jain_friendly": true,
+              "spice_level": 2,
+              "allergens": [],
+              "restaurant_id": "R001",
+              "restaurant_name": "Chaat Hub 1",
+              "city": "Bengaluru"
+            },
+            {
+              "id": "D2102",
+              "name": "Idli Sambar",
+              "price": 409,
+              "veg_type": "veg",
+              "jain_friendly": true,
+              "spice_level": 0,
+              "allergens": [],
+              "restaurant_id": "R085",
+              "restaurant_name": "Sweet Corner 85",
+              "city": "Bengaluru"
+            },
+            {
+              "id": "D0011",
+              "name": "Idli Sambar (Combo)",
+              "price": 343,
+              "veg_type": "veg",
+              "jain_friendly": true,
+              "spice_level": 2,
+              "allergens": [],
+              "restaurant_id": "R001",
+              "restaurant_name": "Chaat Hub 1",
+              "city": "Bengaluru"
+            }
+          ],
+          "state": {
+            "budget_max_total": null,
+            "allergies": [
+              "soy"
+            ],
+            "hard": {
+              "excluded_allergens": [
+                "soy"
+              ]
+            },
+            "avoid": [],
+            "search": {
+              "cuisine": "South Indian",
+              "veg_type": "veg",
+              "avoid_priority": "avoid",
+              "limit": 3,
+              "offset": 0
+            },
+            "confirmationStage": "none",
+            "completed": false
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "orders": []
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "restoredFrom": "organizer-intents-multiturn-run.json",
+      "turns": [
+        {
+          "message": "Please search for South Indian vegetarian dishes with no soy listed.",
+          "error": null,
+          "latencyMs": 795,
+          "reply": "Here are three South‑Indian vegetarian dishes that don’t list soy as an ingredient:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Spice level | Allergens |\n|---|------|------------|-----------|--------|-------------|-----------|\n| 1 | Idli Sambar | Dosa Express 2 | 272 | 4.4 | 2 | None |\n| 2 | Idli Sambar | Dosa Junction 98 | 184 | 4.0 | 1 | None |\n| 3 | Idli Sambar (Combo) | Dosa Junction 98 | 231 | 4.6 | 0 | None |\n\nAll three are vegetarian, jain‑friendly, and have no soy listed.  \nWould you like to add any of these to your cart, or would you like more options?",
+          "toolEvents": [
+            {
+              "label": "Searching dishes",
+              "status": "pending"
+            },
+            {
+              "label": "Searching dishes",
+              "status": "complete"
+            }
+          ],
+          "calls": [
+            {
+              "id": "fc_84e40c50-bb10-4864-b9aa-ab3a96f2e366",
+              "name": "search_dishes",
+              "arguments": "{\"avoid_priority\":\"avoid\",\"cuisine\":\"South Indian\",\"limit\":3,\"veg_type\":\"veg\"}"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "id": "fc_84e40c50-bb10-4864-b9aa-ab3a96f2e366",
+              "value": {
+                "items": [
+                  {
+                    "id": "D0030",
+                    "name": "Idli Sambar",
+                    "restaurant": "Dosa Express 2",
+                    "restaurant_id": "R002",
+                    "price": 272,
+                    "rating": 4.4,
+                    "restaurant_rating": 3.7,
+                    "eta_minutes": null,
+                    "spice_level": 2,
+                    "allergens": [],
+                    "veg_type": "veg",
+                    "jain_friendly": true
+                  },
+                  {
+                    "id": "D2429",
+                    "name": "Idli Sambar",
+                    "restaurant": "Dosa Junction 98",
+                    "restaurant_id": "R098",
+                    "price": 184,
+                    "rating": 4,
+                    "restaurant_rating": 3.7,
+                    "eta_minutes": null,
+                    "spice_level": 1,
+                    "allergens": [],
+                    "veg_type": "veg",
+                    "jain_friendly": true
+                  },
+                  {
+                    "id": "D2434",
+                    "name": "Idli Sambar (Combo)",
+                    "restaurant": "Dosa Junction 98",
+                    "restaurant_id": "R098",
+                    "price": 231,
+                    "rating": 4.6,
+                    "restaurant_rating": 3.7,
+                    "eta_minutes": null,
+                    "spice_level": 0,
+                    "allergens": [],
+                    "veg_type": "veg",
+                    "jain_friendly": true
+                  }
+                ],
+                "total": 66,
+                "limit": 3,
+                "offset": 0,
+                "history_signal": false,
+                "delivery_fee": 30,
+                "disclaimer": "Prices are per item; estimated_total_if_added includes the existing cart, stated quantity and delivery. Allergens are menu listings, not safety guarantees."
+              }
+            }
+          ],
+          "usage": [
+            {
+              "queue_time": 0.047888552,
+              "prompt_tokens": 2309,
+              "prompt_time": 0.021024758,
+              "completion_tokens": 288,
+              "completion_time": 0.301384001,
+              "total_tokens": 2597,
+              "total_time": 0.322408759,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 248
+              }
+            },
+            {
+              "queue_time": 0.047062912,
+              "prompt_tokens": 2626,
+              "prompt_time": 0.024597428,
+              "completion_tokens": 196,
+              "completion_time": 0.230160921,
+              "total_tokens": 2822,
+              "total_time": 0.254758349,
+              "prompt_tokens_details": {
+                "cached_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 12
+              }
+            }
+          ],
+          "shown": [
+            {
+              "id": "D0030",
+              "name": "Idli Sambar",
+              "price": 272,
+              "veg_type": "veg",
+              "jain_friendly": true,
+              "spice_level": 2,
+              "allergens": [],
+              "restaurant_id": "R002",
+              "restaurant_name": "Dosa Express 2",
+              "city": "Mumbai"
+            },
+            {
+              "id": "D2429",
+              "name": "Idli Sambar",
+              "price": 184,
+              "veg_type": "veg",
+              "jain_friendly": true,
+              "spice_level": 1,
+              "allergens": [],
+              "restaurant_id": "R098",
+              "restaurant_name": "Dosa Junction 98",
+              "city": "Mumbai"
+            },
+            {
+              "id": "D2434",
+              "name": "Idli Sambar (Combo)",
+              "price": 231,
+              "veg_type": "veg",
+              "jain_friendly": true,
+              "spice_level": 0,
+              "allergens": [],
+              "restaurant_id": "R098",
+              "restaurant_name": "Dosa Junction 98",
+              "city": "Mumbai"
+            }
+          ],
+          "state": {
+            "budget_max_total": null,
+            "allergies": [
+              "soy"
+            ],
+            "hard": {
+              "excluded_allergens": [
+                "soy"
+              ]
+            },
+            "avoid": [],
+            "search": {
+              "cuisine": "South Indian",
+              "veg_type": "veg",
+              "avoid_priority": "avoid",
+              "limit": 3,
+              "offset": 0
+            },
+            "confirmationStage": "none",
+            "completed": false
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "orders": []
+        }
+      ]
+    }
+  ]
+}

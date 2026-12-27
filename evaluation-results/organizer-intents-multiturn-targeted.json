@@ -1,0 +1,472 @@
+{
+  "createdAt": "2026-12-27T11:22:30.715Z",
+  "model": "openai/gpt-oss-20b",
+  "datasetSha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
+  "scope": "Selected supplied samples, Genie conversations with synthetic users and simulated follow-ups. Not the organizers hidden tests or a live MCP-host evaluation.",
+  "results": [
+    {
+      "id": 14,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai"
+      },
+      "request": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "turns": [
+        {
+          "message": "a vegetarian dinner without dairy under 350",
+          "latencyMs": 1925,
+          "error": null,
+          "reply": "Here are matching dishes within your Rs 350 total budget:\n1. Bhel Puri — Dosa Cafe 8: Rs 143 per item; estimated cart total Rs 173 if 1 added, including delivery. Listed allergens: peanut.\n2. Bhel Puri — Dosa Cafe 8: Rs 114 per item; estimated cart total Rs 144 if 1 added, including delivery. Listed allergens: peanut.\n3. Bhel Puri — Spice Point 50: Rs 136 per item; estimated cart total Rs 166 if 1 added, including delivery. Listed allergens: peanut.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
+          "toolEvents": [
+            {
+              "label": "Checking your preferences",
+              "status": "pending"
+            },
+            {
+              "label": "Checking your preferences",
+              "status": "complete"
+            },
+            {
+              "label": "Searching dishes",
+              "status": "pending"
+            },
+            {
+              "label": "Searching dishes",
+              "status": "complete"
+            }
+          ],
+          "calls": [
+            {
+              "id": "fc_09b15fd3-cb3e-4f1c-97c4-7a2f36a47448",
+              "name": "set_constraints",
+              "arguments": "{\"hard_allergens\":[\"dairy\"],\"max_total\":350}"
+            },
+            {
+              "id": "fc_a67c6497-e139-4f13-8dd7-4fdd8651f17e",
+              "name": "search_dishes",
+              "arguments": "{\"limit\":3,\"max_total\":350,\"veg_type\":\"veg\"}"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "id": "fc_09b15fd3-cb3e-4f1c-97c4-7a2f36a47448",
+              "value": {
+                "budget_max_total": 350,
+                "allergies": [],
+                "hard": {
+                  "excluded_allergens": [
+                    "dairy"
+                  ]
+                },
+                "avoid": [],
+                "unsupportedRestrictions": []
+              }
+            },
+            {
+              "id": "fc_a67c6497-e139-4f13-8dd7-4fdd8651f17e",
+              "value": {
+                "items": [
+                  {
+                    "id": "D0176",
+                    "name": "Bhel Puri",
+                    "restaurant": "Dosa Cafe 8",
+                    "restaurant_id": "R008",
+                    "price": 143,
+                    "rating": 3.6,
+                    "restaurant_rating": 4.2,
+                    "eta_minutes": null,
+                    "spice_level": 2,
+                    "allergens": [
+                      "peanut"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false,
+                    "estimated_total_if_added": 173,
+                    "estimated_quantity": 1
+                  },
+                  {
+                    "id": "D0178",
+                    "name": "Bhel Puri",
+                    "restaurant": "Dosa Cafe 8",
+                    "restaurant_id": "R008",
+                    "price": 114,
+                    "rating": 3.6,
+                    "restaurant_rating": 4.2,
+                    "eta_minutes": null,
+                    "spice_level": 2,
+                    "allergens": [
+                      "peanut"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false,
+                    "estimated_total_if_added": 144,
+                    "estimated_quantity": 1
+                  },
+                  {
+                    "id": "D1231",
+                    "name": "Bhel Puri",
+                    "restaurant": "Spice Point 50",
+                    "restaurant_id": "R050",
+                    "price": 136,
+                    "rating": 3.8,
+                    "restaurant_rating": 4.4,
+                    "eta_minutes": null,
+                    "spice_level": 3,
+                    "allergens": [
+                      "peanut"
+                    ],
+                    "veg_type": "veg",
+                    "jain_friendly": false,
+                    "estimated_total_if_added": 166,
+                    "estimated_quantity": 1
+                  }
+                ],
+                "total": 115,
+                "limit": 3,
+                "offset": 0,
+                "history_signal": false,
+                "delivery_fee": 30,
+                "disclaimer": "Prices are per item; estimated_total_if_added includes the existing cart, stated quantity and delivery. Allergens are menu listings, not safety guarantees."
+              }
+            }
+          ],
+          "usage": [
+            {
+              "queue_time": 0.050659023,
+              "prompt_tokens": 2207,
+              "prompt_time": 0.024857497,
+              "completion_tokens": 243,
+              "completion_time": 0.264646096,
+              "total_tokens": 2450,
+              "total_time": 0.289503593,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 204
+              }
+            },
+            {
+              "queue_time": 0.046900558,
+              "prompt_tokens": 2269,
+              "prompt_time": 0.019169722,
+              "completion_tokens": 139,
+              "completion_time": 0.143152914,
+              "total_tokens": 2408,
+              "total_time": 0.162322636,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 100
+              }
+            },
+            {
+              "queue_time": 0.051036383,
+              "prompt_tokens": 2624,
+              "prompt_time": 0.081085372,
+              "completion_tokens": 583,
+              "completion_time": 0.677261933,
+              "total_tokens": 3207,
+              "total_time": 0.758347305,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 398
+              }
+            }
+          ],
+          "shown": [
+            {
+              "id": "D0176",
+              "name": "Bhel Puri",
+              "price": 143,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 2,
+              "allergens": [
+                "peanut"
+              ],
+              "restaurant_id": "R008",
+              "restaurant_name": "Dosa Cafe 8",
+              "city": "Mumbai"
+            },
+            {
+              "id": "D0178",
+              "name": "Bhel Puri",
+              "price": 114,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 2,
+              "allergens": [
+                "peanut"
+              ],
+              "restaurant_id": "R008",
+              "restaurant_name": "Dosa Cafe 8",
+              "city": "Mumbai"
+            },
+            {
+              "id": "D1231",
+              "name": "Bhel Puri",
+              "price": 136,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "peanut"
+              ],
+              "restaurant_id": "R050",
+              "restaurant_name": "Spice Point 50",
+              "city": "Mumbai"
+            }
+          ],
+          "state": {
+            "budget_max_total": 350,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": [
+                "dairy"
+              ]
+            },
+            "avoid": [],
+            "search": {
+              "veg_type": "veg",
+              "max_total": 350,
+              "limit": 3,
+              "offset": 0
+            },
+            "confirmationStage": "none",
+            "completed": false
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "orders": []
+        },
+        {
+          "message": "Please add 1 of the first dish to my cart and show the order preview.",
+          "latencyMs": 411,
+          "error": null,
+          "reply": "Please review your simulated order:\nBhel Puri × 1 — ₹143\nRestaurant: Dosa Cafe 8\nItems: ₹143 · Delivery: ₹30\nTotal: ₹173\nDelivery estimate unavailable without coordinates.\nDeliver to: No delivery address saved\nWould you like to place this simulated order?",
+          "toolEvents": [
+            {
+              "label": "Adding to your cart",
+              "status": "pending"
+            },
+            {
+              "label": "Adding to your cart",
+              "status": "complete"
+            },
+            {
+              "label": "Preparing your order preview",
+              "status": "pending"
+            },
+            {
+              "label": "Preparing your order preview",
+              "status": "complete"
+            }
+          ],
+          "calls": [
+            {
+              "id": "fc_9f2d4dc8-e97d-42fd-825f-e47ff61e4905",
+              "name": "add_to_cart",
+              "arguments": "{\"dish_id\":\"D0176\",\"quantity\":1}"
+            },
+            {
+              "id": "fc_7c6bcf89-a95b-4b73-b4be-1f1ca500a804",
+              "name": "preview_order",
+              "arguments": "{}"
+            }
+          ],
+          "toolOutputs": [
+            {
+              "id": "fc_9f2d4dc8-e97d-42fd-825f-e47ff61e4905",
+              "value": {
+                "items": [
+                  {
+                    "id": "D0176",
+                    "dishId": "D0176",
+                    "name": "Bhel Puri",
+                    "restaurantId": "R008",
+                    "quantity": 1,
+                    "price": 143,
+                    "subtotal": 143,
+                    "vegType": "veg",
+                    "jainFriendly": false,
+                    "allergens": [
+                      "peanut"
+                    ],
+                    "prepMinutes": 30
+                  }
+                ],
+                "restaurant": {
+                  "id": "R008",
+                  "name": "Dosa Cafe 8",
+                  "city": "Mumbai",
+                  "isOpen": true,
+                  "cuisine": "Unavailable"
+                },
+                "subtotal": 143,
+                "deliveryFee": 30,
+                "total": 173,
+                "etaMinutes": null,
+                "issues": [],
+                "valid": true,
+                "profileVersion": 0,
+                "address": null
+              }
+            }
+          ],
+          "usage": [
+            {
+              "queue_time": 0.050523423,
+              "prompt_tokens": 2408,
+              "prompt_time": 0.084693767,
+              "completion_tokens": 55,
+              "completion_time": 0.057027942,
+              "total_tokens": 2463,
+              "total_time": 0.141721709,
+              "prompt_tokens_details": {
+                "cached_tokens": 2048
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 24
+              }
+            },
+            {
+              "queue_time": 0.052031441,
+              "prompt_tokens": 2572,
+              "prompt_time": 0.020221159,
+              "completion_tokens": 26,
+              "completion_time": 0.027749742,
+              "total_tokens": 2598,
+              "total_time": 0.047970901,
+              "prompt_tokens_details": {
+                "cached_tokens": 2304
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 11
+              }
+            }
+          ],
+          "shown": [
+            {
+              "id": "D0176",
+              "name": "Bhel Puri",
+              "price": 143,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 2,
+              "allergens": [
+                "peanut"
+              ],
+              "restaurant_id": "R008",
+              "restaurant_name": "Dosa Cafe 8",
+              "city": "Mumbai"
+            },
+            {
+              "id": "D0178",
+              "name": "Bhel Puri",
+              "price": 114,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 2,
+              "allergens": [
+                "peanut"
+              ],
+              "restaurant_id": "R008",
+              "restaurant_name": "Dosa Cafe 8",
+              "city": "Mumbai"
+            },
+            {
+              "id": "D1231",
+              "name": "Bhel Puri",
+              "price": 136,
+              "veg_type": "veg",
+              "jain_friendly": false,
+              "spice_level": 3,
+              "allergens": [
+                "peanut"
+              ],
+              "restaurant_id": "R050",
+              "restaurant_name": "Spice Point 50",
+              "city": "Mumbai"
+            }
+          ],
+          "state": {
+            "budget_max_total": 350,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": [
+                "dairy"
+              ]
+            },
+            "avoid": [],
+            "search": {
+              "veg_type": "veg",
+              "max_total": 350,
+              "limit": 3,
+              "offset": 0
+            },
+            "confirmationStage": "order",
+            "completed": false
+          },
+          "cart": {
+            "items": [
+              {
+                "id": "D0176",
+                "dishId": "D0176",
+                "name": "Bhel Puri",
+                "restaurantId": "R008",
+                "quantity": 1,
+                "price": 143,
+                "subtotal": 143,
+                "vegType": "veg",
+                "jainFriendly": false,
+                "allergens": [
+                  "peanut"
+                ],
+                "prepMinutes": 30
+              }
+            ],
+            "restaurant": {
+              "id": "R008",
+              "name": "Dosa Cafe 8",
+              "city": "Mumbai",
+              "isOpen": true
+            },
+            "subtotal": 143,
+            "deliveryFee": 30,
+            "total": 173,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": true,
+            "profileVersion": 0
+          },
+          "orders": []
+        }
+      ],
+      "externalActions": [],
+      "assessment": "unreviewed"
+    }
+  ]
+}
