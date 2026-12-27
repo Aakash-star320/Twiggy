@@ -1,3 +1,5 @@
+import {existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import express from 'express';
 import {genieRouter} from './genie/routes.mjs';
 import {mcpRouter} from './mcp/routes.mjs';
@@ -44,4 +46,7 @@ function validateConversationPreview(req){
 }
 app.get('/api/cart',wrap(req=>getCart(req.user)));app.post('/api/cart',wrap(req=>addItem(req.user,req.body.dishId,req.body.quantity??1,cartRestrictions(req))));app.patch('/api/cart/:dishId',wrap(req=>{const existing=getCart(req.user).items.find(i=>i.dishId===req.params.dishId);const decreasing=existing&&Number.isInteger(req.body.quantity)&&req.body.quantity<=existing.quantity;return updateItem(req.user,req.params.dishId,req.body.quantity,decreasing?{}:cartRestrictions(req))}));app.delete('/api/cart/:dishId',wrap(req=>updateItem(req.user,req.params.dishId,0)));app.delete('/api/cart',wrap(req=>clearCart(req.user)));
 app.post('/api/preview',wrap(req=>previewOrder(req.user,cartRestrictions(req))));app.post('/api/orders',wrap(req=>{validateConversationPreview(req);return placeOrder(req.user,req.body.confirmationId,req.body.additionalConfirmed)}));app.get('/api/orders',wrap(req=>({items:listOrders(req.user)})));app.get('/api/orders/:id',wrap(req=>getOrder(req.user,req.params.id)));app.post('/api/orders/:id/cancel',wrap(req=>cancelOrder(req.user,req.params.id)));
+// In production the same service serves the built website; in development Vite does.
+const site=fileURLToPath(new URL('../dist',import.meta.url));
+if(existsSync(site)){app.use(express.static(site));app.get(/^\/(?!api(\/|$)|mcp(\/|$)).*/,(req,res)=>res.sendFile('index.html',{root:site}))}
 app.use((err,req,res,next)=>{const status=err.status||err.statusCode||500;if(status>=500)console.error(err);res.status(status).json({error:status<500?err.message:'Internal server error'})});
