@@ -8,7 +8,7 @@ const extensions={'audio/webm':'webm','audio/ogg':'ogg','audio/mp4':'mp4','audio
 
 /** Per-user fixed window so one account cannot run up the audio bill. */
 function limiter(max){const seen=new Map();return (req,res,next)=>{const now=Date.now();let slot=seen.get(req.user.id);if(!slot||now-slot.start>60000){slot={start:now,count:0};seen.set(req.user.id,slot)}if(++slot.count>max)return res.status(429).json({error:'Too many voice requests. Please wait a minute.'});next()}}
-const ownsConversation=(req,res,next)=>{try{getConversation(req.user,req.params.id);next()}catch(e){next(e)}};
+const ownsConversation=async (req,res,next)=>{try{await getConversation(req.user,req.params.id);next()}catch(e){next(e)}};
 
 async function groqAudio(path,options){
  const key=process.env.GROQ_API_KEY;if(!key)throw fail('Voice is unavailable because GROQ_API_KEY is not configured.',503);

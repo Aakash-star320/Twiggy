@@ -11,10 +11,10 @@ let server,endpoint;
 before(async()=>{server=app.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));endpoint=new URL(`http://127.0.0.1:${server.address().port}/mcp`)});
 after(async()=>{await new Promise(r=>server.close(r))});
 async function connect(){const {token}=(await request(app).post('/api/eval/token').send({city:'Pune',diet:'veg',allergens:[],budget:100})).body;const client=new Client({name:'guard-test',version:'1'});await client.connect(new StreamableHTTPClientTransport(endpoint,{requestInit:{headers:{Authorization:`Bearer ${token}`}}}));return async(name,args={})=>{const r=await client.callTool({name,arguments:args});return r.isError?{error:r.content[0].text}:{value:r.structuredContent.result}}}
-const dish=(where,order='d.price')=>db.prepare(`SELECT d.* FROM dishes d JOIN restaurants r ON r.id=d.restaurant_id WHERE r.city='Pune' AND r.is_open=1 AND d.veg_type='veg' AND ${where} ORDER BY ${order} LIMIT 1`).get();
+const dish=async (where,order='d.price')=>await db.prepare(`SELECT d.* FROM dishes d JOIN restaurants r ON r.id=d.restaurant_id WHERE r.city='Pune' AND r.is_open=1 AND d.veg_type='veg' AND ${where} ORDER BY ${order} LIMIT 1`).get();
 
 test('an exclusion sent once is enforced on later calls until the order is placed',async()=>{
- const call=await connect(),dairy=dish("d.allergens LIKE '%dairy%'"),safe=dish("d.allergens NOT LIKE '%dairy%'");
+ const call=await connect(),dairy=await dish("d.allergens LIKE '%dairy%'"),safe=await dish("d.allergens NOT LIKE '%dairy%'");
  await call('search_dishes',{exclude_allergens:['dairy']});
  assert.match((await call('add_to_cart',{dish_id:dairy.id})).error,/allergen/);
  const menu=(await call('get_menu',{restaurant_id:dairy.restaurant_id})).value;assert.ok(menu.items.every(d=>!d.allergens.includes('dairy')));
@@ -24,7 +24,7 @@ test('an exclusion sent once is enforced on later calls until the order is place
  assert.ok((await call('add_to_cart',{dish_id:dairy.id})).value);
 });
 test('a high-value order is refused once even if the client already claims confirmation',async()=>{
- const call=await connect(),costly=dish('1=1','d.price DESC');
+ const call=await connect(),costly=await dish('1=1','d.price DESC');
  await call('add_to_cart',{dish_id:costly.id,quantity:Math.ceil(2100/costly.price)});const {confirmationId}=(await call('preview_order')).value;
  const args={confirmation_id:confirmationId,additional_confirmed:true};
  assert.match((await call('place_order',args)).error,/again/);

@@ -26,7 +26,8 @@ Twiggy Genie is a simulated food-ordering application with a React web interface
 
 ### Requirements
 
-- Node.js 24, which provides the built-in SQLite driver used by the backend.
+- Node.js 24.
+- PostgreSQL for deployment. Local development and tests need no database server: they use PGlite, an in-process PostgreSQL.
 - npm.
 - A Groq API key only if you want to use the Genie language-model assistant. Catalog browsing, the commerce API, tests, and the MCP server do not require a Groq key.
 
@@ -48,13 +49,13 @@ npm run dev
 
 Open the Vite URL printed by the frontend, normally `http://localhost:5173`. The backend listens on port `3001` by default. Vite proxies `/api` requests to the backend; MCP clients connect directly to the backend's `/mcp` endpoint.
 
-The server creates `.data/twiggy.db`, initializes the schema, and imports the supplied JSON dataset on startup. The import is idempotent and preserves the dataset's original IDs. To run it manually:
+With `DATABASE_URL` set the server uses that PostgreSQL database; otherwise it uses PGlite in `.data/pg`. On startup it initializes the schema, and imports the supplied JSON dataset on startup. The import is idempotent and preserves the dataset's original IDs. To run it manually:
 
 ```sh
 node server/db.mjs
 ```
 
-The database file contains user and order information. Use durable storage if deploying and do not commit the database or secrets.
+The database contains user and order information. Do not commit it or the connection string.
 
 ## Configuration
 
@@ -63,7 +64,8 @@ The backend's `npm run server` command loads `.env` if present. `.env.example` l
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `PORT` | Backend HTTP port. | `3001` |
-| `DATABASE_PATH` | SQLite database file. Tests can use `:memory:`. | `.data/twiggy.db` |
+| `DATABASE_URL` | PostgreSQL connection string. Required when deployed. | unset (PGlite) |
+| `DATABASE_POOL_SIZE` | Maximum PostgreSQL connections per instance. | `10` |
 | `STATUS_STEP_MS` | Simulated time per order-status transition. | `60000` |
 | `GROQ_API_KEY` | Groq credential for Genie. Keep private. | Unset |
 | `GROQ_MODEL` | Model used by the Genie provider. | `openai/gpt-oss-20b` |
@@ -74,7 +76,7 @@ The backend's `npm run server` command loads `.env` if present. `.env.example` l
 ## Architecture
 
 ```text
-React / Vite UI -----> authenticated REST API -----> catalog + commerce -----> SQLite
+React / Vite UI -----> authenticated REST API -----> catalog + commerce -----> PostgreSQL
         |                       ^                         ^
         +---- Genie chat -------+                         |
                                                           |
@@ -174,7 +176,7 @@ An assistant should show the actual preview and obtain the user's explicit appro
 
 ## Genie assistant
 
-Set `GROQ_API_KEY` before starting the backend. Genie can use catalog, cart, and order tools, and can use conversation context for follow-ups such as adjusting the quantity of an identified dish. The server stores owner-scoped conversations, messages, shown IDs, search conditions, restrictions, and pending confirmation state in SQLite. History is trimmed as whole messages before calling the provider.
+Set `GROQ_API_KEY` before starting the backend. Genie can use catalog, cart, and order tools, and can use conversation context for follow-ups such as adjusting the quantity of an identified dish. The server stores owner-scoped conversations, messages, shown IDs, search conditions, restrictions, and pending confirmation state in PostgreSQL. History is trimmed as whole messages before calling the provider.
 
 Ordering chat and order-help chat have different tool permissions. Ordering chat cannot track or cancel an order; order-help chat is tied to a selected user-owned order and exposes tracking and cancellation operations. The application requires a later affirmative user turn after showing a preview. Orders above Rs 2,000 require a second affirmative turn. Cancellation also requires confirmation in the app.
 
@@ -282,7 +284,7 @@ No deployment or uptime guarantee is provided. Before exposing this application 
 2. Restrict or disable public access to `/api/eval/token` and add rate limiting and abuse controls.
 3. Protect bearer tokens and provider keys; review browser token storage, session lifecycle, account recovery, and authentication controls.
 4. Configure `MCP_ALLOWED_ORIGINS` only for browser origins you trust; native clients without `Origin` can still authenticate.
-5. Use durable, backed-up SQLite storage. SQLite's single-node model is not a multi-instance persistence strategy.
+5. Use a backed-up PostgreSQL database and set `DATABASE_URL`. Cart and order transactions are serialized per user with advisory locks; voice rate limits and the in-progress-reply guard are still per instance.
 6. Review access logs and monitoring so credentials, confirmation IDs, and sensitive user data are not exposed.
 7. Add an appropriate authorization layer if a target hosted MCP client requires OAuth discovery.
 8. Perform deployment-specific security, accessibility, and end-to-end testing.
@@ -312,5 +314,5 @@ dataset/twiggy_genie_v1/   Supplied dataset and sample intents
 - The application has no OAuth server, real payments, real delivery tracking, or live restaurant data.
 - Allergen data is incomplete and does not establish cross-contact safety. Ingredient and calorie information is unavailable.
 - The MCP endpoint is stateless and does not provide standalone GET/DELETE streams or server-pushed tracking.
-- The current SQLite and in-memory catalog sorting approach is suited to this bounded single-node project, not a distributed high-scale deployment.
+- The current in-memory catalog sorting approach is suited to this bounded single-node project, not a distributed high-scale deployment.
 - Genie answer text is buffered, and uncertain order outcomes after a crash need manual reconciliation.

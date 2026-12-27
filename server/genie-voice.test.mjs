@@ -6,7 +6,7 @@ process.env.GROQ_API_KEY='test-key';
 const {app}=await import('./app.mjs');
 const {authenticate}=await import('./auth.mjs');
 const {createConversation}=await import('./genie/store.mjs');
-async function setup(){const token=(await request(app).post('/api/eval/token').send({city:'Bengaluru',diet:'veg',allergens:[],budget:500})).body.token;const chat=createConversation(authenticate(token),'ordering');return {auth:{Authorization:`Bearer ${token}`},base:`/api/genie/conversations/${chat.id}`}}
+async function setup(){const token=(await request(app).post('/api/eval/token').send({city:'Bengaluru',diet:'veg',allergens:[],budget:500})).body.token;const chat=await createConversation((await authenticate(token)),'ordering');return {auth:{Authorization:`Bearer ${token}`},base:`/api/genie/conversations/${chat.id}`}}
 
 test('transcription sends English audio to Groq and returns the text',async t=>{
  const ctx=await setup();let sent;t.mock.method(globalThis,'fetch',async(url,options)=>{sent={url,form:options.body};return Response.json({text:' Paneer please '})});
