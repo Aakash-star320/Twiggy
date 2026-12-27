@@ -23,6 +23,9 @@ export function offTopicAsk(message){
  const text=String(message||'').normalize('NFKC');
  return text.split(/[.!?;,\n]|\b(?:and|then|but|so|also|if|once|unless|before|after|first|you(?:'ll| will)? get|to main|phir|aur|lekin)\b/i).some(part=>offTopicSubject.test(part)||(askVerb.test(part)&&!ordering.test(part)&&!orderingContext.test(part)&&part.trim().split(/\s+/).length>2));
 }
+// Replies answer an already-checked request, so they need no food words, and price
+// sums such as "220 + 30 = 250" are not maths homework.
+export function blockedReply(reply){return blockedScope(String(reply||'').replace(/(\d)\s*[+=]\s*(?=(?:\u20b9|Rs\.?\s*)?\d)/gi,'$1 and '))}
 export function orderingScope(message,mode){
  const text=String(message||'').normalize('NFKC');
  if(blockedScope(text))return false;
