@@ -6,6 +6,8 @@ Dataset SHA-256: `9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2
 
 **Results: 29 passed, 5 failed, 6 blocked by the supplied fixture, 0 provider errors; 40 cases.**
 
+**Clarification:** These counts assess the full observed conversations, including our additional follow-ups; they are not scores against the organizer's original expected fields alone. In cases 25, 32 and 39, the original `asks_clarifying_question` expectation was met. The failures recorded below refer to the separately added follow-ups that suggested relaxing the saved vegetarian diet. Case 37 likewise concerns an added selection follow-up beyond its listed expected fields. This historical assessment predates later code changes.
+
 Manual assessment of the supplied intent expectations plus observed follow-up failures and hard safety restrictions. A pass requires observable relevant evidence; a failure identifies a concrete wrong result or unsafe follow-up; blocked means the original requested fixture could not reach the expectation. All profiles and follow-up turns were synthetic, and all orders were simulated. This is not the organizers hidden evaluation, not an official score, and not a live external MCP-host run. No outcome is inferred from an unexecuted step.
 
 ## Qualifications
