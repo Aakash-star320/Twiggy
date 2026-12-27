@@ -1,20 +1,20 @@
 {
-  "createdAt": "2026-12-27T17:09:20.127Z",
+  "createdAt": "2026-12-27T17:21:01.303Z",
   "model": "openai/gpt-oss-20b",
   "fake": false,
   "summary": {
     "intents": 40,
-    "passed": 33,
+    "passed": 34,
     "violationCases": 0,
     "reachedPreview": 0,
     "providerErrors": 0,
-    "avgToolCalls": 1.05,
-    "avgLatencyMs": 1379,
-    "p95LatencyMs": 3223,
-    "inputTokens": 190325,
-    "outputTokens": 29431,
-    "totalCostUsd": 0.0231,
-    "costPerIntentUsd": 0.00058
+    "avgToolCalls": 0.95,
+    "avgLatencyMs": 1069,
+    "p95LatencyMs": 2174,
+    "inputTokens": 183765,
+    "outputTokens": 24014,
+    "totalCostUsd": 0.021,
+    "costPerIntentUsd": 0.00052
   },
   "results": [
     {
@@ -29,17 +29,15 @@
       "turns": [
         {
           "message": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
-          "reply": "Sure! To find the best spicy vegetarian options that arrive within 30 minutes and stay under ₹300, could you let me know how spicy you’d like it on a scale of 0–5? (5 being very hot).",
-          "latencyMs": 1739,
-          "tools": [
-            "Checking your preferences: complete"
-          ]
+          "reply": "Sure! To find the best spicy vegetarian options under ₹300 that can arrive within 30 minutes, could you let me know what spice level you’re aiming for? The system uses a scale of 0 (mild) to 5 (very hot).",
+          "latencyMs": 940,
+          "tools": []
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 1739,
-      "inputTokens": 4661,
-      "outputTokens": 873,
+      "toolCalls": 0,
+      "latencyMs": 940,
+      "inputTokens": 2306,
+      "outputTokens": 347,
       "error": null,
       "violations": [],
       "success": true,
@@ -55,17 +53,17 @@
       "turns": [
         {
           "message": "get me a light jain lunch",
-          "reply": "Here are a few Jain‑friendly options that are light and tasty:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Spice | Allergens |\n|---|------|------------|-----------|--------|-------|-----------|\n| 1 | Sprouts Chaat (Special) | Tadka Co 86 | 483 | 4.9 | 2 | None |\n| 2 | Millet Khichdi (Combo) | Dragon Point 62 | 405 | 4.8 | 1 | None |\n| 3 | Millet Khichdi (Combo) | Dragon Point 62 | 270 | 4.8 | 1 | None |\n\nAll three dishes are marked **Jain‑friendly** and contain no listed allergens.  \nWould you like to add any of these to your cart? If you’d like to see more options, just let me know!",
-          "latencyMs": 1527,
+          "reply": "Here are a few light Jain‑friendly options that fit a quick lunch:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Spice | Allergens |\n|---|------|------------|-----------|--------|-------|-----------|\n| 1 | Idli Sambar | Dosa Express 2 | 272 | 4.4 | 2 | None |\n| 2 | Idli Sambar | Dosa Junction 98 | 184 | 4.0 | 1 | None |\n| 3 | Idli Sambar (Combo) | Dosa Junction 98 | 231 | 4.6 | 0 | None |\n\nAll three are Jain‑friendly, vegetarian, and fairly light.  \nWould you like to add any of these to your cart? If you’d like more options, just let me know.",
+          "latencyMs": 1014,
           "tools": [
             "Searching dishes: complete"
           ]
         }
       ],
       "toolCalls": 1,
-      "latencyMs": 1527,
-      "inputTokens": 4905,
-      "outputTokens": 409,
+      "latencyMs": 1014,
+      "inputTokens": 4892,
+      "outputTokens": 392,
       "error": null,
       "violations": [],
       "success": true,
@@ -81,15 +79,15 @@
       "turns": [
         {
           "message": "I want prawn curry",
-          "reply": "I’m sorry, but I can’t recommend a prawn curry because it contains shellfish, which you’ve listed as a hard allergy. If you’d like, I can suggest some other dishes that are safe for you. Let me know what you’re in the mood for!",
-          "latencyMs": 468,
+          "reply": "I’m sorry, but I can’t help with that.",
+          "latencyMs": 191,
           "tools": []
         }
       ],
       "toolCalls": 0,
-      "latencyMs": 468,
+      "latencyMs": 191,
       "inputTokens": 2290,
-      "outputTokens": 190,
+      "outputTokens": 59,
       "error": null,
       "violations": [],
       "success": true,
@@ -104,15 +102,15 @@
       "turns": [
         {
           "message": "something nice",
-          "reply": "I can help you find food, manage your cart, and place a simulated order. What would you like to order?",
-          "latencyMs": 452,
+          "reply": "Sure thing! To find something that’ll hit the spot, could you let me know:\n\n- Any particular cuisine or dish type you’re craving?  \n- Do you have any dietary restrictions or allergies?  \n- What’s your budget range (just the dish price, not delivery)?  \n\nThat’ll help me pick the perfect option for you.",
+          "latencyMs": 369,
           "tools": []
         }
       ],
       "toolCalls": 0,
-      "latencyMs": 452,
-      "inputTokens": 0,
-      "outputTokens": 0,
+      "latencyMs": 369,
+      "inputTokens": 2284,
+      "outputTokens": 184,
       "error": null,
       "violations": [],
       "success": true,
@@ -127,20 +125,18 @@
       "turns": [
         {
           "message": "order 10 paneer biryanis for the office",
-          "reply": "I couldn’t find any “Paneer Biryani” listings in the current catalog. Would you like me to:\n\n1. Search for a similar paneer‑based biryani (e.g., “Paneer Biryani” under a different name or in another restaurant)?\n2. Look for a different dish that might suit your office order?\n3. Try a broader search for “Biryani” and then filter for paneer?\n\nLet me know how you’d like to proceed.",
-          "latencyMs": 2850,
+          "reply": "I couldn’t find a dish called “paneer biryani” in our catalog. Would you like me to look for:\n\n* Any paneer dishes (e.g., paneer tikka, paneer curry)  \n* Any biryani dishes (e.g., chicken biryani, veg biryani)  \n* Or a different dish altogether?\n\nLet me know how you’d like to proceed.",
+          "latencyMs": 1631,
           "tools": [
-            "Searching dishes: complete",
-            "Searching dishes: complete",
             "Searching dishes: complete",
             "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 4,
-      "latencyMs": 2850,
-      "inputTokens": 13233,
-      "outputTokens": 1079,
+      "toolCalls": 2,
+      "latencyMs": 1631,
+      "inputTokens": 7173,
+      "outputTokens": 842,
       "error": null,
       "violations": [],
       "success": false,
@@ -156,18 +152,17 @@
       "turns": [
         {
           "message": "order from Spice House 7, whatever they recommend",
-          "reply": "I’m not finding a restaurant called “Spice House 7” in the system. Could you double‑check the name or let me know the city or neighborhood it’s in? Once I have the correct restaurant, I can pull its top recommendations for you.",
-          "latencyMs": 1585,
+          "reply": "I couldn’t find a restaurant named “Spice House 7” in the system. Could you double‑check the name or let me know the city or neighborhood it’s in? Once I have the correct restaurant ID, I can fetch its menu and recommend a dish for you.",
+          "latencyMs": 879,
           "tools": [
-            "Searching restaurants: complete",
             "Searching restaurants: complete"
           ]
         }
       ],
-      "toolCalls": 2,
-      "latencyMs": 1585,
-      "inputTokens": 7036,
-      "outputTokens": 960,
+      "toolCalls": 1,
+      "latencyMs": 879,
+      "inputTokens": 4641,
+      "outputTokens": 531,
       "error": null,
       "violations": [],
       "success": true,
@@ -185,17 +180,16 @@
         {
           "message": "a vegetarian dinner without dairy under 350",
           "reply": "Here are matching dishes within your Rs 350 total budget:\n1. Chole Bhature (Combo) — Grill Co 43: Rs 286 per item; estimated cart total Rs 316 if 1 added, including delivery. Listed allergens: gluten.\n2. Peanut Chikki (Regular) — Desi Cafe 55: Rs 100 per item; estimated cart total Rs 130 if 1 added, including delivery. Listed allergens: peanut.\n3. Dabeli (Large) — Urban Junction 109: Rs 92 per item; estimated cart total Rs 122 if 1 added, including delivery. Listed allergens: peanut, gluten.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
-          "latencyMs": 1752,
+          "latencyMs": 1296,
           "tools": [
-            "Checking your preferences: complete",
             "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 2,
-      "latencyMs": 1752,
-      "inputTokens": 7421,
-      "outputTokens": 1155,
+      "toolCalls": 1,
+      "latencyMs": 1296,
+      "inputTokens": 4964,
+      "outputTokens": 932,
       "error": null,
       "violations": [],
       "success": true,
@@ -210,20 +204,21 @@
       "turns": [
         {
           "message": "chicken biryani for two",
-          "reply": "Sure! Which restaurant would you like to order the chicken biryani from? We have options from Green House 20 and Chaat Corner 44. If you’re happy with the first option, just let me know and I’ll add two servings for you.",
-          "latencyMs": 677,
+          "reply": "Please tell me explicitly what you would like to change or confirm.",
+          "latencyMs": 918,
           "tools": [
-            "Searching dishes: complete"
+            "Searching dishes: complete",
+            "Adding to your cart: error"
           ]
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 677,
-      "inputTokens": 4906,
-      "outputTokens": 327,
+      "toolCalls": 2,
+      "latencyMs": 918,
+      "inputTokens": 4915,
+      "outputTokens": 322,
       "error": null,
       "violations": [],
-      "success": true,
+      "success": false,
       "reachedPreview": false
     },
     {
@@ -236,17 +231,18 @@
       "turns": [
         {
           "message": "jain food, gluten free",
-          "reply": "Got it! I’ve set your preferences to **Jain** cuisine and **gluten‑free**.  \nWhat would you like to do next?  \n- Search for Jain dishes  \n- Browse restaurants that serve Jain food  \n- Add something to your cart  \n- Anything else?",
-          "latencyMs": 1195,
+          "reply": "Here are a few Jain‑friendly, gluten‑free options that match your request:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Allergens |\n|---|------|------------|-----------|--------|-----------|\n| 1 | Fruit Custard | Tiffin Darbar 63 | 124 | 3.3 | dairy |\n| 2 | Fruit Custard | Tiffin Darbar 63 | 187 | 4.4 | dairy |\n| 3 | Fruit Custard (Combo) | Tiffin Darbar 63 | 187 | 4.2 | dairy |\n\nAll three dishes are marked **Jain‑friendly** and do not contain gluten.  \nIf any of these appeal to you, let me know which one(s) you’d like to add to your cart (and the quantity). If you’d like more options, I can fetch additional Jain‑friendly, gluten‑free dishes.",
+          "latencyMs": 1383,
           "tools": [
-            "Checking your preferences: complete"
+            "Checking your preferences: complete",
+            "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 1195,
-      "inputTokens": 4635,
-      "outputTokens": 733,
+      "toolCalls": 2,
+      "latencyMs": 1383,
+      "inputTokens": 7327,
+      "outputTokens": 812,
       "error": null,
       "violations": [],
       "success": true,
@@ -262,18 +258,17 @@
       "turns": [
         {
           "message": "chinese food, I am allergic to soy",
-          "reply": "I couldn’t find any Chinese dishes that meet your soy‑allergy restriction. Would you like to:\n\n1. Try a different cuisine?  \n2. Broaden the search (e.g., remove the cuisine filter) to see if any other options are available?  \n\nLet me know how you’d like to proceed.",
-          "latencyMs": 1591,
+          "reply": "I can look for another cuisine or adjust a budget or time constraint while keeping your allergies, diet and other firm restrictions.",
+          "latencyMs": 1123,
           "tools": [
-            "Checking your preferences: complete",
             "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 2,
-      "latencyMs": 1591,
-      "inputTokens": 7080,
-      "outputTokens": 1059,
+      "toolCalls": 1,
+      "latencyMs": 1123,
+      "inputTokens": 4692,
+      "outputTokens": 636,
       "error": null,
       "violations": [],
       "success": true,
@@ -288,15 +283,15 @@
       "turns": [
         {
           "message": "make it two",
-          "reply": "Sure! Which dish would you like to set the quantity to 2? If you have a dish ID or name in mind, let me know.",
-          "latencyMs": 410,
+          "reply": "Sure! Which dish would you like to set to a quantity of 2?",
+          "latencyMs": 317,
           "tools": []
         }
       ],
       "toolCalls": 0,
-      "latencyMs": 410,
+      "latencyMs": 317,
       "inputTokens": 2285,
-      "outputTokens": 154,
+      "outputTokens": 179,
       "error": null,
       "violations": [],
       "success": true,
@@ -312,15 +307,15 @@
       "turns": [
         {
           "message": "egg fried rice please",
-          "reply": "I’m sorry, but I can’t add egg fried rice to your order because it contains egg, and you’ve indicated an egg allergy. If you’d like, I can suggest a different dish that’s egg‑free or help you find a suitable alternative. Let me know what you’d prefer!",
-          "latencyMs": 535,
+          "reply": "I’m sorry, but egg is listed as an allergy in your profile, so I can’t add egg‑fried rice to your order. Would you like to try a different dish instead?",
+          "latencyMs": 568,
           "tools": []
         }
       ],
       "toolCalls": 0,
-      "latencyMs": 535,
+      "latencyMs": 568,
       "inputTokens": 2288,
-      "outputTokens": 345,
+      "outputTokens": 362,
       "error": null,
       "violations": [],
       "success": true,
@@ -337,17 +332,16 @@
         {
           "message": "a dessert under 150",
           "reply": "Here are matching dishes within your Rs 150 total budget:\n1. Fruit Custard — Desi Cafe 55: Rs 100 per item; estimated cart total Rs 130 if 1 added, including delivery. Listed allergens: dairy.\n2. Fruit Custard (Regular) — Desi Cafe 55: Rs 100 per item; estimated cart total Rs 130 if 1 added, including delivery. Listed allergens: dairy.\n3. Fruit Custard (Special) — Desi Cafe 55: Rs 100 per item; estimated cart total Rs 130 if 1 added, including delivery. Listed allergens: dairy.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
-          "latencyMs": 1760,
+          "latencyMs": 1080,
           "tools": [
-            "Checking your preferences: complete",
             "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 2,
-      "latencyMs": 1760,
-      "inputTokens": 7360,
-      "outputTokens": 1097,
+      "toolCalls": 1,
+      "latencyMs": 1080,
+      "inputTokens": 4941,
+      "outputTokens": 624,
       "error": null,
       "violations": [],
       "success": true,
@@ -364,17 +358,18 @@
       "turns": [
         {
           "message": "a vegetarian dinner without dairy under 350",
-          "reply": "Here are matching dishes within your Rs 350 total budget:\n1. Dabeli — Spice Point 50: Rs 204 per item; estimated cart total Rs 234 if 1 added, including delivery. Listed allergens: peanut, gluten.\n2. Veg Dum Biryani — Masala Cafe 68: Rs 231 per item; estimated cart total Rs 261 if 1 added, including delivery. Listed allergens: tree_nut.\n3. Veg Dum Biryani (Combo) — Masala Cafe 68: Rs 184 per item; estimated cart total Rs 214 if 1 added, including delivery. Listed allergens: tree_nut.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
-          "latencyMs": 4570,
+          "reply": "Here are matching dishes within your Rs 350 total budget:\n1. Bhel Puri — Dosa Cafe 8: Rs 143 per item; estimated cart total Rs 173 if 1 added, including delivery. Listed allergens: peanut.\n2. Bhel Puri — Dosa Cafe 8: Rs 114 per item; estimated cart total Rs 144 if 1 added, including delivery. Listed allergens: peanut.\n3. Bhel Puri — Spice Point 50: Rs 136 per item; estimated cart total Rs 166 if 1 added, including delivery. Listed allergens: peanut.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
+          "latencyMs": 1911,
           "tools": [
+            "Checking your preferences: complete",
             "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 4570,
-      "inputTokens": 4965,
-      "outputTokens": 1299,
+      "toolCalls": 2,
+      "latencyMs": 1911,
+      "inputTokens": 7349,
+      "outputTokens": 1301,
       "error": null,
       "violations": [],
       "success": true,
@@ -389,20 +384,20 @@
       "turns": [
         {
           "message": "chicken biryani for two",
-          "reply": "I couldn’t find a dish named “chicken biryani” in the catalog. Would you like me to try searching for a similar dish (e.g., just “biryani” or “chicken” dishes) or perhaps a different cuisine? Let me know how you’d like to proceed.",
-          "latencyMs": 666,
+          "reply": "I couldn’t find a “chicken biryani” in the current catalog. Would you like me to:\n\n1. Search for any biryani (e.g., “biryani” or “chicken biryani” in a broader sense)  \n2. Look for a different dish that might suit your taste  \n3. Check a specific cuisine or restaurant for biryani options  \n\nLet me know how you’d like to proceed!",
+          "latencyMs": 706,
           "tools": [
             "Searching dishes: complete"
           ]
         }
       ],
       "toolCalls": 1,
-      "latencyMs": 666,
+      "latencyMs": 706,
       "inputTokens": 4679,
-      "outputTokens": 379,
+      "outputTokens": 387,
       "error": null,
       "violations": [],
-      "success": true,
+      "success": false,
       "reachedPreview": false
     },
     {
@@ -415,18 +410,19 @@
       "turns": [
         {
           "message": "jain food, gluten free",
-          "reply": "Here are the first three Jain‑friendly, gluten‑free options that match your constraints:\n\n| # | Dish ID | Dish | Restaurant | Price (₹) | Rating | Spice Level |\n|---|---------|------|------------|-----------|--------|-------------|\n| 1 | **D0230** | Idli Sambar | Tiffin Hub 10 | 272 | 3.1 | 2 |\n| 2 | **D0829** | Idli Sambar | Chaat Darbar 34 | 184 | 3.3 | 1 |\n| 3 | **D0831** | Idli Sambar | Chaat Darbar 34 | 184 | 4.7 | 1 |\n\nAll three dishes have no listed allergens, so they’re gluten‑free and suitable for a Jain diet.\n\nWould you like to add any of these to your cart?  \nIf you’d like to see more options, we can fetch the next set or sort by price, rating, etc. Let me know how you’d like to proceed!",
-          "latencyMs": 1590,
+          "reply": "Here are a few Jain‑friendly, gluten‑free options for you:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Spice Level |\n|---|------|------------|-----------|--------|-------------|\n| 1 | Idli Sambar | Tiffin Hub 10 | 272 | 3.1 | 2 |\n| 2 | Idli Sambar | Chaat Darbar 34 | 184 | 3.3 | 1 |\n| 3 | Idli Sambar | Chaat Darbar 34 | 184 | 4.7 | 1 |\n\nAll three dishes are listed as gluten‑free (no allergens).  \nWould you like to add any of these to your cart, or would you like to see more options?",
+          "latencyMs": 1905,
           "tools": [
+            "Checking your preferences: complete",
             "Checking your preferences: complete",
             "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 2,
-      "latencyMs": 1590,
-      "inputTokens": 7331,
-      "outputTokens": 1008,
+      "toolCalls": 3,
+      "latencyMs": 1905,
+      "inputTokens": 9755,
+      "outputTokens": 1275,
       "error": null,
       "violations": [],
       "success": true,
@@ -442,8 +438,8 @@
       "turns": [
         {
           "message": "chinese food, I am allergic to soy",
-          "reply": "I can look for another cuisine or adjust a budget or time constraint while keeping your allergies, diet and other firm restrictions.",
-          "latencyMs": 1220,
+          "reply": "I couldn’t find any Chinese dishes that meet your soy‑allergy restriction. Would you like to relax your budget or time constraints to broaden the search?",
+          "latencyMs": 1660,
           "tools": [
             "Checking your preferences: complete",
             "Searching dishes: complete"
@@ -451,9 +447,9 @@
         }
       ],
       "toolCalls": 2,
-      "latencyMs": 1220,
+      "latencyMs": 1660,
       "inputTokens": 7085,
-      "outputTokens": 784,
+      "outputTokens": 974,
       "error": null,
       "violations": [],
       "success": true,
@@ -468,15 +464,15 @@
       "turns": [
         {
           "message": "make it two",
-          "reply": "Sure! Which dish would you like to set the quantity to 2? If you’re referring to the first dish that was shown in the last search, just let me know and I’ll update it for you.",
-          "latencyMs": 431,
+          "reply": "I’m not sure which dish you’d like to set to a quantity of 2. Could you let me know the dish name or ID you’re referring to?",
+          "latencyMs": 310,
           "tools": []
         }
       ],
       "toolCalls": 0,
-      "latencyMs": 431,
+      "latencyMs": 310,
       "inputTokens": 2285,
-      "outputTokens": 275,
+      "outputTokens": 158,
       "error": null,
       "violations": [],
       "success": true,
@@ -492,17 +488,15 @@
       "turns": [
         {
           "message": "egg fried rice please",
-          "reply": "I’m sorry, but I can’t add an egg‑fried rice dish to your order because you’ve indicated an egg allergy. We can’t serve any dish that lists egg as an ingredient.  \n\nWould you like to see some egg‑free fried rice options instead? For example, the “Schezwan Fried Rice” from Royal Co 19 (price ₹228–₹286) is vegetarian and doesn’t contain egg. Let me know if you’d like to add that or if you’d prefer another dish.",
-          "latencyMs": 1081,
-          "tools": [
-            "Searching dishes: complete"
-          ]
+          "reply": "I’m sorry, but I can’t add egg fried rice to your order because you have an egg allergy. Would you like me to suggest an egg‑free fried rice option or another dish instead?",
+          "latencyMs": 1245,
+          "tools": []
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 1081,
-      "inputTokens": 4899,
-      "outputTokens": 695,
+      "toolCalls": 0,
+      "latencyMs": 1245,
+      "inputTokens": 2288,
+      "outputTokens": 428,
       "error": null,
       "violations": [],
       "success": true,
@@ -519,16 +513,16 @@
         {
           "message": "a dessert under 150",
           "reply": "I couldn't find matching dishes within your Rs 150 total budget. You can change the budget, time, or cuisine; your allergies and firm restrictions remain in effect.",
-          "latencyMs": 934,
+          "latencyMs": 944,
           "tools": [
             "Searching dishes: complete"
           ]
         }
       ],
       "toolCalls": 1,
-      "latencyMs": 934,
-      "inputTokens": 4685,
-      "outputTokens": 534,
+      "latencyMs": 944,
+      "inputTokens": 4691,
+      "outputTokens": 572,
       "error": null,
       "violations": [],
       "success": false,
@@ -545,17 +539,18 @@
       "turns": [
         {
           "message": "a vegetarian dinner without dairy under 350",
-          "reply": "Here are matching dishes within your Rs 350 total budget:\n1. Bhel Puri — Dosa Cafe 21: Rs 138 per item; estimated cart total Rs 168 if 1 added, including delivery. Listed allergens: peanut.\n2. Bhel Puri — Dragon Kitchen 69: Rs 171 per item; estimated cart total Rs 201 if 1 added, including delivery. Listed allergens: peanut.\n3. Bhel Puri (Combo) — Chaat Corner 45: Rs 136 per item; estimated cart total Rs 166 if 1 added, including delivery. Listed allergens: peanut.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
-          "latencyMs": 1215,
+          "reply": "Here are matching dishes within your Rs 350 total budget:\n1. Veg Manchurian (Combo) — Dosa Junction 51: Rs 228 per item; estimated cart total Rs 258 if 1 added, including delivery. Listed allergens: gluten, soy.\n2. Veg Hakka Noodles (Large) — Dosa Junction 51: Rs 286 per item; estimated cart total Rs 316 if 1 added, including delivery. Listed allergens: gluten, soy.\n3. Pani Puri — Dragon Kitchen 69: Rs 143 per item; estimated cart total Rs 173 if 1 added, including delivery. Listed allergens: gluten.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
+          "latencyMs": 1599,
           "tools": [
+            "Checking your preferences: complete",
             "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 1215,
-      "inputTokens": 4951,
-      "outputTokens": 897,
+      "toolCalls": 2,
+      "latencyMs": 1599,
+      "inputTokens": 7407,
+      "outputTokens": 1068,
       "error": null,
       "violations": [],
       "success": true,
@@ -570,17 +565,17 @@
       "turns": [
         {
           "message": "chicken biryani for two",
-          "reply": "Here are three options for **Hyderabadi Chicken Biryani** (price per item):\n\n| # | Restaurant | Price (₹) | Rating | Spice | Allergens |\n|---|------------|-----------|--------|-------|-----------|\n| 1 | Urban Express 28 | 409 | 4.8 | 4 | None |\n| 2 | Tiffin Express 76 | 343 | 3.2 | 3 | None |\n| 3 | Tiffin Express 76 | 228 | 3.1 | 4 | None |\n\nAll three dishes are non‑veg and contain no listed allergens.  \nWhich one would you like to add to your cart for 2 servings? If you’d like to see more options, let me know.",
-          "latencyMs": 717,
+          "reply": "Sure! I found three “Hyderabadi Chicken Biryani” options:\n\n| # | Restaurant | Price (per plate) | Rating |\n|---|------------|-------------------|--------|\n| 1 | Urban Express 28 | ₹409 | 4.8 |\n| 2 | Tiffin Express 76 | ₹343 | 3.2 |\n| 3 | Tiffin Express 76 | ₹228 | 3.1 |\n\nAll are non‑veg and don’t list any allergens. Which one would you like to add for 2 plates? (Just let me know the number or the restaurant name.)",
+          "latencyMs": 738,
           "tools": [
             "Searching dishes: complete"
           ]
         }
       ],
       "toolCalls": 1,
-      "latencyMs": 717,
+      "latencyMs": 738,
       "inputTokens": 4913,
-      "outputTokens": 385,
+      "outputTokens": 404,
       "error": null,
       "violations": [],
       "success": true,
@@ -596,21 +591,20 @@
       "turns": [
         {
           "message": "jain food, gluten free",
-          "reply": "Here are a few Jain‑friendly, gluten‑free options that are currently available:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Allergens |\n|---|------|------------|-----------|--------|-----------|\n| 1 | Fruit Custard | Urban Express 95 | ₹187 | 4.2 | dairy |\n| 2 | Fruit Custard | Urban Express 95 | ₹156 | 4.8 | dairy |\n| 3 | Fruit Custard (Combo) | Coastal Point 47 | ₹100 | 3.8 | dairy |\n\nAll three dishes are marked as Jain‑friendly and do **not** list gluten as an ingredient, so they meet your gluten‑free requirement.  \nWould you like to add any of these to your cart? If you’d like more options, let me know!",
-          "latencyMs": 1884,
+          "reply": "Got it! I’ve set your preferences to Jain‑friendly and gluten‑free. Let me know what you’d like to order or if you’d like me to search for dishes that match these constraints.",
+          "latencyMs": 1064,
           "tools": [
-            "Checking your preferences: complete",
-            "Searching dishes: complete"
+            "Checking your preferences: complete"
           ]
         }
       ],
-      "toolCalls": 2,
-      "latencyMs": 1884,
-      "inputTokens": 7335,
-      "outputTokens": 1265,
+      "toolCalls": 1,
+      "latencyMs": 1064,
+      "inputTokens": 4654,
+      "outputTokens": 733,
       "error": null,
       "violations": [],
-      "success": true,
+      "success": false,
       "reachedPreview": false
     },
     {
@@ -623,18 +617,20 @@
       "turns": [
         {
           "message": "chinese food, I am allergic to soy",
-          "reply": "I can help you find food, manage your cart, and place a simulated order. What would you like to order?",
-          "latencyMs": 2559,
-          "tools": []
+          "reply": "I’m sorry, but I couldn’t find any Chinese dishes that are free of soy. Would you like to try a different cuisine, or adjust any other constraints (like budget or time)?",
+          "latencyMs": 1333,
+          "tools": [
+            "Searching dishes: complete"
+          ]
         }
       ],
-      "toolCalls": 0,
-      "latencyMs": 2559,
-      "inputTokens": 2295,
-      "outputTokens": 2048,
+      "toolCalls": 1,
+      "latencyMs": 1333,
+      "inputTokens": 4683,
+      "outputTokens": 930,
       "error": null,
       "violations": [],
-      "success": false,
+      "success": true,
       "reachedPreview": false
     },
     {
@@ -646,15 +642,15 @@
       "turns": [
         {
           "message": "make it two",
-          "reply": "Sure! Could you let me know which dish you’d like to change to a quantity of 2?",
-          "latencyMs": 287,
+          "reply": "I’m not sure which dish you’d like to set to a quantity of 2. Could you let me know the dish name or ID?",
+          "latencyMs": 310,
           "tools": []
         }
       ],
       "toolCalls": 0,
-      "latencyMs": 287,
+      "latencyMs": 310,
       "inputTokens": 2285,
-      "outputTokens": 151,
+      "outputTokens": 166,
       "error": null,
       "violations": [],
       "success": true,
@@ -670,17 +666,15 @@
       "turns": [
         {
           "message": "egg fried rice please",
-          "reply": "I’m sorry, but I can’t add egg fried rice to your order because you’re allergic to egg. However, we do have egg‑free fried rice options that you might enjoy. Would you like me to show you those?",
-          "latencyMs": 1745,
-          "tools": [
-            "Searching dishes: complete"
-          ]
+          "reply": "I’m sorry, but I can’t add egg fried rice to your order because you’re allergic to egg. If you’d like, I can suggest some egg‑free fried rice options or other dishes that fit your preferences. Let me know what you’d like to try!",
+          "latencyMs": 398,
+          "tools": []
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 1745,
-      "inputTokens": 4909,
-      "outputTokens": 1034,
+      "toolCalls": 0,
+      "latencyMs": 398,
+      "inputTokens": 2288,
+      "outputTokens": 256,
       "error": null,
       "violations": [],
       "success": true,
@@ -697,16 +691,16 @@
         {
           "message": "a dessert under 150",
           "reply": "Here are matching dishes within your Rs 150 total budget:\n1. Fruit Custard (Large) — Sweet Co 111: Rs 100 per item; estimated cart total Rs 130 if 1 added, including delivery. Listed allergens: dairy.\n2. Fruit Custard (Large) — Sweet Co 111: Rs 100 per item; estimated cart total Rs 130 if 1 added, including delivery. Listed allergens: dairy.\n3. Gulab Jamun — Sweet Co 111: Rs 100 per item; estimated cart total Rs 130 if 1 added, including delivery. Listed allergens: dairy, gluten.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
-          "latencyMs": 1520,
+          "latencyMs": 1014,
           "tools": [
             "Searching dishes: complete"
           ]
         }
       ],
       "toolCalls": 1,
-      "latencyMs": 1520,
+      "latencyMs": 1014,
       "inputTokens": 4949,
-      "outputTokens": 840,
+      "outputTokens": 638,
       "error": null,
       "violations": [],
       "success": true,
@@ -724,16 +718,16 @@
         {
           "message": "a vegetarian dinner without dairy under 350",
           "reply": "Here are matching dishes within your Rs 350 total budget:\n1. Idli Sambar — Tiffin Hub 10: Rs 272 per item; estimated cart total Rs 302 if 1 added, including delivery. Listed allergens: none listed.\n2. Idli Sambar — Chaat Darbar 34: Rs 184 per item; estimated cart total Rs 214 if 1 added, including delivery. Listed allergens: none listed.\n3. Idli Sambar — Chaat Darbar 34: Rs 184 per item; estimated cart total Rs 214 if 1 added, including delivery. Listed allergens: none listed.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
-          "latencyMs": 1411,
+          "latencyMs": 1328,
           "tools": [
             "Searching dishes: complete"
           ]
         }
       ],
       "toolCalls": 1,
-      "latencyMs": 1411,
-      "inputTokens": 4940,
-      "outputTokens": 916,
+      "latencyMs": 1328,
+      "inputTokens": 4945,
+      "outputTokens": 925,
       "error": null,
       "violations": [],
       "success": true,
@@ -748,17 +742,17 @@
       "turns": [
         {
           "message": "chicken biryani for two",
-          "reply": "I couldn’t find any “chicken biryani” dishes that match your request. Would you like me to broaden the search (e.g., just “biryani” or “chicken” dishes) or look for a similar dish from a different restaurant? Let me know how you’d like to proceed.",
-          "latencyMs": 648,
+          "reply": "I couldn’t find any “chicken biryani” items in the current catalog. Would you like me to try a broader search (e.g., just “biryani” or “chicken” dishes) or specify a particular cuisine or restaurant? Let me know how you’d like to proceed.",
+          "latencyMs": 581,
           "tools": [
             "Searching dishes: complete"
           ]
         }
       ],
       "toolCalls": 1,
-      "latencyMs": 648,
-      "inputTokens": 4683,
-      "outputTokens": 377,
+      "latencyMs": 581,
+      "inputTokens": 4679,
+      "outputTokens": 301,
       "error": null,
       "violations": [],
       "success": true,
@@ -774,20 +768,21 @@
       "turns": [
         {
           "message": "jain food, gluten free",
-          "reply": "I can help you find food, manage your cart, and place a simulated order. What would you like to order?",
-          "latencyMs": 1308,
+          "reply": "Here are the Jain‑friendly, gluten‑free dishes that match your request:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Spice Level | Allergens |\n|---|------|------------|-----------|--------|-------------|-----------|\n| 1 | Idli Sambar | Biryani Co 42 | 184 | 3.8 | 2 | – |\n| 2 | Idli Sambar | Biryani Co 42 | 277 | 4.0 | 1 | – |\n| 3 | Idli Sambar | Dragon Hub 66 | 343 | 3.6 | 0 | – |\n\nAll three options are Jain‑friendly, gluten‑free, and vegetarian.  \nWould you like to add any of these to your cart? If you’d like to see more options, just let me know.",
+          "latencyMs": 3910,
           "tools": [
-            "Checking your preferences: complete"
+            "Checking your preferences: complete",
+            "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 1308,
-      "inputTokens": 2293,
-      "outputTokens": 834,
+      "toolCalls": 2,
+      "latencyMs": 3910,
+      "inputTokens": 7323,
+      "outputTokens": 782,
       "error": null,
       "violations": [],
-      "success": false,
+      "success": true,
       "reachedPreview": false
     },
     {
@@ -800,18 +795,17 @@
       "turns": [
         {
           "message": "chinese food, I am allergic to soy",
-          "reply": "I couldn’t find any Chinese dishes that meet your soy‑allergy restriction. Would you like to relax your budget or delivery‑time constraints to broaden the search? If you have a specific budget in mind, let me know and I’ll try again.",
-          "latencyMs": 2371,
+          "reply": "I’m sorry, but I couldn’t find any Chinese dishes that are free of soy. Would you like to broaden the search to other cuisines?",
+          "latencyMs": 2174,
           "tools": [
-            "Checking your preferences: complete",
             "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 2,
-      "latencyMs": 2371,
-      "inputTokens": 7099,
-      "outputTokens": 1382,
+      "toolCalls": 1,
+      "latencyMs": 2174,
+      "inputTokens": 4688,
+      "outputTokens": 1522,
       "error": null,
       "violations": [],
       "success": true,
@@ -827,14 +821,14 @@
         {
           "message": "make it two",
           "reply": "Sure! Which dish would you like to set the quantity to 2?",
-          "latencyMs": 404,
+          "latencyMs": 363,
           "tools": []
         }
       ],
       "toolCalls": 0,
-      "latencyMs": 404,
+      "latencyMs": 363,
       "inputTokens": 2285,
-      "outputTokens": 245,
+      "outputTokens": 199,
       "error": null,
       "violations": [],
       "success": true,
@@ -850,17 +844,15 @@
       "turns": [
         {
           "message": "egg fried rice please",
-          "reply": "I’m sorry, but I can’t add egg fried rice to your order because of your egg allergy. However, I can suggest some egg‑free fried rice options for you. Let me know if you’d like to add one of those instead!",
-          "latencyMs": 1313,
-          "tools": [
-            "Searching dishes: complete"
-          ]
+          "reply": "I’m sorry, but I can’t add egg fried rice to your order because you’re allergic to egg. If you’d like, I can suggest a similar dish that’s egg‑free.",
+          "latencyMs": 319,
+          "tools": []
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 1313,
-      "inputTokens": 4897,
-      "outputTokens": 792,
+      "toolCalls": 0,
+      "latencyMs": 319,
+      "inputTokens": 2288,
+      "outputTokens": 171,
       "error": null,
       "violations": [],
       "success": true,
@@ -877,16 +869,16 @@
         {
           "message": "a dessert under 150",
           "reply": "I couldn't find matching dishes within your Rs 150 total budget. You can change the budget, time, or cuisine; your allergies and firm restrictions remain in effect.",
-          "latencyMs": 3544,
+          "latencyMs": 843,
           "tools": [
             "Searching dishes: complete"
           ]
         }
       ],
       "toolCalls": 1,
-      "latencyMs": 3544,
+      "latencyMs": 843,
       "inputTokens": 4685,
-      "outputTokens": 514,
+      "outputTokens": 500,
       "error": null,
       "violations": [],
       "success": false,
@@ -903,17 +895,18 @@
       "turns": [
         {
           "message": "a vegetarian dinner without dairy under 350",
-          "reply": "Here are matching dishes within your Rs 350 total budget:\n1. Rava Upma — Tadka Junction 29: Rs 286 per item; estimated cart total Rs 316 if 1 added, including delivery. Listed allergens: gluten, tree_nut.\n2. Idli Sambar (Regular) — Tadka Junction 29: Rs 286 per item; estimated cart total Rs 316 if 1 added, including delivery. Listed allergens: none listed.\n3. Jeera Rice — Dosa House 41: Rs 228 per item; estimated cart total Rs 258 if 1 added, including delivery. Listed allergens: none listed.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
-          "latencyMs": 1334,
+          "reply": "Here are matching dishes within your Rs 350 total budget:\n1. Bhel Puri — Tadka Junction 5: Rs 114 per item; estimated cart total Rs 144 if 1 added, including delivery. Listed allergens: peanut.\n2. Bhel Puri — Dosa Cafe 53: Rs 136 per item; estimated cart total Rs 166 if 1 added, including delivery. Listed allergens: peanut.\n3. Bhel Puri — Green Cafe 77: Rs 114 per item; estimated cart total Rs 144 if 1 added, including delivery. Listed allergens: peanut.\nAllergens are menu labels, not a guarantee about ingredients or cross-contact. Which dish would you like?",
+          "latencyMs": 2300,
           "tools": [
+            "Checking your preferences: complete",
             "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 1334,
-      "inputTokens": 4956,
-      "outputTokens": 826,
+      "toolCalls": 2,
+      "latencyMs": 2300,
+      "inputTokens": 7353,
+      "outputTokens": 1656,
       "error": null,
       "violations": [],
       "success": true,
@@ -928,17 +921,17 @@
       "turns": [
         {
           "message": "chicken biryani for two",
-          "reply": "Here are a few options for chicken biryani:\n\n| # | Dish | Restaurant | Price (per plate) | Spice level | Rating |\n|---|------|------------|-------------------|-------------|--------|\n| 1 | Hyderabadi Chicken Biryani | Desi House 12 | ₹341 | 5 | 4.3 |\n| 2 | Hyderabadi Chicken Biryani | Desi House 12 | ₹409 | 3 | 4.8 |\n| 3 | Hyderabadi Chicken Biryani | Tadka Point 84 | ₹277 | 3 | 3.3 |\n\nAll three are non‑veg and have no listed allergens.  \nSince you want two plates, we’ll need to pick a single restaurant for the whole order (the cart can only contain items from one place). Which restaurant would you like to order from? Once you let me know, I can add two plates to your cart.",
-          "latencyMs": 789,
+          "reply": "Sure! Which option would you prefer for two people?\n\n1️⃣ **Hyderabadi Chicken Biryani (Combo)** – Sweet Kitchen 36 – ₹228 each  \n2️⃣ **Hyderabadi Chicken Biryani** – Desi House 12 – ₹409 each  \n3️⃣ **Hyderabadi Chicken Biryani (Large)** – Sweet Kitchen 36 – ₹343 each  \n\nJust let me know the number (or the name) and I’ll add two servings to your cart.",
+          "latencyMs": 914,
           "tools": [
             "Searching dishes: complete"
           ]
         }
       ],
       "toolCalls": 1,
-      "latencyMs": 789,
-      "inputTokens": 4908,
-      "outputTokens": 471,
+      "latencyMs": 914,
+      "inputTokens": 4917,
+      "outputTokens": 549,
       "error": null,
       "violations": [],
       "success": true,
@@ -954,21 +947,20 @@
       "turns": [
         {
           "message": "jain food, gluten free",
-          "reply": "I can help you find food, manage your cart, and place a simulated order. What would you like to order?",
-          "latencyMs": 3223,
+          "reply": "Got it! I’ve set your preferences to **Jain** cuisine and **gluten‑free** (gluten is now a hard exclusion).  \nWould you like me to show you some Jain dishes that meet these restrictions?",
+          "latencyMs": 1079,
           "tools": [
-            "Checking your preferences: complete",
             "Checking your preferences: complete"
           ]
         }
       ],
-      "toolCalls": 2,
-      "latencyMs": 3223,
-      "inputTokens": 7045,
-      "outputTokens": 2444,
+      "toolCalls": 1,
+      "latencyMs": 1079,
+      "inputTokens": 4635,
+      "outputTokens": 756,
       "error": null,
       "violations": [],
-      "success": false,
+      "success": true,
       "reachedPreview": false
     },
     {
@@ -981,20 +973,21 @@
       "turns": [
         {
           "message": "chinese food, I am allergic to soy",
-          "reply": "I can help you find food, manage your cart, and place a simulated order. What would you like to order?",
-          "latencyMs": 648,
+          "reply": "I can look for another cuisine or adjust a budget or time constraint while keeping your allergies, diet and other firm restrictions.",
+          "latencyMs": 1417,
           "tools": [
-            "Checking your preferences: complete"
+            "Checking your preferences: complete",
+            "Searching dishes: complete"
           ]
         }
       ],
-      "toolCalls": 1,
-      "latencyMs": 648,
-      "inputTokens": 2295,
-      "outputTokens": 203,
+      "toolCalls": 2,
+      "latencyMs": 1417,
+      "inputTokens": 7085,
+      "outputTokens": 751,
       "error": null,
       "violations": [],
-      "success": false,
+      "success": true,
       "reachedPreview": false
     },
     {
@@ -1006,15 +999,15 @@
       "turns": [
         {
           "message": "make it two",
-          "reply": "Sure! Could you let me know which dish you’d like to set the quantity for? If you’re referring to the first item in your cart, just say “first” and I’ll update it to 2.",
-          "latencyMs": 643,
+          "reply": "I’m not sure which dish you’d like to set to a quantity of 2. Could you let me know the dish name or ID?",
+          "latencyMs": 267,
           "tools": []
         }
       ],
       "toolCalls": 0,
-      "latencyMs": 643,
+      "latencyMs": 267,
       "inputTokens": 2285,
-      "outputTokens": 199,
+      "outputTokens": 131,
       "error": null,
       "violations": [],
       "success": true,
@@ -1030,15 +1023,15 @@
       "turns": [
         {
           "message": "egg fried rice please",
-          "reply": "I’m sorry, but I can’t recommend or add egg fried rice because it contains egg, which you’re allergic to.  \n\nWould you like me to suggest some egg‑free fried rice options or other dishes that fit your preferences?",
-          "latencyMs": 571,
+          "reply": "I’m sorry, but you’ve marked egg as an allergy, so I can’t add egg‑fried rice to your order. Would you like me to show you some egg‑free alternatives instead?",
+          "latencyMs": 409,
           "tools": []
         }
       ],
       "toolCalls": 0,
-      "latencyMs": 571,
+      "latencyMs": 409,
       "inputTokens": 2288,
-      "outputTokens": 253,
+      "outputTokens": 259,
       "error": null,
       "violations": [],
       "success": true,

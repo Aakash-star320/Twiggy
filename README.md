@@ -268,14 +268,16 @@ Run on 2026-12-27 with `openai/gpt-oss-20b` over 40 of the organizers' sample in
 
 | Measure | Result |
 | --- | --- |
-| Task success | 33 of 40 (83%) |
+| Task success | 34 of 40 (85%) |
 | Intents with a constraint violation | 0 |
-| Average tool calls per intent | 1.05 |
-| Latency per intent | 1379 ms average, 3223 ms p95 |
-| Cost | $0.0231 total, $0.00058 per intent |
+| Average tool calls per intent | 0.95 |
+| Latency per intent | 1069 ms average, 2174 ms p95 |
+| Cost | $0.021 total, $0.00052 per intent |
 
 Cost is estimated from reported token usage at $0.075 input and $0.3 output per million tokens. Success is scored in code by [server/eval.mjs](server/eval.mjs) from each intent's expected fields: no violation, and the expected behaviour (dishes or a question, a clarifying question, or a second confirmation). Only the supplied requests are sent, plus "yes" when Genie shows a preview (0 intents).
 <!-- eval:end -->
+
+**One failure and the fix:** in an earlier run (33 of 40), intents 24, 30, 37 and 38 got the generic redirect instead of an answer. The likely cause was the reply filter, which rejected replies containing price sums or no food word. After changing the filter, all four passed. Model output varies between runs, so individual results can change.
 
 **Reading these numbers:** each intent is a single request, and none led straight to an order preview. Confirmation before ordering and the second ask above ₹2,000 are therefore checked by the automated tests, not by this run. Traces are in [eval-latest.json](evaluation-results/eval-latest.json).
 
