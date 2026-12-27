@@ -9,13 +9,16 @@ Twiggy Genie is a food-ordering app built for a hackathon. A request such as *"o
 | **Live app** | https://twiggy-genie-waos.onrender.com |
 | **MCP endpoint** | `https://twiggy-genie-waos.onrender.com/mcp` (Streamable HTTP) |
 | **Test token** | `POST https://twiggy-genie-waos.onrender.com/api/eval/token` |
+| **Test login** | `demo@twiggy.example` / `TwiggyDemo2026` |
 | **Design notes** | [ARCHITECTURE.md](ARCHITECTURE.md) |
+| **AI usage** | [AI_USAGE_LOG.md](AI_USAGE_LOG.md) |
 
 The app runs on a free plan, so the first request after a quiet period can take a little while.
 
 ## Contents
 
 - [What is built](#what-is-built)
+- [Feature status](#feature-status)
 - [Try it](#try-it)
 - [Connect over MCP](#connect-over-mcp)
 - [How Genie works](#how-genie-works)
@@ -45,9 +48,26 @@ The app runs on a free plan, so the first request after a quiet period can take 
 
 The dataset holds 120 restaurants and 3,000 dishes across Bengaluru, Mumbai, Delhi, Hyderabad, Chennai and Pune.
 
+## Feature status
+
+| Requirement | Status | Notes |
+| --- | --- | --- |
+| M1 Auth and profile | ✅ Done | Sign up, log in, address, diet, allergens, default budget, per-user data |
+| M2 Commerce API | ✅ Done | Search filters, ETA, menus, carts, order simulator, closed-restaurant rule |
+| M3 MCP server | ✅ Done | Typed tools, bearer auth, confirmation id; checked on the live link with the official MCP SDK client |
+| M4 Genie agent | ✅ Done | Same MCP tools, multi-turn edits, clarifying questions, preview then "yes" |
+| M5 Guardrails | ✅ Done | Allergen, diet, ₹2,000 and injection protections in code |
+| M6 Evals | ✅ Done | 40 sample intents, results [below](#evaluation-results) |
+| G1 Streaming and tool trace | ◐ Partial | Tool calls and replies arrive over SSE; reply text is not sent token by token |
+| G2 Preference memory | ✅ Done | Recommendations from delivered orders |
+| G3 Live tracking in chat | ○ Not built | Status is available on the Orders page and in order-help chat |
+| Bonus: voice | ✅ Done | Speech in and out, in English |
+| Bonus: Hinglish | ◐ Partial | Typed Hinglish for common phrases |
+| Bonus: group orders, time or weather suggestions | ○ Not built | |
+
 ## Try it
 
-1. Open the [live app](https://twiggy-genie-waos.onrender.com) and sign up.
+1. Open the [live app](https://twiggy-genie-waos.onrender.com) and log in with the test login above, or sign up.
 2. Set your city, diet and allergens in your profile.
 3. Open the chat and try:
    - "Show me vegetarian dishes under 300 rupees"

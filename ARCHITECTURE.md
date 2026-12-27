@@ -1,23 +1,68 @@
 # Architecture
 
-React/Vite frontend → REST API → shared commerce/catalogue/auth services → PostgreSQL. Genie calls the MCP commerce tools through an in-process MCP client, so Genie and external MCP clients share one tool implementation.
+One Node.js service serves the React website, the REST API and the MCP endpoint. It stores data in PostgreSQL and is deployed on Render.
 
-Tables: users → sessions; restaurants → dishes; users + dishes → cart_items; users → previews; users → orders with immutable JSON snapshots. Foreign keys and indexes are enforced. `server/db.mjs` initializes the schema and imports validated dataset JSON with ID-preserving upserts. Searches combine SQL filters with safety filtering and in-memory pagination on this 3,000-dish dataset. Descriptions remain untrusted data.
+```mermaid
+flowchart LR
+  UI[React web app] -->|REST| API[Express REST API]
+  UI -->|SSE chat| Genie[Genie agent]
+  Genie <-->|model calls| Groq[Groq]
+  Genie -->|MCP, in process| MCP[MCP tool server]
+  Ext[External MCP client] -->|Streamable HTTP /mcp, bearer token| MCP
+  API --> Core[Catalogue and commerce services]
+  MCP --> Core
+  Core --> DB[(PostgreSQL)]
+```
 
-`server/auth.mjs` handles scrypt password hashing and random bearer sessions. `server/catalog.mjs` centralizes diet, city, opening and listed-allergen checks and Haversine ETA. `server/commerce.mjs` owns transactions for cart modifications and order placement, prices, preview signatures, expiry and single-use confirmation, snapshot history and simulated lifecycle. Ownership checks include user IDs in queries. Status is calculated from persisted creation time on reads, allowing recovery after restart. Each cart and order change runs in one transaction on one connection, holding a per-user advisory lock, so a preview cannot be used twice and concurrent additions cannot mix restaurants, even across instances. Without `DATABASE_URL`, development and tests run the same SQL on PGlite (in-process PostgreSQL). Voice rate limits and the in-progress-reply guard remain per instance.
+## Data model
 
-See README and server/DATASET.md for endpoint and business rule details. One service serves the website, REST API and MCP endpoint, deployed on Render with PostgreSQL.
+```mermaid
+erDiagram
+  users ||--o{ sessions : has
+  users ||--o{ cart_items : has
+  users ||--o{ previews : creates
+  users ||--o{ orders : places
+  users ||--o{ genie_conversations : owns
+  genie_conversations ||--o{ genie_messages : contains
+  restaurants ||--o{ dishes : serves
+  dishes ||--o{ cart_items : "is in"
+  restaurants ||--o{ orders : receives
+```
 
-## Genie
+| Table | Holds |
+| --- | --- |
+| `users`, `sessions` | Profile, scrypt password hash, hashed bearer tokens |
+| `restaurants`, `dishes` | The supplied dataset, with original ids |
+| `cart_items` | One row per user and dish |
+| `previews` | Confirmation id, cart signature, profile version, expiry, used time |
+| `orders` | Status and an immutable JSON snapshot of items and prices |
+| `genie_conversations`, `genie_messages` | Chat state and history |
+| `mcp_order_budgets`, `mcp_restrictions`, `mcp_high_value_asks` | Limits and second-ask records for MCP tasks |
 
-`server/genie/routes.mjs` owns authenticated conversations and SSE; `store.mjs` stores user/mode-scoped state and whole messages; `agent.mjs` runs the bounded decision/confirmation loop; `provider.mjs` calls Groq streaming chat completions with provider retries; `tools.mjs` validates mode-scoped tool calls and forwards commerce actions through `mcp-client.mjs` to the MCP server. The UI uses `GenieChat` and authenticated SSE in `src/main.tsx` and `src/api.ts`. Sensitive authentication tokens are not sent to the model. Current final answers are buffered, not streamed token by token. Genie connects to the MCP server as an MCP client over an in-process transport; `set_constraints` and `request_cancel` are chat-only tools. Per-conversation limits replace MCP's per-user limits for Genie.
+## Components
 
-Temporary request restrictions live in conversation state and are passed to shared commerce checks; preview snapshots bind these restrictions. Server confirmation state permits placement only after a later explicit affirmative response, and high-value orders require another separate affirmative turn. Confirmation cannot prove an external system displayed anything.
+| File | Responsibility |
+| --- | --- |
+| `server/auth.mjs` | Accounts, password hashing, sessions, test tokens |
+| `server/catalog.mjs` | Search, diet, city, opening and allergen checks, ETA, recommendations |
+| `server/commerce.mjs` | Cart, preview, order placement, ownership, lifecycle |
+| `server/mcp/` | Authenticated Streamable HTTP transport and typed tools |
+| `server/genie/` | Agent loop, confirmation state, MCP client, model provider, chat and voice routes |
+| `server/db.mjs` | Schema, dataset import, transactions |
 
+Each cart or order change runs in one transaction holding a per-user advisory lock, so a preview cannot be used twice and concurrent additions cannot mix restaurants. Order status is calculated from the stored creation time, so it survives restarts.
 
-## MCP
+## Trade-offs
 
-`server/mcp/routes.mjs` authenticates every request, rejects untrusted browser origins and creates a stateless official SDK Streamable HTTP transport per request. `server/mcp/tools.mjs` exposes typed tools over shared commerce and catalog services, removes restaurant descriptions and binds supplied task constraints to previews. Budget, allergen and diet limits sent by a client are stored per user until the order is placed (allergen and diet limits also expire after two idle hours), and a high-value order is refused once so the client asks again. External confirmation flags are client assertions, not proof of human consent. See README for deployment limits and token handling.
+| Decision | Why | Cost |
+| --- | --- | --- |
+| Genie calls MCP in process | One tool implementation for Genie and external assistants, without a network hop | Not exercised over HTTP by Genie itself |
+| Confirmation id issued and checked in code | A model's claim that the user agreed cannot create an order; the id is user-bound, single-use and expires in ten minutes | It proves a preview existed, not that a person read it |
+| Ask versus act | Clear requests are acted on; unclear ones get one question; ordering and cancelling wait for "yes" | An extra turn before ordering |
+| Keyword topic filter | Free, fast and predictable | New wording can slip through or be refused |
+| PostgreSQL, with PGlite for development and tests | Durable data in deployment, no database server needed locally | Database calls are asynchronous throughout |
+| Whole replies, not token streaming | A reply can be checked before the user sees it | Text appears all at once |
 
+Genie keeps budgets, allergies and confirmations per conversation. Over MCP, limits a client sends are kept per user until the order is placed. Restaurant descriptions are untrusted and are not sent to assistants.
 
-Genie applies a conservative pattern-based topic boundary before sending user messages to the model, excludes blocked user turns from later model context, and checks that the latest user turn authorizes cart mutations. Assistant-facing catalog and commerce fields use defensive display sanitization; suspicious text is masked and restaurant descriptions are omitted. Mixed allergy and soft-avoid clauses are kept separate. These checks are not a proof of prompt-injection immunity and may reject legitimate requests; external MCP host behavior is outside Genie's topic boundary.
+See [README.md](README.md), [server/CONTRACT.md](server/CONTRACT.md) and [server/DATASET.md](server/DATASET.md).
