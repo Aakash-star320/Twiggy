@@ -66,3 +66,17 @@ export function endMcpTask(userId){
  db.prepare('DELETE FROM mcp_order_budgets WHERE user_id=?').run(userId);
  db.prepare('DELETE FROM mcp_restrictions WHERE user_id=?').run(userId);
 }
+
+/** External MCP clients keep no state we can rely on, so their limits are stored per user. */
+export const userLimits={getBudget:getMcpBudget,setBudget:setMcpBudget,constraints:mcpConstraints,restrictions:getMcpRestrictions,remember:rememberMcpRestrictions,requireSecondAsk,endTask:endMcpTask};
+
+/** Genie holds limits and second confirmations per chat, so it stores nothing here. */
+export const callerLimits={
+ getBudget:()=>null,
+ setBudget:(userId,value)=>value,
+ constraints:(userId,constraints={})=>constraints,
+ restrictions:()=>({excluded_allergens:[],diet:null}),
+ remember:(userId,{excluded_allergens=[],diet}={})=>({excluded_allergens,diet:diet??null}),
+ requireSecondAsk:()=>{},
+ endTask:()=>{}
+};

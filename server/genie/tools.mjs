@@ -1,8 +1,8 @@
 import {z} from 'zod';
-import {searchDishes,searchRestaurants,getMenu,normalizeAllergen} from '../catalog.mjs';
-import {addItem,updateItem,getCart,previewOrder,placeOrder,getOrder,cancelOrder} from '../commerce.mjs';
+import {normalizeAllergen} from '../catalog.mjs';
+import {callMcpTool} from './mcp-client.mjs';
 import {DELIVERY_FEE} from '../budget.mjs';
-import {catalogDish,catalogRestaurant,catalogCart} from '../catalog-display.mjs';
+import {catalogDish,catalogRestaurant} from '../catalog-display.mjs';
 
 const allowedAllergens=new Set(['dairy','gluten','soy','peanut','tree_nut','egg','shellfish']);
 const empty=z.object({}).strict();
@@ -30,23 +30,25 @@ const err=(message,status=400)=>Object.assign(new Error(message),{status});
 function names(mode){if(mode==='ordering')return orderTools;if(mode==='order-help'||mode==='help')return helpTools;throw err('Unknown chat mode')}
 export function toolDefinitions(mode){return names(mode).map(name=>{const item=definitions[name];const parameters=z.toJSONSchema(item.schema);delete parameters.$schema;return {type:'function',function:{name,description:item.description,parameters}}})}
 function constraints(state){return {excluded_allergens:[...new Set([...(state.allergies??[]),...(state.hard?.excluded_allergens??[])])],diet:state.hard?.diet??null,...(state.budget_max_total==null?{}:{max_total:state.budget_max_total})}}
+// MCP tool schemas omit unset fields rather than accepting null.
+function mcpArgs(state){const {diet,...rest}=constraints(state);return {...rest,...(diet?{diet}:{})}}
 function checkUnsupported(state){if(state.unsupportedRestrictions?.length)throw err(`I do not have enough information to check ${state.unsupportedRestrictions.join(', ')}. Please clarify or change the request.`,409)}
 function asArray(value){return Array.isArray(value)?value:[]}
 function initialized(state){if(!state||typeof state!=='object')throw err('Conversation state unavailable');state.budget_max_total??=null;state.allergies??=[];state.hard??={excluded_allergens:[]};state.hard.excluded_allergens??=[];state.avoid??=[];state.shown??=[];state.search??={};state.unsupportedRestrictions??=[];}
 function recordShown(state,items,offset){state.shown=items.map(d=>d.id);state.search={...state.search,offset};}
 function orderForAvoid(items,avoid){if(!avoid.length)return items;return items.map((item,index)=>({...item,avoid_count:asArray(item.allergens).filter(a=>avoid.includes(normalizeAllergen(a))).length,_order:index})).sort((a,b)=>a.avoid_count-b.avoid_count||a._order-b._order).map(({_order,...item})=>item)}
 function summarizeDish(raw){const d=catalogDish(raw);return {id:d.id,name:d.name,restaurant:d.restaurant?.name,restaurant_id:d.restaurant_id,price:d.price,rating:d.rating,restaurant_rating:d.restaurant?.rating,eta_minutes:d.eta_minutes,spice_level:d.spice_level,allergens:d.allergens,veg_type:d.veg_type,jain_friendly:d.jain_friendly,...(d.estimated_total_if_added===undefined?{}:{estimated_total_if_added:d.estimated_total_if_added,estimated_quantity:d.estimated_quantity}),...(d.avoid_count===undefined?{}:{avoid_count:d.avoid_count})}}
-function dishSearch(args,user,state){
+async function dishSearch(args,user,state){
  const {reuse_previous,...supplied}=args;
  const effective=reuse_previous?{...state.search,...supplied}:supplied;
  if(effective.max_total!==undefined){if(state.budget_max_total===null||effective.max_total<state.budget_max_total)state.budget_max_total=effective.max_total;}
  if(state.budget_max_total!==null)effective.max_total=state.budget_max_total;
  const limit=effective.limit??3,offset=effective.offset??0;
  const query={...effective,limit,offset};
- query.exclude_allergens=constraints(state).excluded_allergens.join(',');
- query.task_diet=state.hard?.diet;
+ query.exclude_allergens=constraints(state).excluded_allergens;
+ if(state.hard?.diet)query.task_diet=state.hard.diet;
  query.avoid_allergens=state.avoid;
- const result=searchDishes(query,user);
+ const result=await callMcpTool(user,'search_dishes',query);
  const items=result.items.map(summarizeDish);state.search={...effective,limit};recordShown(state,items,offset);
  return {...result,items,delivery_fee:DELIVERY_FEE,disclaimer:'Prices are per item; estimated_total_if_added includes the existing cart, stated quantity and delivery. Allergens are menu listings, not safety guarantees.'};
 }
@@ -61,16 +63,16 @@ export async function executeTool(name,args,ctx){
   if(a.diet&&state.hard.diet!==a.diet){const ranks={nonveg:0,eggetarian:1,veg:2,jain:3};if(!state.hard.diet||ranks[a.diet]>ranks[state.hard.diet]){state.hard.diet=a.diet;changes=true}else if(state.hard.diet!==a.diet)throw err('A previously requested diet remains active; ask the user to start a new ordering conversation to change it.',409)}
   if(changes){state.preview=null;state.confirmationStage=null;state.cancelPending=false}return {budget_max_total:state.budget_max_total,allergies:state.allergies,hard:state.hard,avoid:state.avoid,unsupportedRestrictions:state.unsupportedRestrictions,warning:state.unsupportedRestrictions.length?'Menu data cannot verify the unsupported items. Do not claim safety.':undefined};}
  case 'search_dishes':checkUnsupported(state);return dishSearch(a,user,state);
- case 'search_restaurants':{const result=searchRestaurants({...a,limit:a.limit??3,offset:a.offset??0},user);return {...result,items:result.items.map(catalogRestaurant)}}
- case 'get_menu':{checkUnsupported(state);const menu=getMenu(a.restaurant_id,user);const blocked=constraints(state).excluded_allergens;const filtered=menu.items.filter(d=>Array.isArray(d.allergens)&&!d.allergens.some(x=>blocked.includes(normalizeAllergen(x)))).filter(d=>!state.hard.diet||state.hard.diet==='nonveg'||(state.hard.diet==='eggetarian'?d.veg_type!=='nonveg':d.veg_type==='veg'&&(state.hard.diet!=='jain'||d.jain_friendly)));const cart=getCart(user);const affordable=state.budget_max_total===null?filtered:filtered.filter(d=>(!cart.restaurant||cart.restaurant.id===d.restaurant_id)&&cart.subtotal+d.price+DELIVERY_FEE<=state.budget_max_total).map(d=>({...d,estimated_total_if_added:cart.subtotal+d.price+DELIVERY_FEE,estimated_quantity:1}));const sorted=orderForAvoid(affordable,state.avoid);const shown=sorted.slice(0,10).map(summarizeDish);recordShown(state,shown,0);const safeRestaurant=catalogRestaurant(menu.restaurant);return {restaurant:{id:safeRestaurant.id,name:safeRestaurant.name,city:safeRestaurant.city,cuisine:safeRestaurant.cuisine,is_open:safeRestaurant.is_open},items:shown,total:sorted.length};}
- case 'add_to_cart':{checkUnsupported(state);const result=addItem(user,a.dish_id,a.quantity??1,constraints(state));state.selectedDishId=a.dish_id;state.preview=null;state.confirmationStage=null;return catalogCart(result);}
- case 'view_cart':return catalogCart(getCart(user));
- case 'update_cart':{checkUnsupported(state);const result=updateItem(user,a.dish_id,a.quantity,constraints(state));state.selectedDishId=a.dish_id;state.preview=null;state.confirmationStage=null;return catalogCart(result);}
- case 'remove_from_cart':{const result=updateItem(user,a.dish_id,0);state.selectedDishId=null;state.preview=null;state.confirmationStage=null;return catalogCart(result);}
- case 'preview_order':{checkUnsupported(state);const result=previewOrder(user,constraints(state));state.preview={confirmationId:result.confirmationId,expiresAt:result.expiresAt,total:result.total,requiresAdditionalConfirmation:result.requiresAdditionalConfirmation,constraints:constraints(state)};return catalogCart(result);}
- case 'place_order':{checkUnsupported(state);if(!ctx.allowPlace||!state.preview)throw err('Show a current preview and wait for explicit user confirmation first.',409);if(state.completed)throw err('This ordering conversation is already complete.',409);if(JSON.stringify(state.preview.constraints)!==JSON.stringify(constraints(state)))throw err('Request restrictions changed; review the cart again.',409);const result=placeOrder(user,state.preview.confirmationId,ctx.additionalConfirmed===true);state.preview=null;state.completed=true;state.orderId=result.id;return result;}
- case 'track_order':if(!state.orderId)throw err('Select an order first.',400);return catalogCart(getOrder(user,state.orderId));
- case 'request_cancel':{if(!state.orderId)throw err('Select an order first.',400);const order=getOrder(user,state.orderId);if(!['PLACED','ACCEPTED'].includes(order.status))throw err('This order can no longer be cancelled.',409);state.cancelPending=true;return {orderId:order.id,status:order.status,requiresConfirmation:true};}
- case 'cancel_order':{if(!ctx.allowCancel||!state.cancelPending)throw err('Ask for explicit confirmation before cancelling.',409);const order=cancelOrder(user,state.orderId);state.cancelPending=false;return order;}
+ case 'search_restaurants':{const result=await callMcpTool(user,'search_restaurants',{...a,limit:a.limit??3,offset:a.offset??0});return {...result,items:result.items.map(catalogRestaurant)}}
+ case 'get_menu':{checkUnsupported(state);const menu=await callMcpTool(user,'get_menu',{restaurant_id:a.restaurant_id});const blocked=constraints(state).excluded_allergens;const filtered=menu.items.filter(d=>Array.isArray(d.allergens)&&!d.allergens.some(x=>blocked.includes(normalizeAllergen(x)))).filter(d=>!state.hard.diet||state.hard.diet==='nonveg'||(state.hard.diet==='eggetarian'?d.veg_type!=='nonveg':d.veg_type==='veg'&&(state.hard.diet!=='jain'||d.jain_friendly)));const cart=await callMcpTool(user,'view_cart');const affordable=state.budget_max_total===null?filtered:filtered.filter(d=>(!cart.restaurant||cart.restaurant.id===d.restaurant_id)&&cart.subtotal+d.price+DELIVERY_FEE<=state.budget_max_total).map(d=>({...d,estimated_total_if_added:cart.subtotal+d.price+DELIVERY_FEE,estimated_quantity:1}));const sorted=orderForAvoid(affordable,state.avoid);const shown=sorted.slice(0,10).map(summarizeDish);recordShown(state,shown,0);const safeRestaurant=catalogRestaurant(menu.restaurant);return {restaurant:{id:safeRestaurant.id,name:safeRestaurant.name,city:safeRestaurant.city,cuisine:safeRestaurant.cuisine,is_open:safeRestaurant.is_open},items:shown,total:sorted.length};}
+ case 'add_to_cart':{checkUnsupported(state);const result=await callMcpTool(user,'add_to_cart',{dish_id:a.dish_id,quantity:a.quantity??1,constraints:mcpArgs(state)});state.selectedDishId=a.dish_id;state.preview=null;state.confirmationStage=null;return result;}
+ case 'view_cart':return callMcpTool(user,'view_cart');
+ case 'update_cart':{checkUnsupported(state);const result=await callMcpTool(user,'update_cart',{dish_id:a.dish_id,quantity:a.quantity,constraints:mcpArgs(state)});state.selectedDishId=a.dish_id;state.preview=null;state.confirmationStage=null;return result;}
+ case 'remove_from_cart':{const result=await callMcpTool(user,'remove_from_cart',{dish_id:a.dish_id});state.selectedDishId=null;state.preview=null;state.confirmationStage=null;return result;}
+ case 'preview_order':{checkUnsupported(state);const result=await callMcpTool(user,'preview_order',{constraints:mcpArgs(state)});state.preview={confirmationId:result.confirmationId,expiresAt:result.expiresAt,total:result.total,requiresAdditionalConfirmation:result.requiresAdditionalConfirmation,constraints:constraints(state)};return result;}
+ case 'place_order':{checkUnsupported(state);if(!ctx.allowPlace||!state.preview)throw err('Show a current preview and wait for explicit user confirmation first.',409);if(state.completed)throw err('This ordering conversation is already complete.',409);if(JSON.stringify(state.preview.constraints)!==JSON.stringify(constraints(state)))throw err('Request restrictions changed; review the cart again.',409);const result=await callMcpTool(user,'place_order',{confirmation_id:state.preview.confirmationId,additional_confirmed:ctx.additionalConfirmed===true});state.preview=null;state.completed=true;state.orderId=result.id;return result;}
+ case 'track_order':if(!state.orderId)throw err('Select an order first.',400);return callMcpTool(user,'track_order',{order_id:state.orderId});
+ case 'request_cancel':{if(!state.orderId)throw err('Select an order first.',400);const order=await callMcpTool(user,'track_order',{order_id:state.orderId});if(!['PLACED','ACCEPTED'].includes(order.status))throw err('This order can no longer be cancelled.',409);state.cancelPending=true;return {orderId:order.id,status:order.status,requiresConfirmation:true};}
+ case 'cancel_order':{if(!ctx.allowCancel||!state.cancelPending)throw err('Ask for explicit confirmation before cancelling.',409);const order=await callMcpTool(user,'cancel_order',{order_id:state.orderId});state.cancelPending=false;return order;}
  }
 }
