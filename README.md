@@ -118,12 +118,13 @@ A successful tool call returns a typed `result` in `structuredContent` and as JS
 | Tool | Main inputs | Behavior |
 | --- | --- | --- |
 | `search_restaurants` | Query, cuisine, open status, minimum restaurant rating, sort, pagination | Searches restaurants in the authenticated user's city. Descriptions are omitted. |
-| `search_dishes` | Query, dish/restaurant/cuisine filters, diet, listed allergen exclusions, price, ETA, rating, sort, pagination | Applies profile rules and filters, sorts the matching set, then paginates. |
+| `search_dishes` | Query, dish/restaurant/cuisine filters, diet, allergens, `max_price`, `max_total`, `quantity`, ETA, sort, pagination | Filters by the full estimated cart total when a limit is active. Supplying `max_total` records or tightens the active MCP cart budget. |
 | `get_menu` | `restaurant_id` | Returns dishes suitable for the saved profile and omits the restaurant description. |
 | `add_to_cart` | `dish_id`, optional `quantity`, optional `constraints` | Adds an eligible dish, enforcing profile and supplied task restrictions. |
 | `update_cart` | `dish_id`, `quantity`, optional `constraints` | Sets an item's quantity; zero removes it. |
 | `remove_from_cart` | `dish_id` | Removes the item from the cart. |
-| `view_cart` | None | Returns cart items, fees, total, estimated ETA when available, and issues. |
+| `set_order_budget` | `max_total` (number or null), `confirmed: true` | Set, increase, or clear the active MCP cart budget after the user explicitly requests the change. |
+| `view_cart` | None | Returns cart items, fees, total, active MCP budget, estimated ETA when available, and issues. |
 | `preview_order` | Optional `constraints` | Validates the cart and returns a confirmation ID, expiry, total, and high-value confirmation flag. |
 | `place_order` | `confirmation_id`, optional `additional_confirmed` | Places a simulated order using a valid preview. |
 | `track_order` | `order_id` | Returns an order owned by the authenticated user. |
@@ -167,7 +168,7 @@ try {
 
 For a current-task hard restriction, supply `exclude_allergens` and `task_diet` to dish search. Pass `constraints: { excluded_allergens: [...], diet: "veg" }` as applicable to cart changes and `preview_order`. The preview stores the supplied restrictions and placement rechecks them. Unsupported listed-allergen requests fail closed.
 
-The MCP transport is stateless between calls: an external client must preserve and resend current-task restrictions. The server cannot infer that a client forgot one. Saved profile restrictions are checked independently of those supplied task restrictions.
+MCP keeps an active total budget per user and cart across calls. Sending `max_total` to dish search, or inside cart/preview `constraints`, records or tightens it. Searches, menu results, cart increases, previews and placement use that active limit even if later MCP calls omit it. `set_order_budget` can increase or clear it only when the client supplies `confirmed: true`; the client must obtain the user's explicit approval first. This budget persists across conversations and orders until explicitly changed or cleared; it is not the saved profile budget. The server cannot infer a budget the client never communicates or prove that a client actually obtained consent to change it. MCP remains stateless for temporary allergen and diet restrictions: clients must preserve and resend those restrictions. Saved profile restrictions are checked independently.
 
 An assistant should show the actual preview and obtain the user's explicit approval before calling `place_order`. For totals above Rs 2,000, it should obtain a separate additional approval before setting `additional_confirmed: true`. The server requires the ID and high-value flag, but an external client's flag is an assertion; the server cannot prove a person saw or approved the preview. The same caveat applies to confirmation before external cancellation calls.
 
@@ -189,7 +190,7 @@ The importer reads JSON, validates records, and upserts them without deleting ol
 
 Search filters include restaurant, cuisine, dish name, diet, Jain compatibility, spice, price, ratings, preparation time, and ETA where available. Filtering and suitability checks occur before sorting and pagination. Explicit sorts can use history as a tie-breaker. A soft avoid normally groups dishes by the number of matching listed avoid items before applying the requested sort; `avoid_priority: "sort"` makes the requested sort primary. Neither behavior turns a soft avoid into a saved allergy.
 
-`max_price` is the dish's item price. The full order total depends on the cart and delivery fee and is shown in the cart and preview. ETA is a simulation: preparation time plus straight-line distance at an assumed 20 km/h, rounded up. It requires coordinates; missing information produces an unavailable ETA or rejects an ETA sort/filter instead of inventing one. The bounded dataset is sorted in application memory, so this implementation is not designed as a large-scale search engine.
+`max_price` is the dish's item price. `max_total` limits the estimated final cart total, including existing items and the delivery fee; `quantity` is the number of units to add and defaults to one. Budgeted results expose `estimated_total_if_added` and `estimated_quantity`. When the cart is not empty, budgeted search returns only dishes from its restaurant. The actual cart and preview remain authoritative. ETA is a simulation: preparation time plus straight-line distance at an assumed 20 km/h, rounded up. It requires coordinates; missing information produces an unavailable ETA or rejects an ETA sort/filter instead of inventing one. The bounded dataset is sorted in application memory, so this implementation is not designed as a large-scale search engine.
 
 ## Order-history recommendations
 
@@ -209,6 +210,8 @@ Quantities count as dish units for spice and cuisine percentages. For the exact-
 The settings live in `RECOMMENDATION_CONFIG` in [server/catalog.mjs](server/catalog.mjs). Recommendation ties use dish rating descending, then dish ID. With no usable history, all scores are zero and the same rating/ID order is used; `history_signal` tells the client whether usable history exists. Filters and hard restrictions always come first, and an explicit requested sort takes priority over the history score.
 
 ## Cart, confirmation, and orders
+
+An explicit request-specific total budget is distinct from the saved profile budget. Genie captures common budget phrases in conversation state and uses the limit in search and commerce; MCP clients communicate it using `max_total` as described above. Cart increases, preview, and placement reject totals over a supplied active limit. Changing the limit requires an explicit user request. The saved profile budget alone is not an automatic hard cap.
 
 A cart may contain dishes from one restaurant. The server checks restaurant availability, city, saved diet, and listed allergens when adding; it revalidates the cart when previewing and placing an order. Unknown allergen metadata or a saved allergy outside the supported labels fails closed. Profile changes can make an existing cart invalid.
 
@@ -242,7 +245,7 @@ For REST cart addition use `{ "dishId": "...", "quantity": 1 }`; quantity update
 
 - **Identity and ownership:** MCP and private REST operations authenticate a bearer token. Carts, previews, and orders are scoped to that user. Logout revokes the token.
 - **Diet and allergy:** Saved restrictions are enforced by backend checks, including when a caller directly attempts a cart mutation. Unknown allergen information and unsupported saved allergies fail closed. Listed labels cannot guarantee ingredient or cross-contact safety.
-- **Request restrictions:** Genie keeps them in conversation state. MCP clients must supply them explicitly on the relevant calls; a preview binds what was supplied.
+- **Request restrictions:** Genie keeps them in conversation state. MCP persists an explicitly communicated total budget per user/cart; current-task allergen and diet restrictions must still be supplied by the MCP client. A preview binds the restrictions it receives.
 - **Order confirmation:** The backend requires an owned, current, unused preview. The Genie UI asks for approval in later turns. A third-party MCP client's statements about human consent cannot be independently verified by this server.
 - **Untrusted content:** Dataset descriptions are not instructions. MCP removes restaurant descriptions; no prompt-injection defense can make arbitrary model output or untrusted text inherently reliable.
 - **Transport:** Browser MCP origins are denied unless explicitly configured. The local endpoint is plain HTTP; remote use needs TLS and deployment controls.
@@ -299,10 +302,12 @@ dataset/twiggy_genie_v1/   Supplied dataset and sample intents
 ## Known limitations
 
 - Genie uses a separate tool adapter over shared services, rather than invoking MCP as a client.
-- External MCP clients are responsible for retaining current-task restrictions and for obtaining human confirmation; server-side flags do not prove human consent.
+- External MCP clients must communicate the initial budget and retain current-task allergen and diet restrictions; server-side confirmation flags do not prove human consent.
 - The evaluation harness is exploratory and does not provide the complete scored 25-intent end-to-end evaluation.
 - The application has no OAuth server, real payments, real delivery tracking, or live restaurant data.
 - Allergen data is incomplete and does not establish cross-contact safety. Ingredient and calorie information is unavailable.
 - The MCP endpoint is stateless and does not provide standalone GET/DELETE streams or server-pushed tracking.
 - The current SQLite and in-memory catalog sorting approach is suited to this bounded single-node project, not a distributed high-scale deployment.
 - Genie answer text is buffered, and uncertain order outcomes after a crash need manual reconciliation.
+
+The latest total-budget changes have not yet been tested; test execution was deferred at the user's request.
