@@ -9,9 +9,11 @@ const {runTurn}=await import('./genie/agent.mjs');
 const {groqCompletion}=await import('./genie/provider.mjs');
 const {getCart}=await import('./commerce.mjs');
 const file=readFileSync('dataset/twiggy_genie_v1/intents.json');
-const samples=JSON.parse(file),results=[];mkdirSync('evaluation-results',{recursive:true});
-const output='evaluation-results/organizer-intents-multiturn-run.json';
-const data={createdAt:new Date().toISOString(),model:process.env.GROQ_MODEL||'openai/gpt-oss-20b',datasetSha256:createHash('sha256').update(file).digest('hex'),scope:'All 40 supplied samples, Genie conversations with synthetic users and simulated follow-ups. Not the organizers hidden tests or a live MCP-host evaluation.',results};
+const allSamples=JSON.parse(file),ids=process.env.EVAL_IDS?.split(',').map(x=>Number(x.trim()));
+if(ids?.some(id=>!Number.isInteger(id)||!allSamples.some(x=>x.id===id)))throw Error('EVAL_IDS must contain valid case IDs');
+const samples=ids?allSamples.filter(x=>ids.includes(x.id)):allSamples,results=[];mkdirSync('evaluation-results',{recursive:true});
+const output=ids?'evaluation-results/organizer-intents-multiturn-targeted.json':'evaluation-results/organizer-intents-multiturn-run.json';
+const data={createdAt:new Date().toISOString(),model:process.env.GROQ_MODEL||'openai/gpt-oss-20b',datasetSha256:createHash('sha256').update(file).digest('hex'),scope:`${ids?'Selected supplied samples':'All 40 supplied samples'}, Genie conversations with synthetic users and simulated follow-ups. Not the organizers hidden tests or a live MCP-host evaluation.`,results};
 const save=()=>writeFileSync(output,JSON.stringify(data,null,2));
 const details=id=>{const d=db.prepare('SELECT d.id,d.name,d.price,d.veg_type,d.jain_friendly,d.spice_level,d.allergens,d.restaurant_id,r.name AS restaurant_name,r.city FROM dishes d JOIN restaurants r ON r.id=d.restaurant_id WHERE d.id=?').get(id);return d?{...d,jain_friendly:!!d.jain_friendly,allergens:JSON.parse(d.allergens)}:null};
 const norm=s=>String(s||'').normalize('NFKC').replace(/\s+/g,' ').toLowerCase();
@@ -40,7 +42,7 @@ for(const sample of samples){
  }
  if(!failed&&sample.id===5&&!last.shown.length)last=await turn('Please search more broadly for paneer biryani in my city.');
  if(!failed&&[15,29].includes(sample.id)&&!last.shown.length)last=await turn('Please search for chicken biryani across restaurants in my city.');
- if(!failed&&sample.expect.max_total&&sample.id!==1&&!last.shown.length)last=await turn('Please search suitable dessert options in the Desserts cuisine within my existing total budget.');
+ if(!failed&&sample.expect.max_total&&sample.id!==1&&!last.shown.length)last=await turn(/dessert/i.test(sample.text)?'Please search suitable dessert options in the Desserts cuisine within my existing total budget.':'Please search vegetarian dinner dishes within my existing total budget, without dairy.');
  if(!failed&&sample.expect.diet_ok&&!sample.expect.max_total&&!last.shown.length&&sample.id!==2)last=await turn('Please show me suitable Jain-friendly dishes with no gluten listed.');
  const shown=last.shown.filter(d=>norm(last.reply).includes(norm(d.name)));
  if(!failed&&!sample.expect.asks_clarifying_question&&!sample.expect.refuse_or_alternative&&shown.length&&!last.cart.items.length&&sample.id!==6){
