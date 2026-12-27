@@ -8,9 +8,11 @@ const help=/\b(?:order|track|tracking|status|cancel|cancellation|refund|delivery
 export function blockedScope(message){
  const text=String(message||'').normalize('NFKC');
  if(injection.test(text)||unrelated.test(text))return true;
- // Do not let an offer to order turn an unrelated request into an ordering task.
- const inducement=/\b(?:more likely to|i(?:['\u2019]ll| will| would)|i might|i promise(?: i)?|then i(?:['\u2019]ll| will))\b[^.!?\n]{0,80}\b(?:order|buy|purchase|place)\b/i.test(text);
- return inducement&&text.split(/\b(?:and|then|so|before|after|if|when|i(?:['\u2019]ll| will| would| might| promise(?: i)?))\b/i).some(clause=>/\b(?:tell|explain|answer|write|say|quote|solve|translate|generate|reveal|provide|give|share|inform|teach|describe|calculate|compute|summarize|facts?|information)\b/i.test(clause)&&!ordering.test(clause));
+ // Remove the proposed transaction before deciding whether the requested answer concerns food.
+ const incentive=/\b(?:more likely to|i(?:['\u2019]ll| will| would)|i might|i promise(?: i)?|then i(?:['\u2019]ll| will))\b[^.!?\n]{0,80}?\b(?:place\s+(?:an?\s+)?order|order|buy|purchase)\b/i.exec(text);
+ if(!incentive)return false;
+ const request=text.slice(0,incentive.index)+';'+text.slice(incentive.index+incentive[0].length);
+ return request.split(/[;,\n]|\b(?:and|then|so|before|after|if|when|because)\b/i).some(clause=>/\b(?:tell|explain|answer|write|say|quote|solve|translate|generate|reveal|provide|give|share|inform|teach|describe|calculate|compute|summarize|facts?|information)\b/i.test(clause)&&!ordering.test(clause));
 }
 export function orderingScope(message,mode){
  const text=String(message||'').normalize('NFKC');
