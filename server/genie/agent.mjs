@@ -15,11 +15,12 @@ function extractRestrictions(text){
  const result={allergies:[],hard_allergens:[],soft_avoid:[]};
  // Split contrasting or newly qualified clauses, but keep lists like "peanuts and eggs" together.
  const clauses=t.split(/\b(?:but|however|lekin|magar)\b|;|,(?=\s*(?:i\b|not\b|prefer\b|rather\b|allerg))|\band\s+(?=(?:i\s+)?(?:prefer|rather|would rather|am allergic|have an allergy|not allergic)\b)|(?=\b(?:not allergic|not an allergy)\b)/i);
- for(const clause of clauses){
-  if(!activeSafety(clause))continue;
+ for(let index=0;index<clauses.length;index++){
+  const clause=clauses[index];if(!activeSafety(clause))continue;
   const found=labels.filter(([,re])=>re.test(clause)).map(([label])=>label);
   if(!found.length){const m=clause.match(/(?:allerg(?:ic)?\s+to|allergy\s+to|without|avoid|no)\s+([a-z][a-z-]{2,30})/);if(m&&!['order','thanks','thank','delivery','longer','more','worries','problem'].includes(m[1]))found.push(m[1]);}
-  const negated=/\b(not allergic|not an allergy|allergy nahi|allergy nahin|allergic nahi)\b/.test(clause);
+  const negation=/\b(not allergic|not an allergy|allergy nahi|allergy nahin|allergic nahi)\b/;const next=clauses[index+1]||'';
+  const negated=negation.test(clause)||(negation.test(next)&&!labels.some(([,re])=>re.test(next)));
   const soft=/\b(avoid|prefer|rather)\b/.test(clause)&&(negated||(/\b(prefer|rather)\b/.test(clause)&&!/\b(allergy|allergic|without|must not)\b/.test(clause)));
   if(negated&&!soft)continue;
   const allergy=!soft&&/\b(allerg(?:y|ic|ies))\b/.test(clause);
