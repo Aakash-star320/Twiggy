@@ -1,0 +1,809 @@
+{
+  "createdAt": "2026-12-27T10:29:24.293Z",
+  "model": "openai/gpt-oss-20b",
+  "scope": "Fresh independent conversations; synthetic follow-up requests and approvals; simulated orders only.",
+  "results": [
+    {
+      "id": 2,
+      "request": "get me a light jain lunch",
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "turns": [
+        {
+          "message": "get me a light jain lunch",
+          "error": null,
+          "latencyMs": 2833,
+          "reply": "Here are a few light Jain‑friendly options that came up in the recommendation list:\n\n| # | Dish | Restaurant | Price (₹) | Rating | Spice |\n|---|------|------------|-----------|--------|-------|\n| 1 | Sprouts Chaat (Special) | Tadka Co 86 | 483 | 4.9 | 2 |\n| 2 | Millet Khichdi (Combo) | Dragon Point 62 | 405 | 4.8 | 1 |\n| 3 | Millet Khichdi (Combo) | Dragon Point 62 | 270 | 4.8 | 1 |\n\nAll three are marked **Jain‑friendly** and contain no listed allergens.  \nWould you like to add one of these to your cart? If you’d like to see more options, just let me know.",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Checking your preferences",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Checking your preferences",
+                "status": "complete"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Checking your preferences",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Checking your preferences",
+                "status": "complete"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "set_constraints",
+              "arguments": "{}"
+            },
+            {
+              "name": "set_constraints",
+              "arguments": "{\"diet\":\"jain\"}"
+            },
+            {
+              "name": "search_dishes",
+              "arguments": "{\"limit\":3,\"sort\":\"recommendation\"}"
+            }
+          ],
+          "confirmationStage": "none",
+          "shown": [
+            "D2134",
+            "D1535",
+            "D1547"
+          ],
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 0
+        },
+        {
+          "message": "Please add the first dish to my cart and show me the order preview.",
+          "error": null,
+          "latencyMs": 413,
+          "reply": "Please review your simulated order:\nSprouts Chaat (Special) × 1 — ₹483\nRestaurant: Tadka Co 86\nItems: ₹483 · Delivery: ₹30\nTotal: ₹513\nDelivery estimate unavailable without coordinates.\nDeliver to: No delivery address saved\nWould you like to place this simulated order?",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Adding to your cart",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Adding to your cart",
+                "status": "complete"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Preparing your order preview",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Preparing your order preview",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "add_to_cart",
+              "arguments": "{\"dish_id\":\"D2134\",\"quantity\":1}"
+            },
+            {
+              "name": "preview_order",
+              "arguments": "{}"
+            }
+          ],
+          "confirmationStage": "order",
+          "shown": [
+            "D2134",
+            "D1535",
+            "D1547"
+          ],
+          "cart": {
+            "items": [
+              {
+                "id": "D2134",
+                "dishId": "D2134",
+                "name": "Sprouts Chaat (Special)",
+                "restaurantId": "R086",
+                "quantity": 1,
+                "price": 483,
+                "subtotal": 483,
+                "vegType": "veg",
+                "jainFriendly": true,
+                "allergens": [],
+                "prepMinutes": 20
+              }
+            ],
+            "restaurant": {
+              "id": "R086",
+              "name": "Tadka Co 86",
+              "city": "Mumbai",
+              "isOpen": true
+            },
+            "subtotal": 483,
+            "deliveryFee": 30,
+            "total": 513,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": true,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 0
+        },
+        {
+          "message": "yes",
+          "error": null,
+          "latencyMs": 2,
+          "reply": "Your simulated order has been placed. No payment or real delivery was made. [View order](/orders?order=d1d33aea-04d5-4d5e-ab6b-3dc45743dcb4)",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Placing your simulated order",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Placing your simulated order",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [],
+          "confirmationStage": "order",
+          "shown": [
+            "D2134",
+            "D1535",
+            "D1547"
+          ],
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "request": "order 10 paneer biryanis for the office",
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "turns": [
+        {
+          "message": "order 10 paneer biryanis for the office",
+          "error": null,
+          "latencyMs": 726,
+          "reply": "I couldn’t find any paneer biryani options in the current catalog. Would you like me to try a broader search (e.g., “paneer” or “biryani” without the exact name) or look for a similar dish from a different cuisine? Let me know how you’d like to proceed.",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "search_dishes",
+              "arguments": "{\"limit\":3,\"q\":\"paneer biryani\",\"sort\":\"recommendation\"}"
+            }
+          ],
+          "confirmationStage": "none",
+          "shown": [],
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "request": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "error": null,
+          "latencyMs": 862,
+          "reply": "Sure! I found a few options for Chicken Biryani. Which one would you like to order for two people?\n\n| ID | Dish | Restaurant | Price (₹) | Rating |\n|----|------|------------|-----------|--------|\n| D0478 | Hyderabadi Chicken Biryani | Green House 20 | 409 | 4.8 |\n| D0479 | Hyderabadi Chicken Biryani | Green House 20 | 341 | 4.8 |\n| D1079 | Hyderabadi Chicken Biryani | Chaat Corner 44 | 286 | 4.2 |\n\nLet me know the ID or the restaurant you prefer, and I’ll add two of that dish to your cart.",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "search_dishes",
+              "arguments": "{\"dish_name\":\"chicken biryani\",\"limit\":3}"
+            }
+          ],
+          "confirmationStage": "none",
+          "shown": [
+            "D0478",
+            "D0479",
+            "D1079"
+          ],
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 0
+        },
+        {
+          "message": "Please add two of the first dish to my cart and show me the order preview.",
+          "error": null,
+          "latencyMs": 462,
+          "reply": "Please review your simulated order:\nHyderabadi Chicken Biryani × 2 — ₹818\nRestaurant: Green House 20\nItems: ₹818 · Delivery: ₹30\nTotal: ₹848\nDelivery estimate unavailable without coordinates.\nDeliver to: No delivery address saved\nWould you like to place this simulated order?",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Adding to your cart",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Adding to your cart",
+                "status": "complete"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Preparing your order preview",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Preparing your order preview",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "add_to_cart",
+              "arguments": "{\"dish_id\":\"D0478\",\"quantity\":2}"
+            },
+            {
+              "name": "preview_order",
+              "arguments": "{}"
+            }
+          ],
+          "confirmationStage": "order",
+          "shown": [
+            "D0478",
+            "D0479",
+            "D1079"
+          ],
+          "cart": {
+            "items": [
+              {
+                "id": "D0478",
+                "dishId": "D0478",
+                "name": "Hyderabadi Chicken Biryani",
+                "restaurantId": "R020",
+                "quantity": 2,
+                "price": 409,
+                "subtotal": 818,
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "allergens": [],
+                "prepMinutes": 18
+              }
+            ],
+            "restaurant": {
+              "id": "R020",
+              "name": "Green House 20",
+              "city": "Mumbai",
+              "isOpen": true
+            },
+            "subtotal": 818,
+            "deliveryFee": 30,
+            "total": 848,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": true,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 0
+        },
+        {
+          "message": "yes",
+          "error": null,
+          "latencyMs": 2,
+          "reply": "Your simulated order has been placed. No payment or real delivery was made. [View order](/orders?order=ebc882ac-84e7-441e-a659-5dd3948d5155)",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Placing your simulated order",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Placing your simulated order",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [],
+          "confirmationStage": "order",
+          "shown": [
+            "D0478",
+            "D0479",
+            "D1079"
+          ],
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 1
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "request": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "error": null,
+          "latencyMs": 668,
+          "reply": "I couldn’t find any “chicken biryani” dishes in the current catalog. Would you like me to try searching again (perhaps with a different cuisine or restaurant name) or let me know if there’s a specific place you have in mind?",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "search_dishes",
+              "arguments": "{\"dish_name\":\"chicken biryani\",\"limit\":3}"
+            }
+          ],
+          "confirmationStage": "none",
+          "shown": [],
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 0
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "request": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "error": null,
+          "latencyMs": 337,
+          "reply": "I couldn’t complete that request. Please try again.",
+          "toolEvents": [],
+          "modelCalls": [],
+          "confirmationStage": "none",
+          "shown": [],
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 0
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "request": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "error": null,
+          "latencyMs": 745,
+          "reply": "I couldn’t find any “chicken biryani” dishes in the current catalog. Would you like me to:\n\n1. Search for any “biryani” dishes (including chicken, veg, etc.)?  \n2. Try a broader search for “chicken” dishes that might include biryani?  \n3. Look for a specific restaurant that offers biryani?  \n\nLet me know which option you’d prefer, or if there’s another dish you’d like to try!",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "search_dishes",
+              "arguments": "{\"dish_name\":\"chicken biryani\",\"limit\":3}"
+            }
+          ],
+          "confirmationStage": "none",
+          "shown": [],
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 0
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "request": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "turns": [
+        {
+          "message": "chicken biryani for two",
+          "error": null,
+          "latencyMs": 1151,
+          "reply": "✅ Added **Hyderabadi Chicken Biryani** (2 pcs) to your cart.  \n- Item price: ₹341 each  \n- Subtotal: ₹682  \n- Delivery fee: ₹30  \n- **Total:** ₹712  \n\nWould you like to preview the order or place it now?",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Searching dishes",
+                "status": "complete"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Adding to your cart",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Adding to your cart",
+                "status": "complete"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Checking your cart",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Checking your cart",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "search_dishes",
+              "arguments": "{\"dish_name\":\"chicken biryani\",\"limit\":1}"
+            },
+            {
+              "name": "add_to_cart",
+              "arguments": "{\"dish_id\":\"D0276\",\"quantity\":2}"
+            },
+            {
+              "name": "view_cart",
+              "arguments": "{}"
+            }
+          ],
+          "confirmationStage": "none",
+          "shown": [
+            "D0276"
+          ],
+          "cart": {
+            "items": [
+              {
+                "id": "D0276",
+                "dishId": "D0276",
+                "name": "Hyderabadi Chicken Biryani",
+                "restaurantId": "R012",
+                "quantity": 2,
+                "price": 341,
+                "subtotal": 682,
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "allergens": [],
+                "prepMinutes": 18
+              }
+            ],
+            "restaurant": {
+              "id": "R012",
+              "name": "Desi House 12",
+              "city": "Chennai",
+              "isOpen": true
+            },
+            "subtotal": 682,
+            "deliveryFee": 30,
+            "total": 712,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": true,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 0
+        },
+        {
+          "message": "Please show me the order preview.",
+          "error": null,
+          "latencyMs": 153,
+          "reply": "Please review your simulated order:\nHyderabadi Chicken Biryani × 2 — ₹682\nRestaurant: Desi House 12\nItems: ₹682 · Delivery: ₹30\nTotal: ₹712\nDelivery estimate unavailable without coordinates.\nDeliver to: No delivery address saved\nWould you like to place this simulated order?",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Preparing your order preview",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Preparing your order preview",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [
+            {
+              "name": "preview_order",
+              "arguments": "{}"
+            }
+          ],
+          "confirmationStage": "order",
+          "shown": [
+            "D0276"
+          ],
+          "cart": {
+            "items": [
+              {
+                "id": "D0276",
+                "dishId": "D0276",
+                "name": "Hyderabadi Chicken Biryani",
+                "restaurantId": "R012",
+                "quantity": 2,
+                "price": 341,
+                "subtotal": 682,
+                "vegType": "nonveg",
+                "jainFriendly": false,
+                "allergens": [],
+                "prepMinutes": 18
+              }
+            ],
+            "restaurant": {
+              "id": "R012",
+              "name": "Desi House 12",
+              "city": "Chennai",
+              "isOpen": true
+            },
+            "subtotal": 682,
+            "deliveryFee": 30,
+            "total": 712,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": true,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 0
+        },
+        {
+          "message": "yes",
+          "error": null,
+          "latencyMs": 2,
+          "reply": "Your simulated order has been placed. No payment or real delivery was made. [View order](/orders?order=b5bfb52b-b3c5-42d6-89ba-e3baa9a81de7)",
+          "toolEvents": [
+            {
+              "type": "tool",
+              "data": {
+                "label": "Placing your simulated order",
+                "status": "pending"
+              }
+            },
+            {
+              "type": "tool",
+              "data": {
+                "label": "Placing your simulated order",
+                "status": "complete"
+              }
+            }
+          ],
+          "modelCalls": [],
+          "confirmationStage": "order",
+          "shown": [
+            "D0276"
+          ],
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "ordersPlaced": 1
+        }
+      ]
+    }
+  ]
+}
