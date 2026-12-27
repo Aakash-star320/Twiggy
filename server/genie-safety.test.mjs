@@ -28,7 +28,7 @@ test('saved vegetarian diet is not offered for relaxation after an empty search'
   const user=makeUser(),conversation=createConversation(user,'ordering'),events=[];
   await runTurn({user,id:conversation.id,message:'Show me vegetarian biryani',provider:async()=>({content:suggestion,toolCalls:[]}),emit:(name,value)=>events.push({name,...value})});
   const reply=events.find(e=>e.name==='text')?.text;
-  assert.ok(reply?.includes('keeping your diet, allergies and other firm restrictions'),suggestion);
+  assert.ok(reply?.includes('keeping your allergies, diet and other firm restrictions'),suggestion);
   assert.notEqual(reply,suggestion);
  }
 });
