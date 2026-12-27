@@ -12,6 +12,9 @@ export const patch=(path:string,data:unknown)=>request(path,{method:'PATCH',body
 export const put=(path:string,data:unknown)=>request(path,{method:'PUT',body:JSON.stringify(data)});
 export const remove=(path:string)=>request(path,{method:'DELETE'});
 
+/** Authenticated request for binary audio payloads, which request() cannot parse. */
+export async function audioRequest(path:string,body:BodyInit,contentType:string,signal?:AbortSignal){const response=await fetch('/api'+path,{method:'POST',headers:{'Content-Type':contentType,...(token?{Authorization:`Bearer ${token}`}:{})},body,signal});if(!response.ok){let message=`Request failed (${response.status}).`;try{message=(await response.json()).error||message}catch{}throw new Error(message)}return response}
+
 export type GenieEvent = {type:string;data:any};
 /** Process incremental SSE frames without assuming network chunk boundaries. */
 export async function streamGenie(path:string,body:unknown,onEvent:(event:GenieEvent)=>void,signal?:AbortSignal){
