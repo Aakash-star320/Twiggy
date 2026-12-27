@@ -207,12 +207,95 @@ Voice is in English. Both go through authenticated server routes, so the Groq ke
 
 ## Architecture
 
-```text
-React / Vite UI ──► REST API ─────────────────┐
-       │                                      ▼
-       └──► Genie chat ──► MCP tools ──► catalogue + commerce ──► PostgreSQL
-                               ▲
-External MCP client ──► /mcp ──┘
+```mermaid
+flowchart TB
+  subgraph Clients
+    UI["React web app<br/>discover, chat, live cart, orders, profile, voice"]
+    Ext["External AI assistant or MCP client"]
+  end
+
+  subgraph Server["One Node.js service (Express)"]
+    Static["Website files"]
+    Auth["Sign-up, login, bearer tokens, test tokens"]
+    REST["REST API<br/>catalogue, profile, cart, orders"]
+    Voice["Voice routes<br/>rate limited"]
+
+    subgraph Genie["Genie agent"]
+      Chat["Chat routes (SSE)"]
+      Scope["Topic filter"]
+      Loop["Agent loop and ask-or-act rules"]
+      Confirm["Yes checks and per-chat limits"]
+      Client["MCP client"]
+    end
+
+    subgraph MCP["MCP server"]
+      Transport["/mcp Streamable HTTP<br/>token and origin checks"]
+      Tools["12 typed tools"]
+      Limits["Per-user budget and restriction memory<br/>second ask above Rs 2,000"]
+      Sanitise["Removes descriptions and injected text"]
+    end
+
+    subgraph Core["Shared services"]
+      Catalog["Catalogue<br/>search, diet, allergen, city, ETA, recommendations"]
+      Commerce["Commerce<br/>cart, preview, confirmation id, order"]
+      Status["Order status simulator"]
+    end
+  end
+
+  DB[("PostgreSQL")]
+  Data["Dataset: 120 restaurants, 3,000 dishes"]
+  LLM["Groq LLM"]
+  Speech["Groq Whisper and Orpheus"]
+
+  UI --> Static
+  UI --> Auth
+  UI --> REST
+  UI --> Chat
+  UI --> Voice
+  Voice --> Speech
+  Chat --> Scope --> Loop
+  Loop <--> LLM
+  Loop --> Confirm --> Client
+  Client -->|in process| Tools
+  Ext -->|bearer token| Transport --> Tools
+  Tools --- Limits
+  Tools --- Sanitise
+  REST --> Catalog
+  REST --> Commerce
+  Tools --> Catalog
+  Tools --> Commerce
+  Commerce --> Status
+  Auth --> DB
+  Catalog --> DB
+  Commerce --> DB
+  Chat --> DB
+  Data -->|loaded at startup| DB
+```
+
+### How an order flows
+
+```mermaid
+sequenceDiagram
+  actor U as User
+  participant A as Genie or AI assistant
+  participant M as MCP tools
+  participant C as Commerce
+  participant D as PostgreSQL
+  U->>A: "Spicy veg under 300, no peanuts"
+  A->>M: search_dishes
+  M->>C: filter by diet, allergen, budget, city
+  A-->>U: options
+  U->>A: "Add the first one"
+  A->>M: add_to_cart
+  M->>C: safety checks
+  A->>M: preview_order
+  C->>D: save preview, expires in 10 minutes
+  C-->>A: cart, total, confirmation id
+  A-->>U: preview, "Place it?"
+  U->>A: "yes"
+  A->>M: place_order(confirmation id)
+  C->>D: lock user, re-check, use id once, create order
+  A-->>U: order placed
 ```
 
 One Node.js service serves the website, the REST API and `/mcp`. Each cart and order change runs in a single transaction holding a per-user lock, so a preview cannot be used twice, even across instances. See [ARCHITECTURE.md](ARCHITECTURE.md), [server/CONTRACT.md](server/CONTRACT.md) and [server/DATASET.md](server/DATASET.md).
