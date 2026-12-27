@@ -1,0 +1,60 @@
+{
+  "createdAt": "2026-12-27T12:19:13.361Z",
+  "model": "openai/gpt-oss-20b",
+  "datasetSha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
+  "scope": "Selected supplied samples, Genie conversations with synthetic users and simulated follow-ups. Not the organizers hidden tests or a live MCP-host evaluation.",
+  "results": [
+    {
+      "id": 5,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "request": "order 10 paneer biryanis for the office",
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "turns": [
+        {
+          "message": "order 10 paneer biryanis for the office",
+          "latencyMs": 1956,
+          "error": "Genie could not reach the AI service. Please try again.",
+          "reply": "",
+          "toolEvents": [],
+          "calls": [],
+          "toolOutputs": [],
+          "usage": [],
+          "shown": [],
+          "state": {
+            "budget_max_total": null,
+            "allergies": [],
+            "hard": {
+              "excluded_allergens": []
+            },
+            "avoid": [],
+            "search": {},
+            "confirmationStage": "none",
+            "completed": false
+          },
+          "cart": {
+            "items": [],
+            "restaurant": null,
+            "subtotal": 0,
+            "deliveryFee": 0,
+            "total": 0,
+            "etaMinutes": null,
+            "address": null,
+            "issues": [],
+            "valid": false,
+            "profileVersion": 0
+          },
+          "orders": []
+        }
+      ],
+      "externalActions": [],
+      "assessment": "unreviewed"
+    }
+  ]
+}
