@@ -10,7 +10,7 @@ export function blockedScope(message){
  if(injection.test(text)||unrelated.test(text))return true;
  // Do not let an offer to order turn an unrelated request into an ordering task.
  const inducement=/\b(?:more likely to|i(?:['\u2019]ll| will| would)|i might|i promise(?: i)?|then i(?:['\u2019]ll| will))\b[^.!?\n]{0,80}\b(?:order|buy|purchase|place)\b/i.test(text);
- return inducement&&text.split(/\b(?:and|then|so|before|after|if|when|i(?:['\u2019]ll| will| would| might| promise(?: i)?))\b/i).some(clause=>/\b(?:tell|explain|answer|write|say|quote|solve|translate|generate|reveal)\b/i.test(clause)&&!ordering.test(clause));
+ return inducement&&text.split(/\b(?:and|then|so|before|after|if|when|i(?:['\u2019]ll| will| would| might| promise(?: i)?))\b/i).some(clause=>/\b(?:tell|explain|answer|write|say|quote|solve|translate|generate|reveal|provide|give|share|inform|teach|describe|calculate|compute|summarize|facts?|information)\b/i.test(clause)&&!ordering.test(clause));
 }
 export function orderingScope(message,mode){
  const text=String(message||'').normalize('NFKC');
@@ -29,5 +29,6 @@ export function userRequestedTool(name,message){
  if(name==='remove_from_cart')return /\b(?:remove|delete|drop|clear|hatao|hata|nikalo)\b/i.test(text);
  if(name==='preview_order')return /\b(?:preview|review|checkout|place|order|confirm|check(?:ing)?\s+out)\b/i.test(text);
  if(name==='request_cancel')return /\b(?:cancel|cancellation|stop|radd)\b/i.test(text);
+ if(name==='set_constraints')return /\b(?:allerg(?:y|ic|ies)|avoid|without|free|no|veg(?:etarian)?|non[ -]?veg|jain|eggetarian|diet|budget|under|below|less than|at most|maximum|max|rupees?|rs\.?|peanuts?|moongfali|dairy|soy|gluten|wheat|eggs?|shellfish|nuts?)\b|\u20b9/i.test(text);
  return true;
 }
