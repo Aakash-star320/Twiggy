@@ -5,8 +5,8 @@ function safeId(id){if(typeof id!=='string'||!/^[A-Za-z0-9_-]{1,80}$/.test(id))t
 function cartId(id){return typeof id==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(id)?id:'unavailable'}
 function safeText(value,fallback){return typeof value==='string'&&value.length<=160&&!/[\u0000-\u001f\u007f-\u009f]/.test(value)&&!instruction.test(value)?value:fallback}
 export function catalogRestaurant(row){
- const {description,...rest}=row;const id=safeId(rest.id);
- return {...rest,id,name:safeText(rest.name,`Restaurant ${id}`),city:safeText(rest.city,'Unavailable'),cuisine:safeText(rest.cuisine,'Unavailable'),...(rest.open_hours===undefined?{}:{open_hours:safeText(rest.open_hours,'Unavailable')})};
+ const {description,suspected_prompt_injection:ignoredFlag,...rest}=row;const id=safeId(rest.id);
+ return {...rest,id,name:safeText(rest.name,`Restaurant ${id}`),city:safeText(rest.city,'Unavailable'),cuisine:safeText(rest.cuisine,'Unavailable'),...(rest.open_hours===undefined?{}:{open_hours:safeText(rest.open_hours,'Unavailable')}),...(typeof description==='string'&&instruction.test(description)?{suspected_prompt_injection:true}:{})};
 }
 export function catalogDish(row){
  const id=safeId(row.id);safeId(row.restaurant_id);
