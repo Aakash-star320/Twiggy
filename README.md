@@ -257,13 +257,17 @@ The tests run without a database server or a Groq key. They cover search and ETA
 
 ### Evaluation results
 
-Results for the sample intents (task success, constraint violations, average tool calls, latency and cost) will be added here.
-
-Earlier review runs and their traces are in [evaluation-results/](evaluation-results/). The sample-intent runner is:
-
 ```sh
-node --env-file-if-exists=.env server/eval-sample-intents.mjs
+npm run eval
 ```
+
+This runs the organizers' sample intents end to end through Genie and writes the results below. It calls Groq, so it costs a small amount. `EVAL_LIMIT=25` runs fewer intents.
+
+<!-- eval:start -->
+Results will be added here.
+<!-- eval:end -->
+
+Earlier review runs and their traces are in [evaluation-results/](evaluation-results/).
 
 ## Project layout
 

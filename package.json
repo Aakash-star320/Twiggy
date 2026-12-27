@@ -10,6 +10,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "server": "node --env-file-if-exists=.env server/index.mjs",
     "test:backend": "node --test server/*.test.mjs",
+    "eval": "node --env-file-if-exists=.env server/eval.mjs",
     "eval:genie": "node --env-file-if-exists=.env server/genie-eval.mjs",
     "start": "node --env-file-if-exists=.env server/index.mjs"
   },
