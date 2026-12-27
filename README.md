@@ -180,6 +180,8 @@ Ordering chat and order-help chat have different tool permissions. Ordering chat
 
 Genie keeps current-task allergies in a separate conversation field from firm non-allergy exclusions and soft avoids; saved profile allergies remain separate and authoritative. It does not silently save temporary avoids to the user's profile. The model is instructed not to offer relaxing allergies, and a response check blocks recognizable suggestions to remove an allergy or search for dishes containing it. This check is pattern-based, so it cannot catch every possible phrasing; backend restriction enforcement remains essential. Supported aliases include common terms such as `moongfali` for peanut. Unsupported task restrictions stop unsafe operations rather than pretending the dataset can verify them. The model can still misunderstand a request; model behavior needs live evaluation.
 
+Genie is restricted to food discovery, ordering, carts, and order help. A conservative routing check redirects recognizable off-topic requests and attempts to trade an unrelated answer for an order; blocked user messages are kept in the chat record but not fed back into later model history. The current user turn must authorize cart mutations and preview requests. Catalog descriptions are omitted from assistant-facing results, and recognizable instruction-like catalog strings and addresses are replaced with safe display text. These checks are pattern-based: they can miss novel phrasing or redirect a legitimate request, and they do not guarantee prompt-injection immunity. MCP is a tool server, so it cannot enforce topic behavior of a separate external assistant.
+
 Tool activity is streamed to the UI through authenticated SSE. The final model response is currently buffered, rather than streamed token by token. Transient provider failures are retried within limits, tool iterations are capped, and tools are not replayed as a provider retry. A crash after order placement but before conversation state is saved can leave the chat stale; check Orders before retrying an uncertain action.
 
 ## Catalog and search
@@ -260,7 +262,7 @@ npm run test:backend
 npm run build
 ```
 
-The backend suite covers catalog import and sorting, history ranking, saved and temporary restrictions, user isolation, cart and order behavior, confirmation expiry and replay, simulated status, Genie tool restrictions, and MCP interoperability using the official SDK client over a loopback HTTP server. In the latest full backend run, **54 backend tests passed** and the build completed. This is a recorded local run, not a guarantee about future changes or production deployment.
+The backend suite covers catalog import and sorting, history ranking, saved and temporary restrictions, user isolation, cart and order behavior, confirmation expiry and replay, simulated status, Genie tool restrictions, and MCP interoperability using the official SDK client over a loopback HTTP server. In the latest full backend run, **68 backend tests passed** and the build completed. This is a recorded local run, not a guarantee about future changes or production deployment.
 
 Genie tests use a mocked provider for many flows and do not measure live model intelligence. `npm run eval:genie` uses a configured Groq key, makes provider requests that can incur cost, and writes `.qa/genie-exploratory-eval.json`. It runs the first 25 sample intents as a single-turn exploratory harness; success and constraint violations require manual review. It does **not** establish full end-to-end task success, MCP evaluation results, cost, or multi-turn accuracy. No aggregate 25-intent success or cost numbers are claimed.
 
@@ -309,5 +311,3 @@ dataset/twiggy_genie_v1/   Supplied dataset and sample intents
 - The MCP endpoint is stateless and does not provide standalone GET/DELETE streams or server-pushed tracking.
 - The current SQLite and in-memory catalog sorting approach is suited to this bounded single-node project, not a distributed high-scale deployment.
 - Genie answer text is buffered, and uncertain order outcomes after a crash need manual reconciliation.
-
-The latest total-budget changes have not yet been tested; test execution was deferred at the user's request.

@@ -18,3 +18,6 @@ Temporary request restrictions live in conversation state and are passed to shar
 ## MCP
 
 `server/mcp/routes.mjs` authenticates every request, rejects untrusted browser origins and creates a stateless official SDK Streamable HTTP transport per request. `server/mcp/tools.mjs` exposes typed tools over shared commerce and catalog services, removes restaurant descriptions and binds supplied task constraints to previews. Stateless clients must repeat current-task constraints. External confirmation flags are client assertions, not proof of human consent. See README for deployment limits and token handling.
+
+
+Genie applies a conservative pattern-based topic boundary before sending user messages to the model, excludes blocked user turns from later model context, and checks that the latest user turn authorizes cart mutations. Assistant-facing catalog and commerce fields use defensive display sanitization; suspicious text is masked and restaurant descriptions are omitted. Mixed allergy and soft-avoid clauses are kept separate. These checks are not a proof of prompt-injection immunity and may reject legitimate requests; external MCP host behavior is outside Genie's topic boundary.
